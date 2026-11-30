@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Zero-dependency downstream helper to install, update, and diff catalog skills.
+"""Zero-dependency helper to install, update, diff, and upload catalog skills to Paperclip.
 
 Uses only the Python 3 standard library so any downstream repository can run it
 without installing extra packages.
@@ -11,11 +11,14 @@ import argparse
 import difflib
 import hashlib
 import json
+import os
 import re
 import shutil
 import subprocess
 import sys
 import tempfile
+import urllib.error
+import urllib.request
 from pathlib import Path
 from typing import Any
 
@@ -39,6 +42,40 @@ def hash_dir(directory: Path) -> tuple[dict[str, str], str]:
             files[rel] = sha256_bytes(p.read_bytes())
     digest_input = "\n".join(f"{k}:{v}" for k, v in sorted(files.items())).encode("utf-8")
     return files, sha256_bytes(digest_input)
+
+
+def parse_simple_frontmatter(text: str) -> dict[str, str]:
+    """Extract top-level scalar/folded fields (name, description) from YAML frontmatter without PyYAML."""
+    if not text.startswith("---\n"):
+        return {}
+    end = text.find("\n---\n", 4)
+    if end == -1:
+        end = len(text) - 4 if text.endswith("\n---") else -1
+    if end == -1:
+        return {}
+    lines = text[4:end].splitlines()
+    result: dict[str, str] = {}
+    i = 0
+    while i < len(lines):
+        line = lines[i]
+        m = re.match(r"^([a-zA-Z0-9_-]+):\s*(.*)$", line)
+        if not m:
+            i += 1
+            continue
+        key, val = m.group(1), m.group(2).strip()
+        if val in (">", "|", ">-", "|-"):
+            block: list[str] = []
+            i += 1
+            while i < len(lines) and (lines[i].startswith("  ") or lines[i].strip() == ""):
+                block.append(lines[i].strip())
+                i += 1
+            result[key] = " ".join(part for part in block if part)
+        else:
+            if len(val) >= 2 and val[0] == val[-1] and val[0] in ('"', "'"):
+                val = val[1:-1]
+            result[key] = val
+            i += 1
+    return result
 
 
 def resolve_source(source: str, ref: str | None) -> tuple[Path, str, Path | None]:
@@ -104,6 +141,33 @@ def copy_skill(src_dir: Path, dst_dir: Path) -> tuple[dict[str, str], str]:
         shutil.rmtree(dst_dir)
     shutil.copytree(src_dir, dst_dir)
     return hash_dir(dst_dir)
+
+
+def paperclip_post_json(
+    server: str,
+    path: str,
+    payload: dict[str, Any],
+    api_key: str | None = None,
+    timeout: int = 60,
+) -> tuple[int, dict[str, Any]]:
+    url = server.rstrip("/") + path
+    body = json.dumps(payload).encode("utf-8")
+    headers = {"Content-Type": "application/json", "Accept": "application/json"}
+    token = api_key if api_key is not None else os.environ.get("PAPERCLIP_API_KEY", "")
+    if token:
+        headers["Authorization"] = f"Bearer {token}"
+    req = urllib.request.Request(url, data=body, headers=headers, method="POST")
+    try:
+        with urllib.request.urlopen(req, timeout=timeout) as resp:
+            raw = resp.read().decode("utf-8")
+            return resp.status, (json.loads(raw) if raw else {})
+    except urllib.error.HTTPError as exc:
+        raw = exc.read().decode("utf-8", errors="replace")
+        try:
+            err_body = json.loads(raw) if raw else {}
+        except json.JSONDecodeError:
+            err_body = {"error": raw}
+        return exc.code, err_body
 
 
 def cmd_install(args: argparse.Namespace) -> int:
@@ -247,11 +311,100 @@ def cmd_diff(args: argparse.Namespace) -> int:
     return 0
 
 
+def cmd_paperclip_import(args: argparse.Namespace) -> int:
+    status, data = paperclip_post_json(
+        args.server,
+        f"/api/companies/{args.company_id}/skills/import",
+        {"source": args.source},
+        api_key=args.api_key,
+        timeout=120,
+    )
+    if status not in (200, 201):
+        print(f"ERROR: Paperclip import failed (HTTP {status}): {json.dumps(data)}", file=sys.stderr)
+        return 1
+    imported = data.get("imported") or []
+    warnings = data.get("warnings") or []
+    slugs = [item.get("slug") or item.get("name") for item in imported if isinstance(item, dict)]
+    print(f"Imported {len(slugs)} skill(s) into company {args.company_id}: {', '.join(slugs) if slugs else '(none)'}")
+    for w in warnings:
+        print(f"  WARNING: {w}")
+    return 0
+
+
+def _upload_one_skill(
+    server: str,
+    company_id: str,
+    skill_dir: Path,
+    sharing_scope: str,
+    api_key: str | None,
+) -> int:
+    skill_md = skill_dir / "SKILL.md"
+    if not skill_md.is_file():
+        print(f"ERROR: {skill_md} not found", file=sys.stderr)
+        return 1
+    markdown = skill_md.read_text(encoding="utf-8")
+    fm = parse_simple_frontmatter(markdown)
+    slug = fm.get("name") or skill_dir.name
+    description = fm.get("description") or f"Skill {slug}"
+    digest = sha256_bytes(markdown.encode("utf-8"))
+    payload = {
+        "name": slug,
+        "slug": slug,
+        "description": description,
+        "markdown": markdown,
+        "sharingScope": sharing_scope,
+        "idempotencyKey": f"agent-catalog:{slug}:{digest[:16]}",
+    }
+    status, data = paperclip_post_json(
+        server,
+        f"/api/companies/{company_id}/skills",
+        payload,
+        api_key=api_key,
+    )
+    if status not in (200, 201):
+        print(f"ERROR: upload failed for '{slug}' (HTTP {status}): {json.dumps(data)}", file=sys.stderr)
+        return 1
+    skill_id = data.get("id", "unknown")
+    verb = "Uploaded" if status == 201 else "Already up to date"
+    print(f"{verb} '{slug}' (id={skill_id}, HTTP {status})")
+    return 0
+
+
+def cmd_paperclip_upload(args: argparse.Namespace) -> int:
+    skill_dirs: list[Path] = []
+    tmpdir: Path | None = None
+    try:
+        if args.skill_dir:
+            skill_dirs.append(Path(args.skill_dir).expanduser().resolve())
+        elif args.bundle:
+            source = args.source or str(Path(__file__).resolve().parent.parent)
+            catalog_root, _, tmpdir = resolve_source(source, args.ref)
+            catalog = load_catalog(catalog_root)
+            bundles = catalog.get("bundles", {})
+            if args.bundle not in bundles:
+                print(f"ERROR: unknown bundle '{args.bundle}'", file=sys.stderr)
+                return 1
+            for slug in bundles[args.bundle]["resolved_skills"]:
+                skill_dirs.append(catalog_root / catalog["skills"][slug]["path"])
+        else:
+            print("ERROR: specify --skill-dir or --bundle", file=sys.stderr)
+            return 1
+
+        for sdir in skill_dirs:
+            rc = _upload_one_skill(args.server, args.company_id, sdir, args.sharing_scope, args.api_key)
+            if rc != 0:
+                return rc
+        return 0
+    finally:
+        if tmpdir:
+            shutil.rmtree(tmpdir, ignore_errors=True)
+
+
 def build_parser() -> argparse.ArgumentParser:
-    p = argparse.ArgumentParser(description="Install, update, and diff agent-catalog skills")
+    p = argparse.ArgumentParser(description="Install, update, diff, and upload agent-catalog skills")
     sub = p.add_subparsers(dest="command", required=True)
 
-    p_inst = sub.add_parser("install", help="Install a bundle or skill list")
+    p_inst = sub.add_parser("install", help="Install a bundle or skill list locally")
     p_inst.add_argument("--source", required=True, help="Local catalog path or GitHub owner/repo or URL")
     p_inst.add_argument("--ref", default=None, help="Git tag or branch (for remote sources)")
     p_inst.add_argument("--bundle", default=None, help="Bundle name from catalog.json")
@@ -274,6 +427,28 @@ def build_parser() -> argparse.ArgumentParser:
     p_diff.add_argument("--target", default=".agents/skills", help="Target skills directory")
     p_diff.add_argument("--lockfile", default="skills-lock.json", help="Lockfile path")
     p_diff.set_defaults(func=cmd_diff)
+
+    p_pc_imp = sub.add_parser("paperclip-import", help="Import skills into Paperclip via GitHub/skills.sh/URL API")
+    p_pc_imp.add_argument("--server", default="http://127.0.0.1:3100", help="Paperclip server base URL")
+    p_pc_imp.add_argument("--company-id", required=True, help="Target Paperclip company UUID")
+    p_pc_imp.add_argument(
+        "--source",
+        default="https://github.com/fberger1/agent-catalog",
+        help="GitHub URL, owner/repo, skills.sh URL, or npx skills add command",
+    )
+    p_pc_imp.add_argument("--api-key", default=None, help="Optional Bearer token (or PAPERCLIP_API_KEY env)")
+    p_pc_imp.set_defaults(func=cmd_paperclip_import)
+
+    p_pc_up = sub.add_parser("paperclip-upload", help="Upload local SKILL.md directory or bundle directly via Paperclip API")
+    p_pc_up.add_argument("--server", default="http://127.0.0.1:3100", help="Paperclip server base URL")
+    p_pc_up.add_argument("--company-id", required=True, help="Target Paperclip company UUID")
+    p_pc_up.add_argument("--skill-dir", default=None, help="Path to a single local skill directory containing SKILL.md")
+    p_pc_up.add_argument("--bundle", default=None, help="Bundle name to batch-upload from a catalog source")
+    p_pc_up.add_argument("--source", default=None, help="Catalog path/repo for --bundle (defaults to this repo)")
+    p_pc_up.add_argument("--ref", default=None, help="Git tag/branch for remote --source")
+    p_pc_up.add_argument("--sharing-scope", default="company", choices=["private", "company", "public_link"])
+    p_pc_up.add_argument("--api-key", default=None, help="Optional Bearer token (or PAPERCLIP_API_KEY env)")
+    p_pc_up.set_defaults(func=cmd_paperclip_upload)
 
     return p
 

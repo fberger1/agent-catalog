@@ -3,6 +3,13 @@
 All notable changes to this catalog are documented in this file.
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.1.1] - 2026-11-30
+
+### Added
+- Generated root `paperclip.skills.json` manifest (built and checked by `scripts/build_catalog_index.py`) for first-class Paperclip GitHub skill imports.
+- `paperclip-import` and `paperclip-upload` subcommands in zero-dependency `scripts/sync_skills.py` to import from GitHub/`skills.sh` or upload local skills/bundles directly via Paperclip's REST API.
+- Unit tests covering `paperclip.skills.json` freshness and Paperclip API import/upload payloads, auth headers, and idempotency keys.
+
 ## [0.1.0] - 2026-11-30
 
 ### Added

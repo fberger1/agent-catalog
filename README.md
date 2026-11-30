@@ -59,6 +59,29 @@ python3 scripts/sync_skills.py update --ref v0.2.0 --target .agents/skills
 python3 scripts/sync_skills.py diff --target .agents/skills
 ```
 
+### Option C — Upload or import into Paperclip (UI or API)
+
+**Via Paperclip UI:**
+1. Open **Skills → Sources → Import from GitHub → "... or add public repo by URL"**.
+2. Paste `https://github.com/fberger1/agent-catalog` (or `.../tree/v0.1.1` to pin a release).
+3. Click **Find skills**, select the skills you want, and click **Import**. Future updates can be pulled with one **Refresh** click.
+
+**Via Paperclip REST API (`scripts/sync_skills.py`, zero dependencies):**
+```bash
+# Import directly from GitHub (or skills.sh / raw URL) into a Paperclip company
+python3 scripts/sync_skills.py paperclip-import \
+  --server http://127.0.0.1:3100 \
+  --company-id <company-uuid> \
+  --source https://github.com/fberger1/agent-catalog
+
+# Upload a local skill directory (or an entire bundle) directly via POST /api/companies/:id/skills
+python3 scripts/sync_skills.py paperclip-upload \
+  --server http://127.0.0.1:3100 \
+  --company-id <company-uuid> \
+  --skill-dir skills/research-report
+```
+Pass `--api-key <token>` or set `PAPERCLIP_API_KEY` when targeting an authenticated Paperclip server; omit it on `local_trusted` loopback instances.
+
 ## Composition over inheritance
 
 Instead of merging multiple `AGENTS.md` prompt bodies (which produces conflicting instructions and breaks `agentcompanies/v1`), capabilities are composed from **thin agent identities** plus **flat `skills:` lists**, grouped into reusable `bundles/*.yaml` manifests.

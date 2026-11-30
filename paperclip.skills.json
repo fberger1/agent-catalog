@@ -1,0 +1,16 @@
+{
+  "version": 1,
+  "skills": [
+    "skills/backlog-triage/SKILL.md",
+    "skills/doc-maintenance/SKILL.md",
+    "skills/issue-workflow/SKILL.md",
+    "skills/plan-and-archive/SKILL.md",
+    "skills/pr-workflow/SKILL.md",
+    "skills/record-design-decision/SKILL.md",
+    "skills/research-report/SKILL.md",
+    "skills/test-audit/SKILL.md",
+    "skills/web-reference-sources/SKILL.md",
+    "skills/writing-a-skill/SKILL.md"
+  ],
+  "requirements": "Git and GitHub CLI (gh) for issue and pull request workflow skills."
+}

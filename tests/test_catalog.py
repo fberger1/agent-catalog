@@ -5,6 +5,8 @@ from __future__ import annotations
 import json
 import shutil
 import sys
+import threading
+from http.server import BaseHTTPRequestHandler, HTTPServer
 from pathlib import Path
 
 import pytest
@@ -145,3 +147,90 @@ def test_sync_install_update_and_diff(tmp_path: Path, capsys: pytest.CaptureFixt
     rc = sync_skills.main(["update", "--target", str(target), "--lockfile", str(lockfile), "--force"])
     assert rc == 0
     assert "/home/alice/local.txt" not in edited.read_text(encoding="utf-8")
+
+
+def test_paperclip_manifest_is_fresh() -> None:
+    expected_index = build_catalog_index.build_index(REPO_ROOT)
+    expected_manifest = build_catalog_index.build_paperclip_manifest(expected_index)
+    manifest_path = REPO_ROOT / "paperclip.skills.json"
+    assert manifest_path.is_file(), "paperclip.skills.json must exist"
+    actual = json.loads(manifest_path.read_text(encoding="utf-8"))
+    assert actual == expected_manifest
+    assert actual["version"] == 1
+    assert len(actual["skills"]) == 10
+
+
+def test_paperclip_import_and_upload_cli() -> None:
+    recorded: list[tuple[str, dict[str, str], dict[str, object]]] = []
+
+    class Handler(BaseHTTPRequestHandler):
+        def do_POST(self) -> None:  # noqa: N802
+            length = int(self.headers.get("Content-Length", "0"))
+            body = json.loads(self.rfile.read(length).decode("utf-8"))
+            recorded.append((self.path, dict(self.headers), body))
+            if self.path.endswith("/skills/import"):
+                resp = {"imported": [{"slug": "research-report"}], "warnings": []}
+                code = 201
+            else:
+                resp = {"id": "skill-123", "slug": body.get("slug")}
+                code = 201
+            raw = json.dumps(resp).encode("utf-8")
+            self.send_response(code)
+            self.send_header("Content-Type", "application/json")
+            self.send_header("Content-Length", str(len(raw)))
+            self.end_headers()
+            self.wfile.write(raw)
+
+        def log_message(self, format: str, *args: object) -> None:  # noqa: A002
+            return
+
+    server = HTTPServer(("127.0.0.1", 0), Handler)
+    port = server.server_address[1]
+    thread = threading.Thread(target=server.serve_forever, daemon=True)
+    thread.start()
+    try:
+        base_url = f"http://127.0.0.1:{port}"
+        rc1 = sync_skills.main(
+            [
+                "paperclip-import",
+                "--server",
+                base_url,
+                "--company-id",
+                "comp-1",
+                "--source",
+                "https://github.com/fberger1/agent-catalog",
+                "--api-key",
+                "secret-token",
+            ]
+        )
+        assert rc1 == 0
+
+        rc2 = sync_skills.main(
+            [
+                "paperclip-upload",
+                "--server",
+                base_url,
+                "--company-id",
+                "comp-1",
+                "--skill-dir",
+                str(REPO_ROOT / "skills" / "research-report"),
+            ]
+        )
+        assert rc2 == 0
+    finally:
+        server.shutdown()
+        server.server_close()
+
+    assert len(recorded) == 2
+    imp_path, imp_headers, imp_body = recorded[0]
+    assert imp_path == "/api/companies/comp-1/skills/import"
+    assert imp_headers.get("Authorization") == "Bearer secret-token"
+    assert imp_body == {"source": "https://github.com/fberger1/agent-catalog"}
+
+    up_path, up_headers, up_body = recorded[1]
+    assert up_path == "/api/companies/comp-1/skills"
+    assert "Authorization" not in up_headers
+    assert up_body["slug"] == "research-report"
+    assert up_body["sharingScope"] == "company"
+    assert str(up_body["idempotencyKey"]).startswith("agent-catalog:research-report:")
+    assert "# Research Report" in str(up_body["markdown"])

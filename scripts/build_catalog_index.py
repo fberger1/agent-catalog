@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Build or verify catalog.json with resolved bundles and per-skill SHA-256 digests."""
+"""Build or verify catalog.json and paperclip.skills.json."""
 
 from __future__ import annotations
 
@@ -16,6 +16,7 @@ import yaml
 from validate_catalog import parse_frontmatter, resolve_bundle_skills, sha256_file
 
 VERSION_RE = re.compile(r"^## \[(\d+\.\d+\.\d+)\]", re.MULTILINE)
+PAPERCLIP_REQUIREMENTS = "Git and GitHub CLI (gh) for issue and pull request workflow skills."
 
 
 def detect_catalog_version(root: Path) -> str:
@@ -102,28 +103,48 @@ def build_index(root: Path) -> dict[str, Any]:
     }
 
 
+def build_paperclip_manifest(index: dict[str, Any]) -> dict[str, Any]:
+    """Build Paperclip's optional root paperclip.skills.json manifest."""
+    skill_paths = [f"{info['path']}/SKILL.md" for _, info in sorted(index["skills"].items())]
+    return {
+        "version": 1,
+        "skills": skill_paths,
+        "requirements": PAPERCLIP_REQUIREMENTS,
+    }
+
+
 def main(argv: list[str] | None = None) -> int:
-    parser = argparse.ArgumentParser(description="Build or check catalog.json")
-    parser.add_argument("--check", action="store_true", help="Exit non-zero if catalog.json is stale")
+    parser = argparse.ArgumentParser(description="Build or check catalog.json and paperclip.skills.json")
+    parser.add_argument("--check", action="store_true", help="Exit non-zero if generated files are stale")
     args = parser.parse_args(argv)
 
     root = Path(__file__).resolve().parent.parent
     index = build_index(root)
-    rendered = json.dumps(index, indent=2, sort_keys=False) + "\n"
-    out_path = root / "catalog.json"
+    paperclip_manifest = build_paperclip_manifest(index)
+
+    targets = [
+        (root / "catalog.json", json.dumps(index, indent=2, sort_keys=False) + "\n"),
+        (root / "paperclip.skills.json", json.dumps(paperclip_manifest, indent=2, sort_keys=False) + "\n"),
+    ]
 
     if args.check:
-        if not out_path.is_file() or out_path.read_text(encoding="utf-8") != rendered:
+        stale = [
+            path.name
+            for path, rendered in targets
+            if not path.is_file() or path.read_text(encoding="utf-8") != rendered
+        ]
+        if stale:
             print(
-                "ERROR: catalog.json is missing or out of date. Run: python3 scripts/build_catalog_index.py",
+                f"ERROR: {', '.join(stale)} missing or out of date. Run: python3 scripts/build_catalog_index.py",
                 file=sys.stderr,
             )
             return 1
-        print("catalog.json is up to date.")
+        print("catalog.json and paperclip.skills.json are up to date.")
         return 0
 
-    out_path.write_text(rendered, encoding="utf-8")
-    print(f"Wrote {out_path.name} (version {index['version']}).")
+    for path, rendered in targets:
+        path.write_text(rendered, encoding="utf-8")
+    print(f"Wrote catalog.json and paperclip.skills.json (version {index['version']}).")
     return 0
 
 
