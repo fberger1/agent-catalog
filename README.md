@@ -1,0 +1,84 @@
+# Agent Catalog
+
+A curated, versioned catalog of reusable **Agent Skills**, **Agents**, and (in future releases) **AI Companies**, built on the open [Agent Skills](https://agentskills.io) (`SKILL.md` / `skills.sh`) and [Agent Companies](https://agentcompanies.io/specification) (`agentcompanies/v1`) standards.
+
+## What is in this catalog (`v0.1.0`)
+
+### Common skills (`bundles/common.yaml`)
+Useful to any AI agent across domains:
+
+| Skill | Purpose |
+|---|---|
+| [`writing-a-skill`](skills/writing-a-skill/SKILL.md) | Author and maintain `SKILL.md` files with routing-style descriptions and multi-harness links. |
+| [`web-reference-sources`](skills/web-reference-sources/SKILL.md) | Copy web/GitHub documents into `references/` unchanged with `SOURCES.json` provenance and SHA-256 checks. |
+| [`plan-and-archive`](skills/plan-and-archive/SKILL.md) | Write tracked plans in `docs/plans/`, archive them to `docs/archive/` via `git mv`, and present decisions consistently. |
+| [`research-report`](skills/research-report/SKILL.md) | Write evidence-backed research reports in `docs/research/` opening with a one-screen executive summary. |
+
+### Open-source developer skills (`bundles/open-source-developer.yaml`)
+Includes `common` plus 6 software-engineering workflow skills:
+
+| Skill | Purpose |
+|---|---|
+| [`backlog-triage`](skills/backlog-triage/SKILL.md) | Manage open work in GitHub Issues (labels, priority, ranking) instead of TODOs in documents. |
+| [`issue-workflow`](skills/issue-workflow/SKILL.md) | Execute one GitHub issue from read to close: test first, minimal fix, safe scoped commits, closing evidence. |
+| [`pr-workflow`](skills/pr-workflow/SKILL.md) | Prepare a branch for a GitHub PR, inspect checks on the latest head SHA, and repair failures in a bounded loop. |
+| [`record-design-decision`](skills/record-design-decision/SKILL.md) | Record architectural choices, reasons, and linked requirements in the project's decision register. |
+| [`doc-maintenance`](skills/doc-maintenance/SKILL.md) | Detect and fix documentation drift against code and git history with minimal edits. |
+| [`test-audit`](skills/test-audit/SKILL.md) | Review test suites for redundant or vacuous tests using a strict four-question decision gate. |
+
+### Agents (`agents/`)
+
+| Agent | Bundle / Skills | Standard |
+|---|---|---|
+| [`open-source-developer`](agents/open-source-developer/AGENTS.md) | All 10 skills (`common` + `open-source-developer`) | `agentcompanies/v1` |
+
+## Quick start
+
+### Option A — Install with `skills.sh`
+Because canonical skills live at `skills/<slug>/SKILL.md`, standard Agent Skills installers discover them automatically:
+
+```bash
+npx skills add fberger1/agent-catalog
+```
+
+### Option B — Install, pin, and update with `sync_skills.py` (zero dependencies)
+Use `scripts/sync_skills.py` (Python 3 stdlib only) to install a bundle or specific skills, pin them in `skills-lock.json`, and diff local edits for upstream PRs:
+
+```bash
+# Install a bundle from a local clone or GitHub ref
+python3 scripts/sync_skills.py install \
+  --source https://github.com/fberger1/agent-catalog \
+  --ref v0.1.0 \
+  --bundle open-source-developer \
+  --target .agents/skills
+
+# Update pinned skills to a newer release (refuses to clobber locally edited files)
+python3 scripts/sync_skills.py update --ref v0.2.0 --target .agents/skills
+
+# Diff local edits against the pinned upstream snapshot
+python3 scripts/sync_skills.py diff --target .agents/skills
+```
+
+## Composition over inheritance
+
+Instead of merging multiple `AGENTS.md` prompt bodies (which produces conflicting instructions and breaks `agentcompanies/v1`), capabilities are composed from **thin agent identities** plus **flat `skills:` lists**, grouped into reusable `bundles/*.yaml` manifests.
+
+For example, a future `paperclip-developer` agent composes `common` + `open-source-developer` + `paperclip-expert` without duplicating or patching prompt prose.
+
+## Keeping downstream customizations clean & contributing upstream
+
+1. **Keep project-specific rules in your repository's `AGENTS.md`** (test commands, doc paths, glossary checks, CI quirks). Never hardcode project names or private paths inside an installed catalog skill.
+2. **When you improve a generic skill**, run `sync_skills.py diff` (or `sync_skills.py propose-upstream <skill>`) to inspect your diff against the pinned upstream version, ensure no project-specific terms leaked, and open a pull request on this repository.
+
+## Development & validation
+
+```bash
+pip install -r requirements-dev.txt
+python3 scripts/validate_catalog.py
+python3 scripts/build_catalog_index.py --check
+pytest -q
+```
+
+## Versioning
+
+Releases use repository-level Semantic Versioning tags (`v0.1.0`, `v0.2.0`, ...) documented in [CHANGELOG.md](CHANGELOG.md), paired with per-skill SHA-256 digests in [`catalog.json`](catalog.json).

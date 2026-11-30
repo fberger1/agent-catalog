@@ -1,0 +1,287 @@
+#!/usr/bin/env python3
+"""Zero-dependency downstream helper to install, update, and diff catalog skills.
+
+Uses only the Python 3 standard library so any downstream repository can run it
+without installing extra packages.
+"""
+
+from __future__ import annotations
+
+import argparse
+import difflib
+import hashlib
+import json
+import re
+import shutil
+import subprocess
+import sys
+import tempfile
+from pathlib import Path
+from typing import Any
+
+LEAKAGE_PATTERNS: list[tuple[str, re.Pattern[str]]] = [
+    ("absolute Linux home path", re.compile(r"/home/[a-zA-Z0-9._-]+/")),
+    ("absolute macOS home path", re.compile(r"/Users/[a-zA-Z0-9._-]+/")),
+    ("absolute Windows home path", re.compile(r"C:\\Users\\")),
+    ("UUID literal", re.compile(r"\b[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}\b")),
+]
+
+
+def sha256_bytes(data: bytes) -> str:
+    return hashlib.sha256(data).hexdigest()
+
+
+def hash_dir(directory: Path) -> tuple[dict[str, str], str]:
+    files: dict[str, str] = {}
+    for p in sorted(directory.rglob("*")):
+        if p.is_file() and not p.name.startswith("."):
+            rel = p.relative_to(directory).as_posix()
+            files[rel] = sha256_bytes(p.read_bytes())
+    digest_input = "\n".join(f"{k}:{v}" for k, v in sorted(files.items())).encode("utf-8")
+    return files, sha256_bytes(digest_input)
+
+
+def resolve_source(source: str, ref: str | None) -> tuple[Path, str, Path | None]:
+    """Return (catalog_root, commit_sha, temp_dir_to_cleanup_or_None)."""
+    local = Path(source).expanduser()
+    if local.is_dir():
+        commit = "local"
+        try:
+            proc = subprocess.run(
+                ["git", "-C", str(local), "rev-parse", "HEAD"],
+                capture_output=True,
+                text=True,
+                check=False,
+            )
+            if proc.returncode == 0 and proc.stdout.strip():
+                commit = proc.stdout.strip()
+        except FileNotFoundError:
+            pass
+        return local.resolve(), commit, None
+
+    repo_url = source
+    if not repo_url.startswith(("http://", "https://", "git@", "file://")):
+        repo_url = f"https://github.com/{source}.git"
+
+    tmpdir = Path(tempfile.mkdtemp(prefix="agent-catalog-"))
+    cmd = ["git", "clone", "--depth", "1"]
+    if ref:
+        cmd.extend(["--branch", ref])
+    cmd.extend([repo_url, str(tmpdir)])
+    proc = subprocess.run(cmd, capture_output=True, text=True, check=False)
+    if proc.returncode != 0:
+        shutil.rmtree(tmpdir, ignore_errors=True)
+        raise RuntimeError(f"git clone failed: {proc.stderr.strip()}")
+    sha = subprocess.run(
+        ["git", "-C", str(tmpdir), "rev-parse", "HEAD"],
+        capture_output=True,
+        text=True,
+        check=True,
+    ).stdout.strip()
+    return tmpdir, sha, tmpdir
+
+
+def load_catalog(catalog_root: Path) -> dict[str, Any]:
+    index_path = catalog_root / "catalog.json"
+    if not index_path.is_file():
+        raise RuntimeError(f"catalog.json not found in {catalog_root}")
+    return json.loads(index_path.read_text(encoding="utf-8"))
+
+
+def load_lockfile(lock_path: Path) -> dict[str, Any]:
+    if not lock_path.is_file():
+        return {"schema": "agent-catalog-lock/v1", "source": None, "ref": None, "commit": None, "skills": {}}
+    return json.loads(lock_path.read_text(encoding="utf-8"))
+
+
+def save_lockfile(lock_path: Path, data: dict[str, Any]) -> None:
+    lock_path.parent.mkdir(parents=True, exist_ok=True)
+    lock_path.write_text(json.dumps(data, indent=2, sort_keys=False) + "\n", encoding="utf-8")
+
+
+def copy_skill(src_dir: Path, dst_dir: Path) -> tuple[dict[str, str], str]:
+    if dst_dir.exists():
+        shutil.rmtree(dst_dir)
+    shutil.copytree(src_dir, dst_dir)
+    return hash_dir(dst_dir)
+
+
+def cmd_install(args: argparse.Namespace) -> int:
+    catalog_root, commit, tmpdir = resolve_source(args.source, args.ref)
+    try:
+        catalog = load_catalog(catalog_root)
+        wanted: list[str] = []
+        if args.bundle:
+            bundles = catalog.get("bundles", {})
+            if args.bundle not in bundles:
+                print(f"ERROR: unknown bundle '{args.bundle}'", file=sys.stderr)
+                return 1
+            wanted.extend(bundles[args.bundle]["resolved_skills"])
+        if args.skills:
+            for s in args.skills.split(","):
+                s = s.strip()
+                if s and s not in wanted:
+                    wanted.append(s)
+        if not wanted:
+            print("ERROR: specify --bundle or --skills", file=sys.stderr)
+            return 1
+
+        skills_index = catalog.get("skills", {})
+        for s in wanted:
+            if s not in skills_index:
+                print(f"ERROR: unknown skill '{s}' in catalog", file=sys.stderr)
+                return 1
+
+        target_root = Path(args.target)
+        target_root.mkdir(parents=True, exist_ok=True)
+        lock_path = Path(args.lockfile)
+        lock = load_lockfile(lock_path)
+        lock["source"] = args.source
+        lock["ref"] = args.ref or catalog.get("version")
+        lock["commit"] = commit
+
+        for slug in wanted:
+            dst = target_root / slug
+            prev = lock["skills"].get(slug)
+            if dst.exists() and prev and not args.force:
+                _, current_sha = hash_dir(dst)
+                if current_sha != prev["sha256"]:
+                    print(
+                        f"ERROR: '{slug}' has local modifications. Use --force to overwrite or run 'diff' first.",
+                        file=sys.stderr,
+                    )
+                    return 1
+            src = catalog_root / skills_index[slug]["path"]
+            files, tree_sha = copy_skill(src, dst)
+            lock["skills"][slug] = {
+                "version": skills_index[slug]["version"],
+                "sha256": tree_sha,
+                "files": files,
+            }
+            print(f"Installed {slug} ({skills_index[slug]['version']})")
+
+        save_lockfile(lock_path, lock)
+        print(f"Updated {lock_path} ({len(wanted)} skill(s), commit {commit[:12]}).")
+        return 0
+    finally:
+        if tmpdir:
+            shutil.rmtree(tmpdir, ignore_errors=True)
+
+
+def cmd_update(args: argparse.Namespace) -> int:
+    lock_path = Path(args.lockfile)
+    if not lock_path.is_file():
+        print(f"ERROR: lockfile {lock_path} not found. Run 'install' first.", file=sys.stderr)
+        return 1
+    lock = load_lockfile(lock_path)
+    source = args.source or lock.get("source")
+    if not source:
+        print("ERROR: no source in lockfile; pass --source", file=sys.stderr)
+        return 1
+    installed = sorted(lock.get("skills", {}).keys())
+    if not installed:
+        print("No skills recorded in lockfile.")
+        return 0
+    ns = argparse.Namespace(
+        source=source,
+        ref=args.ref,
+        bundle=None,
+        skills=",".join(installed),
+        target=args.target,
+        lockfile=args.lockfile,
+        force=args.force,
+    )
+    return cmd_install(ns)
+
+
+def cmd_diff(args: argparse.Namespace) -> int:
+    lock_path = Path(args.lockfile)
+    if not lock_path.is_file():
+        print(f"ERROR: lockfile {lock_path} not found.", file=sys.stderr)
+        return 1
+    lock = load_lockfile(lock_path)
+    target_root = Path(args.target)
+    modified: list[str] = []
+
+    for slug, info in sorted(lock.get("skills", {}).items()):
+        local_dir = target_root / slug
+        if not local_dir.is_dir():
+            print(f"MISSING locally: {slug}")
+            modified.append(slug)
+            continue
+        _, current_sha = hash_dir(local_dir)
+        if current_sha != info["sha256"]:
+            modified.append(slug)
+            print(f"MODIFIED locally: {slug}")
+            for p in sorted(local_dir.rglob("*.md")):
+                text = p.read_text(encoding="utf-8")
+                for label, pat in LEAKAGE_PATTERNS:
+                    if pat.search(text):
+                        print(f"  WARNING ({p.relative_to(target_root)}): possible local leak ({label})")
+
+    if not modified:
+        print("All installed skills match the pinned lockfile.")
+        return 0
+
+    source = args.source or lock.get("source")
+    if source:
+        catalog_root, _, tmpdir = resolve_source(source, lock.get("ref"))
+        try:
+            catalog = load_catalog(catalog_root)
+            for slug in modified:
+                if slug not in catalog.get("skills", {}):
+                    continue
+                up_file = catalog_root / catalog["skills"][slug]["path"] / "SKILL.md"
+                lo_file = target_root / slug / "SKILL.md"
+                if up_file.is_file() and lo_file.is_file():
+                    diff_lines = difflib.unified_diff(
+                        up_file.read_text(encoding="utf-8").splitlines(keepends=True),
+                        lo_file.read_text(encoding="utf-8").splitlines(keepends=True),
+                        fromfile=f"upstream/skills/{slug}/SKILL.md",
+                        tofile=f"local/{slug}/SKILL.md",
+                    )
+                    sys.stdout.writelines(diff_lines)
+        finally:
+            if tmpdir:
+                shutil.rmtree(tmpdir, ignore_errors=True)
+    return 0
+
+
+def build_parser() -> argparse.ArgumentParser:
+    p = argparse.ArgumentParser(description="Install, update, and diff agent-catalog skills")
+    sub = p.add_subparsers(dest="command", required=True)
+
+    p_inst = sub.add_parser("install", help="Install a bundle or skill list")
+    p_inst.add_argument("--source", required=True, help="Local catalog path or GitHub owner/repo or URL")
+    p_inst.add_argument("--ref", default=None, help="Git tag or branch (for remote sources)")
+    p_inst.add_argument("--bundle", default=None, help="Bundle name from catalog.json")
+    p_inst.add_argument("--skills", default=None, help="Comma-separated skill slugs")
+    p_inst.add_argument("--target", default=".agents/skills", help="Target skills directory")
+    p_inst.add_argument("--lockfile", default="skills-lock.json", help="Lockfile path")
+    p_inst.add_argument("--force", action="store_true", help="Overwrite locally modified skills")
+    p_inst.set_defaults(func=cmd_install)
+
+    p_upd = sub.add_parser("update", help="Update locked skills to a newer ref")
+    p_upd.add_argument("--source", default=None, help="Override source from lockfile")
+    p_upd.add_argument("--ref", default=None, help="Target git tag or branch")
+    p_upd.add_argument("--target", default=".agents/skills", help="Target skills directory")
+    p_upd.add_argument("--lockfile", default="skills-lock.json", help="Lockfile path")
+    p_upd.add_argument("--force", action="store_true", help="Overwrite locally modified skills")
+    p_upd.set_defaults(func=cmd_update)
+
+    p_diff = sub.add_parser("diff", help="Show locally modified skills and unified diff against upstream")
+    p_diff.add_argument("--source", default=None, help="Override source from lockfile")
+    p_diff.add_argument("--target", default=".agents/skills", help="Target skills directory")
+    p_diff.add_argument("--lockfile", default="skills-lock.json", help="Lockfile path")
+    p_diff.set_defaults(func=cmd_diff)
+
+    return p
+
+
+def main(argv: list[str] | None = None) -> int:
+    args = build_parser().parse_args(argv)
+    return args.func(args)
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

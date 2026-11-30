@@ -1,0 +1,12 @@
+name: open-source-developer
+description: Composable skill set for an AI coding agent working on GitHub-hosted open-source software projects.
+version: "0.1.0"
+includes:
+  - common
+skills:
+  - backlog-triage
+  - issue-workflow
+  - pr-workflow
+  - record-design-decision
+  - doc-maintenance
+  - test-audit

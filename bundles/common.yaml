@@ -1,0 +1,9 @@
+name: common
+description: Foundational skills shared across all agents regardless of domain.
+version: "0.1.0"
+includes: []
+skills:
+  - writing-a-skill
+  - web-reference-sources
+  - plan-and-archive
+  - research-report

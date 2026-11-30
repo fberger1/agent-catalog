@@ -1,0 +1,14 @@
+{
+  "check-pr.md": {
+    "url": "https://raw.githubusercontent.com/paperclipai/paperclip/master/.agents/skills/check-pr/SKILL.md",
+    "commit": "953b315dfb338599bd1b27910cec650423f51acd",
+    "sha256": "cb86c773967c69bb02cefed278d282ec8a82b24e9addeec5f44c15c8307b7cbe",
+    "fetched": "2026-11-27"
+  },
+  "prcheckloop.md": {
+    "url": "https://raw.githubusercontent.com/paperclipai/paperclip/master/.agents/skills/prcheckloop/SKILL.md",
+    "commit": "953b315dfb338599bd1b27910cec650423f51acd",
+    "sha256": "ea5c63f5f8a888b3fb575abbd7982eac7e9d12062f538e0d67796ac36ca98261",
+    "fetched": "2026-11-27"
+  }
+}
