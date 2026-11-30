@@ -3,6 +3,14 @@
 All notable changes to this catalog are documented in this file.
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.3.0] - 2026-11-30
+
+### Added
+- **Knowledge-worker bundle (`bundles/knowledge-worker.yaml`, `common` + 4 = 10 skills):** `executive-communication`, `meeting-synthesis`, `competitive-analysis`, and `stakeholder-alignment`.
+- **Product manager bundle (`bundles/product-manager.yaml`, `knowledge-worker` + 2 = 12 skills):** `product-discovery` and `prd-writing`.
+- **Marketing expert bundle (`bundles/marketing-expert.yaml`, `knowledge-worker` + 2 = 12 skills):** `positioning-and-messaging` and `go-to-market-plan`.
+- **Composed `agentcompanies/v1` agents (`agents/`):** `knowledge-worker` (10 skills), `product-manager` (12 skills), and `marketing-expert` (12 skills).
+
 ## [0.2.0] - 2026-11-30
 
 ### Added

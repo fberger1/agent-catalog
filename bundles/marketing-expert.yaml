@@ -1,0 +1,8 @@
+name: marketing-expert
+description: Product positioning, messaging hierarchy, and go-to-market launch planning on top of knowledge-worker skills.
+version: "0.3.0"
+includes:
+  - knowledge-worker
+skills:
+  - positioning-and-messaging
+  - go-to-market-plan

@@ -1,0 +1,8 @@
+name: product-manager
+description: Product discovery, validation, prioritization, and testable PRD authoring on top of knowledge-worker skills.
+version: "0.3.0"
+includes:
+  - knowledge-worker
+skills:
+  - product-discovery
+  - prd-writing

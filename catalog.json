@@ -1,6 +1,6 @@
 {
   "schema": "agent-catalog/v1",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "skills": {
     "backlog-triage": {
       "name": "backlog-triage",
@@ -38,6 +38,21 @@
         "references/upstream-company-creator-SKILL.md": "de1239af214b1e1c55e3d92cf9ed68258bf312b2ab400641ae77dadeabf615bc"
       }
     },
+    "competitive-analysis": {
+      "name": "competitive-analysis",
+      "description": "Conduct an evidence-backed competitive teardown covering target ICP, positioning, pricing/business model, product strengths and gaps, and concrete strategic takeaways. Use when evaluating competitors, market alternatives, or build-vs-buy positioning. Do not use for internal architecture research (see research-report) or writing final marketing copy (see positioning-and-messaging).",
+      "version": "0.3.0",
+      "tags": [
+        "knowledge-worker",
+        "strategy",
+        "market-research"
+      ],
+      "path": "skills/competitive-analysis",
+      "sha256": "6a892a3524184af1b1af40e3e487eaae6585693bf4026bc30fd94404155e612b",
+      "files": {
+        "SKILL.md": "e1d84ff3af988a7bef386543e46b6ed1d39623c5189f5e632cf6019bc7fceb0b"
+      }
+    },
     "create-agent-adapter": {
       "name": "create-agent-adapter",
       "description": "Create or modify Paperclip agent adapters across server, UI, and CLI registries (AdapterExecutionContext, AdapterExecutionResult, session codecs, stdout transcript parsers). Use when integrating a new CLI agent, API agent, or custom runtime adapter into Paperclip. Do not use for Paperclip plugins (see paperclip-create-plugin) or company packaging (see company-creator).",
@@ -70,6 +85,21 @@
         "SKILL.md": "4d28da5d027065a10c5d42bd38439b33000747505fda5b4e16ded24563e53955"
       }
     },
+    "executive-communication": {
+      "name": "executive-communication",
+      "description": "Write clear, high-signal communications for executives, leadership teams, and boards using BLUF (Bottom Line Up Front), Pyramid Principle, SCQA framing, and structured decision memos. Use when drafting an executive summary, leadership update, board brief, escalation note, or decision proposal. Do not use for deep technical research reports (see research-report) or meeting transcripts (see meeting-synthesis).",
+      "version": "0.3.0",
+      "tags": [
+        "knowledge-worker",
+        "communication",
+        "executive"
+      ],
+      "path": "skills/executive-communication",
+      "sha256": "379d7b4ddbfcb61883241c821ed549b299791cdc17fda281487768dc05548a86",
+      "files": {
+        "SKILL.md": "094b592248bc113662edabf8ae13539af397b585fef63b30e9eccaf2cedc83d2"
+      }
+    },
     "find-skills": {
       "name": "find-skills",
       "description": "Discover, evaluate, and safely install reusable agent skills before reinventing a workflow. Use when the user asks \"find a skill for X\", \"is there a skill that can...\", or wants to extend agent capabilities for a specialized domain. Do not use to author or edit a SKILL.md from scratch (see writing-a-skill) or to copy raw documentation into references/ (see web-reference-sources).",
@@ -87,6 +117,21 @@
         "references/upstream-find-skills.md": "c00eeea0e13e74fe4a9d84ba0a8542205a1b736d65f13134fe1a6647eb14976f"
       }
     },
+    "go-to-market-plan": {
+      "name": "go-to-market-plan",
+      "description": "Design a focused go-to-market (GTM) launch plan covering ICP, acquisition channels, launch tiering, core assets, distribution sequence, funnel KPIs, and a 30/60/90-day feedback loop. Use when launching a product, feature, or new venture and planning distribution and demand generation. Do not use for defining core product positioning from scratch (see positioning-and-messaging) or product requirements (see prd-writing).",
+      "version": "0.3.0",
+      "tags": [
+        "marketing-expert",
+        "gtm",
+        "growth"
+      ],
+      "path": "skills/go-to-market-plan",
+      "sha256": "400632f24ab34755c4331effef2b87c6c8386645de01c59f6d2665be44ae3abe",
+      "files": {
+        "SKILL.md": "406e872183406db50d5a941f94c7bb593d9e4f16934c892f84550e058716ecd5"
+      }
+    },
     "issue-workflow": {
       "name": "issue-workflow",
       "description": "Work one GitHub issue from start to close using gh: read the issue and its plan, fix test-first, verify, commit only your files, push, comment and close the issue, and archive the plan. Use when asked to work on, fix, finish, or close a GitHub issue (#n), or to execute a plan in docs/plans/ tied to an issue. Do not use to find or rank open work or create issues (see backlog-triage) or to manage an open pull request (see pr-workflow).",
@@ -100,6 +145,21 @@
       "sha256": "7708f5ae157b0d33c0244ea1dd9c78148e1ef3b73c947f9ebc4bb1c8d431b693",
       "files": {
         "SKILL.md": "dcce765eedb93a599649df25ab26377f0d716b88727a944409693d94881d1b0f"
+      }
+    },
+    "meeting-synthesis": {
+      "name": "meeting-synthesis",
+      "description": "Turn raw meeting notes, transcripts, or discussion threads into structured outcomes: decisions made, owners, action items with deadlines, open risks, and a 5-line executive recap. Use when summarizing a meeting, workshop, design review, or long async thread. Do not use for drafting an executive decision proposal before a meeting (see executive-communication) or writing a research report (see research-report).",
+      "version": "0.3.0",
+      "tags": [
+        "knowledge-worker",
+        "meetings",
+        "operations"
+      ],
+      "path": "skills/meeting-synthesis",
+      "sha256": "aefec2374ceb6e31cef0aaf0f7c6cf6054586937bda2a0432cdcacf19d469802",
+      "files": {
+        "SKILL.md": "ff8e06eebdd809c97922f793b30ae6cf62efc99ceafa360e4f1f1096e5ab92c0"
       }
     },
     "paperclip-agent-contract": {
@@ -212,6 +272,21 @@
         "SKILL.md": "2eee40d4c1deb302bc8ec4c08157856867ed319177b348a95b0b49e0f64e9152"
       }
     },
+    "positioning-and-messaging": {
+      "name": "positioning-and-messaging",
+      "description": "Define sharp product positioning (competitive alternatives, unique attributes, differentiated value, best-fit ICP, market category) and a structured messaging hierarchy (headline, value pillars, proof points, objection handling). Use when positioning a product or venture, writing landing-page messaging, or refining sales/marketing narratives. Do not use for launch channel plans (see go-to-market-plan) or raw competitor teardowns (see competitive-analysis).",
+      "version": "0.3.0",
+      "tags": [
+        "marketing-expert",
+        "positioning",
+        "messaging"
+      ],
+      "path": "skills/positioning-and-messaging",
+      "sha256": "3c74d4b74563f92bd2536553dec90cfdb4d3ef194d4fc1339e6e2d85ec483b67",
+      "files": {
+        "SKILL.md": "154fee2eed9cc331860dd17fdb39356f4a07565130b1eac2321f30cb37c9bcd6"
+      }
+    },
     "pr-workflow": {
       "name": "pr-workflow",
       "description": "Prepare a branch for a GitHub pull request, inspect review comments and check status on the latest head commit, and repair failing checks in a bounded loop. Use when asked to open, prepare, check, or fix a GitHub PR, or when a push is followed by a failing check. Do not use to merge, approve, or close a PR (a person does that) or for non-GitHub forges.",
@@ -228,6 +303,36 @@
         "references/SOURCES.json": "4cc54b6fbfab7fe071e402407c1bbdff07f9a30bc3d7db8b54c95c56a7ede4b8",
         "references/check-pr.md": "cb86c773967c69bb02cefed278d282ec8a82b24e9addeec5f44c15c8307b7cbe",
         "references/prcheckloop.md": "ea5c63f5f8a888b3fb575abbd7982eac7e9d12062f538e0d67796ac36ca98261"
+      }
+    },
+    "prd-writing": {
+      "name": "prd-writing",
+      "description": "Write clear, testable Product Requirements Documents (PRDs) with problem context, target users, measurable success metrics, explicit non-goals, user flows, edge cases, acceptance criteria, and rollout plans. Use when turning a validated opportunity into buildable requirements for engineering and design. Do not use for open-ended opportunity exploration (see product-discovery) or step-by-step engineering execution plans (see plan-and-archive).",
+      "version": "0.3.0",
+      "tags": [
+        "product-manager",
+        "prd",
+        "requirements"
+      ],
+      "path": "skills/prd-writing",
+      "sha256": "f8541090dbfa2d45dafbf533b9a8010c9e5266af26ab840f7fd7c4f862fb989c",
+      "files": {
+        "SKILL.md": "3c3e2bff1d3d58897e35f35d2c69ce18f837ca9cd0724751aeb774d5a641c830"
+      }
+    },
+    "product-discovery": {
+      "name": "product-discovery",
+      "description": "Frame customer problems, map risky assumptions (desirability, viability, feasibility), design lean validation experiments, and prioritize opportunities before committing engineering build time. Use when exploring a new product idea, validating customer pain, planning user interviews, or prioritizing a roadmap. Do not use for writing a detailed implementation specification (see prd-writing) or competitive teardowns (see competitive-analysis).",
+      "version": "0.3.0",
+      "tags": [
+        "product-manager",
+        "discovery",
+        "strategy"
+      ],
+      "path": "skills/product-discovery",
+      "sha256": "b2977baf8f149d4ad4b6cfb5e2152350ba6248b54eaae9351d82a443a0301b43",
+      "files": {
+        "SKILL.md": "24bbcd5e0daa790215bba741bf0d112903b0fdfed674d350547fa28e2181dbc0"
       }
     },
     "record-design-decision": {
@@ -258,6 +363,21 @@
       "sha256": "a8534a784dedc342f8a209b98c5c400269b06f963db2c992c0089a7eb5575f55",
       "files": {
         "SKILL.md": "1ea7e4d2a4e813ce412f6a3ef73c4c77903b32fec68e70710174068267103b08"
+      }
+    },
+    "stakeholder-alignment": {
+      "name": "stakeholder-alignment",
+      "description": "Map stakeholders by influence and interest, surface hidden constraints or objections early, and prepare crisp alignment memos or pre-reads to build consensus before a decision or launch. Use when navigating cross-functional decisions, organizational change, buy-in, or conflicting priorities. Do not use for writing a 1-page executive status update (see executive-communication) or summarizing a completed meeting (see meeting-synthesis).",
+      "version": "0.3.0",
+      "tags": [
+        "knowledge-worker",
+        "alignment",
+        "leadership"
+      ],
+      "path": "skills/stakeholder-alignment",
+      "sha256": "b19cade5eecbdb333cc89cc1007b4e33b159dcd67366490076d5662415597eb5",
+      "files": {
+        "SKILL.md": "555489b577601bdee61fc0ca366dde4d24be5e9e608e21dd21aad4108acc8ef1"
       }
     },
     "test-audit": {
@@ -329,6 +449,58 @@
         "para-memory-files"
       ]
     },
+    "knowledge-worker": {
+      "name": "knowledge-worker",
+      "description": "Core business, executive communication, meeting synthesis, competitive analysis, and stakeholder alignment skills.",
+      "version": "0.3.0",
+      "includes": [
+        "common"
+      ],
+      "skills": [
+        "executive-communication",
+        "meeting-synthesis",
+        "competitive-analysis",
+        "stakeholder-alignment"
+      ],
+      "resolved_skills": [
+        "writing-a-skill",
+        "find-skills",
+        "web-reference-sources",
+        "plan-and-archive",
+        "research-report",
+        "para-memory-files",
+        "executive-communication",
+        "meeting-synthesis",
+        "competitive-analysis",
+        "stakeholder-alignment"
+      ]
+    },
+    "marketing-expert": {
+      "name": "marketing-expert",
+      "description": "Product positioning, messaging hierarchy, and go-to-market launch planning on top of knowledge-worker skills.",
+      "version": "0.3.0",
+      "includes": [
+        "knowledge-worker"
+      ],
+      "skills": [
+        "positioning-and-messaging",
+        "go-to-market-plan"
+      ],
+      "resolved_skills": [
+        "writing-a-skill",
+        "find-skills",
+        "web-reference-sources",
+        "plan-and-archive",
+        "research-report",
+        "para-memory-files",
+        "executive-communication",
+        "meeting-synthesis",
+        "competitive-analysis",
+        "stakeholder-alignment",
+        "positioning-and-messaging",
+        "go-to-market-plan"
+      ]
+    },
     "open-source-developer": {
       "name": "open-source-developer",
       "description": "Composable skill set for an AI coding agent working on GitHub-hosted open-source software projects.",
@@ -378,9 +550,79 @@
         "paperclip-create-plugin",
         "create-agent-adapter"
       ]
+    },
+    "product-manager": {
+      "name": "product-manager",
+      "description": "Product discovery, validation, prioritization, and testable PRD authoring on top of knowledge-worker skills.",
+      "version": "0.3.0",
+      "includes": [
+        "knowledge-worker"
+      ],
+      "skills": [
+        "product-discovery",
+        "prd-writing"
+      ],
+      "resolved_skills": [
+        "writing-a-skill",
+        "find-skills",
+        "web-reference-sources",
+        "plan-and-archive",
+        "research-report",
+        "para-memory-files",
+        "executive-communication",
+        "meeting-synthesis",
+        "competitive-analysis",
+        "stakeholder-alignment",
+        "product-discovery",
+        "prd-writing"
+      ]
     }
   },
   "agents": {
+    "knowledge-worker": {
+      "slug": "knowledge-worker",
+      "name": "Knowledge Worker",
+      "title": "Business Analyst & Chief of Staff",
+      "description": "Structured business operator skilled in executive communication, meeting synthesis, competitive analysis, stakeholder alignment, planning, and evidence-backed research.",
+      "version": "0.3.0",
+      "license": "MIT",
+      "path": "agents/knowledge-worker/AGENTS.md",
+      "skills": [
+        "writing-a-skill",
+        "find-skills",
+        "web-reference-sources",
+        "plan-and-archive",
+        "research-report",
+        "para-memory-files",
+        "executive-communication",
+        "meeting-synthesis",
+        "competitive-analysis",
+        "stakeholder-alignment"
+      ]
+    },
+    "marketing-expert": {
+      "slug": "marketing-expert",
+      "name": "Marketing Expert",
+      "title": "Product Marketing & Growth Lead",
+      "description": "Practical product marketer and go-to-market strategist composing knowledge-worker foundations with positioning, messaging hierarchies, and measurable GTM launch plans.",
+      "version": "0.3.0",
+      "license": "MIT",
+      "path": "agents/marketing-expert/AGENTS.md",
+      "skills": [
+        "writing-a-skill",
+        "find-skills",
+        "web-reference-sources",
+        "plan-and-archive",
+        "research-report",
+        "para-memory-files",
+        "executive-communication",
+        "meeting-synthesis",
+        "competitive-analysis",
+        "stakeholder-alignment",
+        "positioning-and-messaging",
+        "go-to-market-plan"
+      ]
+    },
     "open-source-developer": {
       "slug": "open-source-developer",
       "name": "Open-Source Developer",
@@ -430,6 +672,29 @@
         "company-creator",
         "paperclip-create-plugin",
         "create-agent-adapter"
+      ]
+    },
+    "product-manager": {
+      "slug": "product-manager",
+      "name": "Product Manager",
+      "title": "Product Manager",
+      "description": "Evidence-driven product manager composing knowledge-worker foundations with product discovery, assumption validation, and testable PRD authoring.",
+      "version": "0.3.0",
+      "license": "MIT",
+      "path": "agents/product-manager/AGENTS.md",
+      "skills": [
+        "writing-a-skill",
+        "find-skills",
+        "web-reference-sources",
+        "plan-and-archive",
+        "research-report",
+        "para-memory-files",
+        "executive-communication",
+        "meeting-synthesis",
+        "competitive-analysis",
+        "stakeholder-alignment",
+        "product-discovery",
+        "prd-writing"
       ]
     }
   }

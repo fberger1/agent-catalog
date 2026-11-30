@@ -1,0 +1,10 @@
+name: knowledge-worker
+description: Core business, executive communication, meeting synthesis, competitive analysis, and stakeholder alignment skills.
+version: "0.3.0"
+includes:
+  - common
+skills:
+  - executive-communication
+  - meeting-synthesis
+  - competitive-analysis
+  - stakeholder-alignment

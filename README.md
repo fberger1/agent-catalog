@@ -2,7 +2,7 @@
 
 A curated, versioned catalog of reusable **Agent Skills**, **Agents**, and (in future releases) **AI Companies**, built on the open [Agent Skills](https://agentskills.io) (`SKILL.md` / `skills.sh`) and [Agent Companies](https://agentcompanies.io/specification) (`agentcompanies/v1`) standards.
 
-## What is in this catalog (`v0.2.0`)
+## What is in this catalog (`v0.3.0`)
 
 ### Common skills (`bundles/common.yaml` — 6 skills)
 Useful to any AI agent across domains:
@@ -39,12 +39,37 @@ Specialist skills for building on Paperclip:
 | [`paperclip-create-plugin`](skills/paperclip-create-plugin/SKILL.md) | Scaffold and iterate on external Paperclip plugins with the CLI-first workflow. |
 | [`create-agent-adapter`](skills/create-agent-adapter/SKILL.md) | Build or modify Paperclip agent adapters across server, UI, and CLI registries. |
 
+### Knowledge-worker skills (`bundles/knowledge-worker.yaml` — `common` + 4 skills = 10)
+Core executive, analysis, and cross-functional operations skills:
+
+| Skill | Purpose |
+|---|---|
+| [`executive-communication`](skills/executive-communication/SKILL.md) | BLUF, Pyramid Principle, SCQA decision memos, and concise leadership/board status updates. |
+| [`meeting-synthesis`](skills/meeting-synthesis/SKILL.md) | Convert raw notes/transcripts into decisions, single-owner action items, open risks, and a 5-line recap. |
+| [`competitive-analysis`](skills/competitive-analysis/SKILL.md) | Evidence-backed competitor teardowns (including status quo), dated sources, and strategic implications. |
+| [`stakeholder-alignment`](skills/stakeholder-alignment/SKILL.md) | Map influence/incentives, pre-wire skeptics, steelman objections, and draft crisp alignment pre-reads. |
+
+### Product manager skills (`bundles/product-manager.yaml` — `knowledge-worker` + 2 skills = 12)
+| Skill | Purpose |
+|---|---|
+| [`product-discovery`](skills/product-discovery/SKILL.md) | Frame problems, map risky assumptions, design lean validation tests, and prioritize opportunities. |
+| [`prd-writing`](skills/prd-writing/SKILL.md) | Author testable PRDs with measurable success/guardrail metrics, explicit non-goals, edge cases, and rollout plans. |
+
+### Marketing expert skills (`bundles/marketing-expert.yaml` — `knowledge-worker` + 2 skills = 12)
+| Skill | Purpose |
+|---|---|
+| [`positioning-and-messaging`](skills/positioning-and-messaging/SKILL.md) | Define 5-element product positioning and a proof-backed messaging hierarchy with objection handling. |
+| [`go-to-market-plan`](skills/go-to-market-plan/SKILL.md) | Design a focused 1–2 channel GTM launch plan with assets, sequence, funnel KPIs, and 30/60/90-day reviews. |
+
 ### Agents (`agents/`)
 
 | Agent | Composed Skills | Standard |
 |---|---|---|
 | [`open-source-developer`](agents/open-source-developer/AGENTS.md) | `common` + `open-source-developer` (12 skills) | `agentcompanies/v1` |
 | [`paperclip-developer`](agents/paperclip-developer/AGENTS.md) | `common` + `open-source-developer` + `paperclip-expert` (17 skills) | `agentcompanies/v1` |
+| [`knowledge-worker`](agents/knowledge-worker/AGENTS.md) | `common` + `knowledge-worker` (10 skills) | `agentcompanies/v1` |
+| [`product-manager`](agents/product-manager/AGENTS.md) | `knowledge-worker` + `product-manager` (12 skills) | `agentcompanies/v1` |
+| [`marketing-expert`](agents/marketing-expert/AGENTS.md) | `knowledge-worker` + `marketing-expert` (12 skills) | `agentcompanies/v1` |
 
 ## Quick start
 
