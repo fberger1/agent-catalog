@@ -1,0 +1,14 @@
+{
+  "schemas.md": {
+    "url": "https://raw.githubusercontent.com/paperclipai/paperclip/c0f132898d2a2677312d8c72096187b27a3d9a38/skills/para-memory-files/references/schemas.md",
+    "commit": "c0f132898d2a2677312d8c72096187b27a3d9a38",
+    "sha256": "7223ba4d51f168ce4b88f9303c8e869cc661a02151cd476691e6736705d68e32",
+    "fetched": "2026-11-30"
+  },
+  "upstream-para-memory-files.md": {
+    "url": "https://raw.githubusercontent.com/paperclipai/paperclip/c0f132898d2a2677312d8c72096187b27a3d9a38/skills/para-memory-files/SKILL.md",
+    "commit": "c0f132898d2a2677312d8c72096187b27a3d9a38",
+    "sha256": "51e8e591837fb8ab77c39be03d8b32b5e80124bb8af4cb88753f02c12ee05ed3",
+    "fetched": "2026-11-30"
+  }
+}

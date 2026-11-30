@@ -1,6 +1,6 @@
 {
   "schema": "agent-catalog/v1",
-  "version": "0.1.1",
+  "version": "0.2.0",
   "skills": {
     "backlog-triage": {
       "name": "backlog-triage",
@@ -15,6 +15,44 @@
       "sha256": "8736209db3f608521ea92391c298369b96ad05e37ae2fd820535aac23b54640d",
       "files": {
         "SKILL.md": "0362d5376476fc76b5bc5cdfe479037f18ae90e6942002cd35aabd863554a8b6"
+      }
+    },
+    "company-creator": {
+      "name": "company-creator",
+      "description": "Author, validate, and maintain portable AI company packages in Paperclip's Agent Companies format (agentcompanies/v1: COMPANY.md, AGENTS.md, TEAM.md, PROJECT.md, TASK.md, SKILL.md, .paperclip.yaml). Use when creating, editing, importing, or exporting an agentcompanies/v1 company or agent package. Do not use for agent heartbeat behavior (see paperclip-agent-contract) or general board governance APIs (see paperclip-board-contract).",
+      "version": "0.2.0",
+      "tags": [
+        "paperclip",
+        "agentcompanies",
+        "packaging"
+      ],
+      "path": "skills/company-creator",
+      "sha256": "d14aa7d915ab9618c22fe7df0f766e425079cb1541f283ca3cf254833f96fe2a",
+      "files": {
+        "SKILL.md": "b529a9f05e69da2d7679bc6e177ace30ce08e93b0be88e8da50d9dda6c83f89f",
+        "references/SOURCES.json": "d16dd8cbfa5b9e198acf8e8896e821100ff688cc06098e2ddd31e215d5229aef",
+        "references/companies-spec-quickref.md": "19938d5888ad9b1e3d07488d746056edb747c49eb7529b5b55c66709cf09ee7b",
+        "references/companies-spec.md": "842593181cea94789997da9de4a56e84bc348490a95c8332404352274adf6d28",
+        "references/example-company.md": "c2958bbb85d047c13365c7b30adb077bce5377c1d8937de863eecf7d758206f2",
+        "references/from-repo-guide.md": "1e0adcec7db84da1af3415d5532a7051a2d50750e5fe9b931649fce950c7b54b",
+        "references/upstream-company-creator-SKILL.md": "de1239af214b1e1c55e3d92cf9ed68258bf312b2ab400641ae77dadeabf615bc"
+      }
+    },
+    "create-agent-adapter": {
+      "name": "create-agent-adapter",
+      "description": "Create or modify Paperclip agent adapters across server, UI, and CLI registries (AdapterExecutionContext, AdapterExecutionResult, session codecs, stdout transcript parsers). Use when integrating a new CLI agent, API agent, or custom runtime adapter into Paperclip. Do not use for Paperclip plugins (see paperclip-create-plugin) or company packaging (see company-creator).",
+      "version": "0.2.0",
+      "tags": [
+        "paperclip",
+        "adapters",
+        "runtime"
+      ],
+      "path": "skills/create-agent-adapter",
+      "sha256": "9b64fcc6cae2475adc4f0d358c24ee4c1783ba12000832630423dfcbf49c51e1",
+      "files": {
+        "SKILL.md": "9ff754254bf427ad51107cdcb313f6fb36a9397b0a7de693393372f65eea58ec",
+        "references/SOURCES.json": "87553a8edb76413032e1122d01288f7fb2cec44b59fea2086fcf51d8b83ebaa1",
+        "references/upstream-create-agent-adapter.md": "f8181f66e0cdf15ef454e52fbf52271dd05444a84524662533599510831edb9b"
       }
     },
     "doc-maintenance": {
@@ -32,6 +70,23 @@
         "SKILL.md": "4d28da5d027065a10c5d42bd38439b33000747505fda5b4e16ded24563e53955"
       }
     },
+    "find-skills": {
+      "name": "find-skills",
+      "description": "Discover, evaluate, and safely install reusable agent skills before reinventing a workflow. Use when the user asks \"find a skill for X\", \"is there a skill that can...\", or wants to extend agent capabilities for a specialized domain. Do not use to author or edit a SKILL.md from scratch (see writing-a-skill) or to copy raw documentation into references/ (see web-reference-sources).",
+      "version": "0.2.0",
+      "tags": [
+        "common",
+        "discovery",
+        "skills"
+      ],
+      "path": "skills/find-skills",
+      "sha256": "54b9e4560425f87862b3fc90b999defc0b73e6d961196633f246a378d8352288",
+      "files": {
+        "SKILL.md": "88521c764e7a2b18f1d5abac73c6c1ee14c9155131d6505fae11ba55ea958848",
+        "references/SOURCES.json": "1c40c6ab02000e0d1278f1dfe1ce8e5afd415e33e1e8d41ea5e057aa19ae2650",
+        "references/upstream-find-skills.md": "c00eeea0e13e74fe4a9d84ba0a8542205a1b736d65f13134fe1a6647eb14976f"
+      }
+    },
     "issue-workflow": {
       "name": "issue-workflow",
       "description": "Work one GitHub issue from start to close using gh: read the issue and its plan, fix test-first, verify, commit only your files, push, comment and close the issue, and archive the plan. Use when asked to work on, fix, finish, or close a GitHub issue (#n), or to execute a plan in docs/plans/ tied to an issue. Do not use to find or rank open work or create issues (see backlog-triage) or to manage an open pull request (see pr-workflow).",
@@ -45,6 +100,101 @@
       "sha256": "7708f5ae157b0d33c0244ea1dd9c78148e1ef3b73c947f9ebc4bb1c8d431b693",
       "files": {
         "SKILL.md": "dcce765eedb93a599649df25ab26377f0d716b88727a944409693d94881d1b0f"
+      }
+    },
+    "paperclip-agent-contract": {
+      "name": "paperclip-agent-contract",
+      "description": "Paperclip's agent-side contract (heartbeat, checkout, task workflow, execution policy, comments, approvals, cost reporting, skills store, external-bot runners), with verbatim upstream docs in references/. Use when building or changing how an agent, adapter, or external bot talks to Paperclip as an agent. Do not use for board-side actions (see paperclip-board-contract) or company package authoring (see company-creator).",
+      "version": "0.2.0",
+      "tags": [
+        "paperclip",
+        "contract",
+        "agents"
+      ],
+      "path": "skills/paperclip-agent-contract",
+      "sha256": "ef3eb61532923aa1520962677812fcb39543ece805fc531214d60a43db210fb4",
+      "files": {
+        "SKILL.md": "4f532737714382c001e59a4d207ac5b78b4fd1f0fe27c534423a5f895104db06",
+        "references/SOURCES.json": "0041759ee68b6d5e301cdc7a0a028406aff447a268dfb92aa3eb068355ca8f82",
+        "references/comments-and-communication.md": "e4d2e8eb2cdd556380c6b4130709ddaa4677b7db48d42cdca6041774056269f7",
+        "references/cost-reporting.md": "1f6124446b5c4e623e6cbffa0e90d21160ea7330325a100b71281644b8791584",
+        "references/create-agent-adapter.md": "c6eece6ed7303f5464eb8adecd28f77953906e7a300b0f4052108445fc0747d4",
+        "references/execution-policy.md": "0ae7d2ddce9164101d0ed6071b35e069a2416fdb32ac17c1f84e935bc96e0149",
+        "references/external-bot-conformance-tests.md": "c602cfb72d33d8e0457667352f4c9bfc969035ac8694a29ae129c30609d560ec",
+        "references/external-bot-dot-case-study.md": "8cf78d0325e27938ae1dc178b14432e719e17762af029f64035a8159c201d68f",
+        "references/external-bot-integration.md": "44398cb3094e1c65961b5e60a735556c73213e2fd14dfb628b9b4bbefd2223bf",
+        "references/external-bot-onboarding-and-prompts.md": "ab174a0d12e8aa8ef298e0308f8c6a2e50f40665c9bb2550115920ba2b68fc91",
+        "references/external-bot-release-contract.md": "55808c946789d1e6ea6fd34b43effb7204be6be7d5ab7d5720d1509361549611",
+        "references/external-bot-runner-architecture.md": "1c340cc9fd46e79a48676bb8c86561834be86d26c7eab4441d6af62eede1d99a",
+        "references/external-bot-troubleshooting-and-deployment.md": "8c473a47d99ebd78f5b1b90097d23a8eafb366816b6582b46e347b4f92322bd9",
+        "references/handling-approvals.md": "966d94d5d981520c79cb1aebf2c204dc0b87f54b37e6265bcd189fffb15bae84",
+        "references/heartbeat-protocol.md": "a55a0e4aa4a35eb1c50038c7d89cfc71a5d2282a3bd017e2676e121e67266723",
+        "references/how-agents-work.md": "1233386c45bf6996cb9276f2fa7af420c7ecad16dd4b76fce76db3792f81c75a",
+        "references/skills-store.md": "b97e1ab34d123735bccd50df7897b6a5ede9fe761458b196179b815f14aedd85",
+        "references/task-workflow.md": "0d209a366f274b9157bd28c2b0ad8784e7db002e688a3ed4b5a5f579c2122cf8"
+      }
+    },
+    "paperclip-board-contract": {
+      "name": "paperclip-board-contract",
+      "description": "Paperclip's board-side contract (company setup, org structure, managing agents and tasks, approvals, budgets, delegation, import/export, activity log), with verbatim upstream docs in references/. Use when building or changing board tooling, company bootstrapping, governance rules, or any code that creates companies, agents, goals, or routines as the board. Do not use for agent-side heartbeat behavior (see paperclip-agent-contract).",
+      "version": "0.2.0",
+      "tags": [
+        "paperclip",
+        "contract",
+        "governance"
+      ],
+      "path": "skills/paperclip-board-contract",
+      "sha256": "41df1b66cccaec44638676ada1241f48f465a4e581c805972f7f1494ebdc646e",
+      "files": {
+        "SKILL.md": "08c76aa97aea36a71c82694cf0b5ab34e1f9e87e45a30ae9b202738796e67265",
+        "references/SOURCES.json": "ed1437f2c7651bde9289af0efc8713494d9c8455c9d3ced6184280eb6a6c03ed",
+        "references/activity-log.md": "8ebc4d4e0fd7fea1f2601fa20b561720188e45e679cb16502e59a16415972e29",
+        "references/approvals.md": "25f0f5c1e01c6384816ef187d1e60d7c3ac7c81634972717dd02914384f0a140",
+        "references/costs-and-budgets.md": "194fea059b51236a29633efb3324b0cfdc2d66da28ed580113705c5214a12ad7",
+        "references/creating-a-company.md": "d162c0f047868e6244a972042831db5ce459a5830fc86f8545c8f42b2cc04200",
+        "references/dashboard.md": "51384c99c59fa33949a56a615e32fed4dd39026ab262553a6f2c0fab12f8b775",
+        "references/delegation.md": "be8a22b1fec6e764425a068ce601b1a29f474a8f4ebad2c87492b781d6f4f2b2",
+        "references/editing-first-task-texts.md": "5b37a9f42b52b2a9cfdfee2f0a967cc4ec33a38674aa10172885371d66e5aadf",
+        "references/execution-workspaces-and-runtime-services.md": "1a84424713449c299b2931ab8dc0a7b0a1d0bb6dd13630bd9f1e8cb3351e4ffd",
+        "references/importing-and-exporting.md": "0d86d7312da93be4453923dcf345ca331770b3ce8be04fe10caf0b10d3c3139d",
+        "references/managing-agents.md": "f7d4048af648ac5ab3fd9cf327a9d0de2a3d07d8d7c0c4ba84259893e20d4dd8",
+        "references/managing-tasks.md": "c9bac1dc67ad412e15e9c0d942add378fbe3b91cae9915f8d403fa4f6100a1dd",
+        "references/org-structure.md": "319581e0697fe40084eafdbb4f396ec55e9deb79aff610f7ac0adeed58309be2"
+      }
+    },
+    "paperclip-create-plugin": {
+      "name": "paperclip-create-plugin",
+      "description": "Create, scaffold, and iterate on external Paperclip plugins using the CLI-first workflow (paperclipai plugin init, local install, rebuild loop). Use when building a new Paperclip plugin, adding connector/UI/automation extensions, or debugging local plugin installation. Do not use for agent adapters (see create-agent-adapter) or agent heartbeat contracts (see paperclip-agent-contract).",
+      "version": "0.2.0",
+      "tags": [
+        "paperclip",
+        "plugins",
+        "extensions"
+      ],
+      "path": "skills/paperclip-create-plugin",
+      "sha256": "e7cbbdbd506dfc04b2d911c648213af7aba0288a7b987908c88d1ae6f182aafe",
+      "files": {
+        "SKILL.md": "7b23ed402ff8a796b921dae574507c81ee162d7a02b9d8334451a6fa28244121",
+        "references/SOURCES.json": "02e17f4f7625dd57dcf21b47132e8e290e09f8c6d071793b25346242d7e54612",
+        "references/upstream-paperclip-create-plugin.md": "6318d09f9d3aa64d583c577d1e5be2c75173a03d56d9b548db6d2318facf472a"
+      }
+    },
+    "para-memory-files": {
+      "name": "para-memory-files",
+      "description": "Use a file-based PARA memory system to store, retrieve, and organize durable knowledge across agent sessions. Use when saving durable facts, daily notes, entity records, weekly synthesis, tacit user preferences, or recalling prior context across sessions. Do not use for repository documentation (see doc-maintenance) or multi-step implementation plans (see plan-and-archive).",
+      "version": "0.2.0",
+      "tags": [
+        "common",
+        "memory",
+        "para"
+      ],
+      "path": "skills/para-memory-files",
+      "sha256": "c92043820a969bc084e8b157539684fafc7ef6904545037a6f5e2a4e3aaebb25",
+      "files": {
+        "SKILL.md": "d0322125a959f3e4165d124892b7095eaca1c167a91c914501af227d67b2fb92",
+        "references/SOURCES.json": "fdb5756a1bdd32ad5e66edb0b09539fc4db9db2d3dcd76258d7d3f2e9c9fadfc",
+        "references/schemas.md": "7223ba4d51f168ce4b88f9303c8e869cc661a02151cd476691e6736705d68e32",
+        "references/upstream-para-memory-files.md": "51e8e591837fb8ab77c39be03d8b32b5e80124bb8af4cb88753f02c12ee05ed3"
       }
     },
     "plan-and-archive": {
@@ -160,25 +310,29 @@
     "common": {
       "name": "common",
       "description": "Foundational skills shared across all agents regardless of domain.",
-      "version": "0.1.0",
+      "version": "0.2.0",
       "includes": [],
       "skills": [
         "writing-a-skill",
+        "find-skills",
         "web-reference-sources",
         "plan-and-archive",
-        "research-report"
+        "research-report",
+        "para-memory-files"
       ],
       "resolved_skills": [
         "writing-a-skill",
+        "find-skills",
         "web-reference-sources",
         "plan-and-archive",
-        "research-report"
+        "research-report",
+        "para-memory-files"
       ]
     },
     "open-source-developer": {
       "name": "open-source-developer",
       "description": "Composable skill set for an AI coding agent working on GitHub-hosted open-source software projects.",
-      "version": "0.1.0",
+      "version": "0.2.0",
       "includes": [
         "common"
       ],
@@ -192,15 +346,37 @@
       ],
       "resolved_skills": [
         "writing-a-skill",
+        "find-skills",
         "web-reference-sources",
         "plan-and-archive",
         "research-report",
+        "para-memory-files",
         "backlog-triage",
         "issue-workflow",
         "pr-workflow",
         "record-design-decision",
         "doc-maintenance",
         "test-audit"
+      ]
+    },
+    "paperclip-expert": {
+      "name": "paperclip-expert",
+      "description": "Specialist skills for building on Paperclip (agent & board contracts, agentcompanies/v1 packages, plugins, and agent adapters).",
+      "version": "0.2.0",
+      "includes": [],
+      "skills": [
+        "paperclip-agent-contract",
+        "paperclip-board-contract",
+        "company-creator",
+        "paperclip-create-plugin",
+        "create-agent-adapter"
+      ],
+      "resolved_skills": [
+        "paperclip-agent-contract",
+        "paperclip-board-contract",
+        "company-creator",
+        "paperclip-create-plugin",
+        "create-agent-adapter"
       ]
     }
   },
@@ -209,21 +385,51 @@
       "slug": "open-source-developer",
       "name": "Open-Source Developer",
       "title": "Software Engineer",
-      "description": "Disciplined open-source software engineer that follows test-first issue workflows, clean PR loops, decision registers, and evidence-backed documentation.",
-      "version": "0.1.0",
+      "description": "Disciplined open-source software engineer that follows test-first issue workflows, clean PR loops, decision registers, persistent memory, and evidence-backed documentation.",
+      "version": "0.2.0",
       "license": "MIT",
       "path": "agents/open-source-developer/AGENTS.md",
       "skills": [
         "writing-a-skill",
+        "find-skills",
         "web-reference-sources",
         "plan-and-archive",
         "research-report",
+        "para-memory-files",
         "backlog-triage",
         "issue-workflow",
         "pr-workflow",
         "record-design-decision",
         "doc-maintenance",
         "test-audit"
+      ]
+    },
+    "paperclip-developer": {
+      "slug": "paperclip-developer",
+      "name": "Paperclip Developer",
+      "title": "Paperclip Platform Engineer",
+      "description": "Software engineer specialized in building Paperclip integrations, adapters, plugins, and agentcompanies/v1 packages, composing open-source-developer and paperclip-expert skills.",
+      "version": "0.2.0",
+      "license": "MIT",
+      "path": "agents/paperclip-developer/AGENTS.md",
+      "skills": [
+        "writing-a-skill",
+        "find-skills",
+        "web-reference-sources",
+        "plan-and-archive",
+        "research-report",
+        "para-memory-files",
+        "backlog-triage",
+        "issue-workflow",
+        "pr-workflow",
+        "record-design-decision",
+        "doc-maintenance",
+        "test-audit",
+        "paperclip-agent-contract",
+        "paperclip-board-contract",
+        "company-creator",
+        "paperclip-create-plugin",
+        "create-agent-adapter"
       ]
     }
   }

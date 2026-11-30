@@ -1,0 +1,8 @@
+{
+  "upstream-create-agent-adapter.md": {
+    "url": "https://raw.githubusercontent.com/paperclipai/paperclip/c0f132898d2a2677312d8c72096187b27a3d9a38/.agents/skills/create-agent-adapter/SKILL.md",
+    "commit": "c0f132898d2a2677312d8c72096187b27a3d9a38",
+    "sha256": "f8181f66e0cdf15ef454e52fbf52271dd05444a84524662533599510831edb9b",
+    "fetched": "2026-11-30"
+  }
+}

@@ -1,0 +1,74 @@
+{
+  "activity-log.md": {
+    "url": "https://raw.githubusercontent.com/paperclipai/paperclip/master/docs/guides/board-operator/activity-log.md",
+    "commit": "09d2ef1a37c9097b983a9705ff30f5c2225fc880",
+    "sha256": "8ebc4d4e0fd7fea1f2601fa20b561720188e45e679cb16502e59a16415972e29",
+    "fetched": "2026-11-27"
+  },
+  "approvals.md": {
+    "url": "https://raw.githubusercontent.com/paperclipai/paperclip/master/docs/guides/board-operator/approvals.md",
+    "commit": "09d2ef1a37c9097b983a9705ff30f5c2225fc880",
+    "sha256": "25f0f5c1e01c6384816ef187d1e60d7c3ac7c81634972717dd02914384f0a140",
+    "fetched": "2026-11-27"
+  },
+  "costs-and-budgets.md": {
+    "url": "https://raw.githubusercontent.com/paperclipai/paperclip/master/docs/guides/board-operator/costs-and-budgets.md",
+    "commit": "f7fd3f43fe21c70d1623716b080078e1b575319b",
+    "sha256": "194fea059b51236a29633efb3324b0cfdc2d66da28ed580113705c5214a12ad7",
+    "fetched": "2026-11-27"
+  },
+  "creating-a-company.md": {
+    "url": "https://raw.githubusercontent.com/paperclipai/paperclip/master/docs/guides/board-operator/creating-a-company.md",
+    "commit": "f7fd3f43fe21c70d1623716b080078e1b575319b",
+    "sha256": "d162c0f047868e6244a972042831db5ce459a5830fc86f8545c8f42b2cc04200",
+    "fetched": "2026-11-27"
+  },
+  "dashboard.md": {
+    "url": "https://raw.githubusercontent.com/paperclipai/paperclip/master/docs/guides/board-operator/dashboard.md",
+    "commit": "455462812a28c85d9b0e9e810471a6df1fbe4afa",
+    "sha256": "51384c99c59fa33949a56a615e32fed4dd39026ab262553a6f2c0fab12f8b775",
+    "fetched": "2026-11-27"
+  },
+  "delegation.md": {
+    "url": "https://raw.githubusercontent.com/paperclipai/paperclip/master/docs/guides/board-operator/delegation.md",
+    "commit": "ce1ee9e89f588fb92a2ca1ab812202231df014a1",
+    "sha256": "be8a22b1fec6e764425a068ce601b1a29f474a8f4ebad2c87492b781d6f4f2b2",
+    "fetched": "2026-11-27"
+  },
+  "editing-first-task-texts.md": {
+    "url": "https://raw.githubusercontent.com/paperclipai/paperclip/master/docs/guides/board-operator/editing-first-task-texts.md",
+    "commit": "11921075a4462cb27032512ff8736e572402e9f7",
+    "sha256": "5b37a9f42b52b2a9cfdfee2f0a967cc4ec33a38674aa10172885371d66e5aadf",
+    "fetched": "2026-11-27"
+  },
+  "execution-workspaces-and-runtime-services.md": {
+    "url": "https://raw.githubusercontent.com/paperclipai/paperclip/master/docs/guides/board-operator/execution-workspaces-and-runtime-services.md",
+    "commit": "bf14f803d580f0bfb964e07b479856c0bfaac38c",
+    "sha256": "1a84424713449c299b2931ab8dc0a7b0a1d0bb6dd13630bd9f1e8cb3351e4ffd",
+    "fetched": "2026-11-27"
+  },
+  "importing-and-exporting.md": {
+    "url": "https://raw.githubusercontent.com/paperclipai/paperclip/master/docs/guides/board-operator/importing-and-exporting.md",
+    "commit": "9c03443c488672cfb57281b0c45d5c59502edba2",
+    "sha256": "0d86d7312da93be4453923dcf345ca331770b3ce8be04fe10caf0b10d3c3139d",
+    "fetched": "2026-11-27"
+  },
+  "managing-agents.md": {
+    "url": "https://raw.githubusercontent.com/paperclipai/paperclip/master/docs/guides/board-operator/managing-agents.md",
+    "commit": "f7fd3f43fe21c70d1623716b080078e1b575319b",
+    "sha256": "f7d4048af648ac5ab3fd9cf327a9d0de2a3d07d8d7c0c4ba84259893e20d4dd8",
+    "fetched": "2026-11-27"
+  },
+  "managing-tasks.md": {
+    "url": "https://raw.githubusercontent.com/paperclipai/paperclip/master/docs/guides/board-operator/managing-tasks.md",
+    "commit": "09d2ef1a37c9097b983a9705ff30f5c2225fc880",
+    "sha256": "c9bac1dc67ad412e15e9c0d942add378fbe3b91cae9915f8d403fa4f6100a1dd",
+    "fetched": "2026-11-27"
+  },
+  "org-structure.md": {
+    "url": "https://raw.githubusercontent.com/paperclipai/paperclip/master/docs/guides/board-operator/org-structure.md",
+    "commit": "ce1ee9e89f588fb92a2ca1ab812202231df014a1",
+    "sha256": "319581e0697fe40084eafdbb4f396ec55e9deb79aff610f7ac0adeed58309be2",
+    "fetched": "2026-11-27"
+  }
+}

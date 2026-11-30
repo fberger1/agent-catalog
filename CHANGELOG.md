@@ -3,6 +3,18 @@
 All notable changes to this catalog are documented in this file.
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.2.0] - 2026-11-30
+
+### Added
+- **Common skills (`bundles/common.yaml`, now 6 skills):**
+  - `find-skills` (safely adapted from `vercel-labs/skills/find-skills` with local-first search, license/script safety gate, and Paperclip Skills Store awareness).
+  - `para-memory-files` (adapted from Paperclip's PARA persistent memory skill with upstream `schemas.md`).
+- **Paperclip expert bundle (`bundles/paperclip-expert.yaml`, 5 skills):** `paperclip-agent-contract`, `paperclip-board-contract`, `company-creator`, `paperclip-create-plugin`, and `create-agent-adapter`, each with verbatim upstream references and verified `SOURCES.json` provenance.
+- **Composed agent (`agents/paperclip-developer/AGENTS.md`):** `agentcompanies/v1` agent composing all 17 skills (`common` + `open-source-developer` + `paperclip-expert`).
+
+### Changed
+- Updated `agents/open-source-developer/AGENTS.md` to include `find-skills` and `para-memory-files` (12 skills).
+
 ## [0.1.1] - 2026-11-30
 
 ### Added

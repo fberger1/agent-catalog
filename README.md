@@ -2,19 +2,21 @@
 
 A curated, versioned catalog of reusable **Agent Skills**, **Agents**, and (in future releases) **AI Companies**, built on the open [Agent Skills](https://agentskills.io) (`SKILL.md` / `skills.sh`) and [Agent Companies](https://agentcompanies.io/specification) (`agentcompanies/v1`) standards.
 
-## What is in this catalog (`v0.1.0`)
+## What is in this catalog (`v0.2.0`)
 
-### Common skills (`bundles/common.yaml`)
+### Common skills (`bundles/common.yaml` — 6 skills)
 Useful to any AI agent across domains:
 
 | Skill | Purpose |
 |---|---|
 | [`writing-a-skill`](skills/writing-a-skill/SKILL.md) | Author and maintain `SKILL.md` files with routing-style descriptions and multi-harness links. |
+| [`find-skills`](skills/find-skills/SKILL.md) | Discover, vet (reputation, license, script safety), and install existing skills from your catalog, Paperclip Store, or `skills.sh`. |
 | [`web-reference-sources`](skills/web-reference-sources/SKILL.md) | Copy web/GitHub documents into `references/` unchanged with `SOURCES.json` provenance and SHA-256 checks. |
 | [`plan-and-archive`](skills/plan-and-archive/SKILL.md) | Write tracked plans in `docs/plans/`, archive them to `docs/archive/` via `git mv`, and present decisions consistently. |
 | [`research-report`](skills/research-report/SKILL.md) | Write evidence-backed research reports in `docs/research/` opening with a one-screen executive summary. |
+| [`para-memory-files`](skills/para-memory-files/SKILL.md) | Persistent file-based PARA memory (knowledge graph, daily notes, tacit knowledge) across sessions. |
 
-### Open-source developer skills (`bundles/open-source-developer.yaml`)
+### Open-source developer skills (`bundles/open-source-developer.yaml` — `common` + 6 skills = 12)
 Includes `common` plus 6 software-engineering workflow skills:
 
 | Skill | Purpose |
@@ -26,11 +28,23 @@ Includes `common` plus 6 software-engineering workflow skills:
 | [`doc-maintenance`](skills/doc-maintenance/SKILL.md) | Detect and fix documentation drift against code and git history with minimal edits. |
 | [`test-audit`](skills/test-audit/SKILL.md) | Review test suites for redundant or vacuous tests using a strict four-question decision gate. |
 
+### Paperclip expert skills (`bundles/paperclip-expert.yaml` — 5 skills)
+Specialist skills for building on Paperclip:
+
+| Skill | Purpose |
+|---|---|
+| [`paperclip-agent-contract`](skills/paperclip-agent-contract/SKILL.md) | Agent-side heartbeat, checkout, task workflow, execution policy, approvals, skills store, and external-bot runner contract. |
+| [`paperclip-board-contract`](skills/paperclip-board-contract/SKILL.md) | Board-side company setup, org structure, agent/task governance, budgets, import/export, and activity log contract. |
+| [`company-creator`](skills/company-creator/SKILL.md) | Author and validate portable `agentcompanies/v1` packages (`COMPANY.md`, `AGENTS.md`, `PROJECT.md`, `TASK.md`, `.paperclip.yaml`). |
+| [`paperclip-create-plugin`](skills/paperclip-create-plugin/SKILL.md) | Scaffold and iterate on external Paperclip plugins with the CLI-first workflow. |
+| [`create-agent-adapter`](skills/create-agent-adapter/SKILL.md) | Build or modify Paperclip agent adapters across server, UI, and CLI registries. |
+
 ### Agents (`agents/`)
 
-| Agent | Bundle / Skills | Standard |
+| Agent | Composed Skills | Standard |
 |---|---|---|
-| [`open-source-developer`](agents/open-source-developer/AGENTS.md) | All 10 skills (`common` + `open-source-developer`) | `agentcompanies/v1` |
+| [`open-source-developer`](agents/open-source-developer/AGENTS.md) | `common` + `open-source-developer` (12 skills) | `agentcompanies/v1` |
+| [`paperclip-developer`](agents/paperclip-developer/AGENTS.md) | `common` + `open-source-developer` + `paperclip-expert` (17 skills) | `agentcompanies/v1` |
 
 ## Quick start
 

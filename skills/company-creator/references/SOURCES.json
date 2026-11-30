@@ -1,0 +1,32 @@
+{
+  "companies-spec-quickref.md": {
+    "url": "https://raw.githubusercontent.com/paperclipai/paperclip/master/.agents/skills/company-creator/references/companies-spec.md",
+    "commit": "eb647ab2dbd4b8e4e71029fd5753463df2ce5d8c",
+    "sha256": "19938d5888ad9b1e3d07488d746056edb747c49eb7529b5b55c66709cf09ee7b",
+    "fetched": "2026-11-27"
+  },
+  "companies-spec.md": {
+    "url": "https://raw.githubusercontent.com/paperclipai/paperclip/master/docs/companies/companies-spec.md",
+    "commit": "2e76a2a5541e260ebaaad3d77a58c192704ca6e1",
+    "sha256": "842593181cea94789997da9de4a56e84bc348490a95c8332404352274adf6d28",
+    "fetched": "2026-11-27"
+  },
+  "example-company.md": {
+    "url": "https://raw.githubusercontent.com/paperclipai/paperclip/master/.agents/skills/company-creator/references/example-company.md",
+    "commit": "ce1ee9e89f588fb92a2ca1ab812202231df014a1",
+    "sha256": "c2958bbb85d047c13365c7b30adb077bce5377c1d8937de863eecf7d758206f2",
+    "fetched": "2026-11-27"
+  },
+  "from-repo-guide.md": {
+    "url": "https://raw.githubusercontent.com/paperclipai/paperclip/master/.agents/skills/company-creator/references/from-repo-guide.md",
+    "commit": "eb647ab2dbd4b8e4e71029fd5753463df2ce5d8c",
+    "sha256": "1e0adcec7db84da1af3415d5532a7051a2d50750e5fe9b931649fce950c7b54b",
+    "fetched": "2026-11-27"
+  },
+  "upstream-company-creator-SKILL.md": {
+    "url": "https://raw.githubusercontent.com/paperclipai/paperclip/master/.agents/skills/company-creator/SKILL.md",
+    "commit": "ce1ee9e89f588fb92a2ca1ab812202231df014a1",
+    "sha256": "de1239af214b1e1c55e3d92cf9ed68258bf312b2ab400641ae77dadeabf615bc",
+    "fetched": "2026-11-27"
+  }
+}

@@ -1,0 +1,10 @@
+name: paperclip-expert
+description: Specialist skills for building on Paperclip (agent & board contracts, agentcompanies/v1 packages, plugins, and agent adapters).
+version: "0.2.0"
+includes: []
+skills:
+  - paperclip-agent-contract
+  - paperclip-board-contract
+  - company-creator
+  - paperclip-create-plugin
+  - create-agent-adapter

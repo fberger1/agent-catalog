@@ -1,0 +1,8 @@
+{
+  "upstream-paperclip-create-plugin.md": {
+    "url": "https://raw.githubusercontent.com/paperclipai/paperclip/c0f132898d2a2677312d8c72096187b27a3d9a38/.agents/skills/paperclip-create-plugin/SKILL.md",
+    "commit": "c0f132898d2a2677312d8c72096187b27a3d9a38",
+    "sha256": "6318d09f9d3aa64d583c577d1e5be2c75173a03d56d9b548db6d2318facf472a",
+    "fetched": "2026-11-30"
+  }
+}
