@@ -3,6 +3,13 @@
 All notable changes to this catalog are documented in this file.
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.4.0] - 2026-11-30
+
+### Added
+- **First complete AI Company package (`companies/lean-saas-venture/`):** `agentcompanies/v1` + `.paperclip.yaml` sidecar combining 4 cross-functional roles (`ceo`, `product-manager`, `marketing-lead`, `lead-engineer`), `mvp-launch` project, initial discovery task, weekly executive review routine, budgets, and auto-synced package skills.
+- **Company validation & indexing:** `scripts/validate_catalog.py` now validates company packages (single root CEO, acyclic `reportsTo` tree, project/task slug references, YAML block-style `.paperclip.yaml`, and leakage checks); `scripts/build_catalog_index.py` indexes `companies` in `catalog.json` and keeps company-local skill copies synced with canonical `skills/`.
+- **Downstream → upstream PR helper:** added `propose-upstream` to `scripts/sync_skills.py` with fail-closed leakage checks, unified diff preview, and optional `--create-pr` via `gh`.
+
 ## [0.3.0] - 2026-11-30
 
 ### Added

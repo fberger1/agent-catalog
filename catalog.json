@@ -1,6 +1,6 @@
 {
   "schema": "agent-catalog/v1",
-  "version": "0.3.0",
+  "version": "0.4.0",
   "skills": {
     "backlog-triage": {
       "name": "backlog-triage",
@@ -695,6 +695,51 @@
         "stakeholder-alignment",
         "product-discovery",
         "prd-writing"
+      ]
+    }
+  },
+  "companies": {
+    "lean-saas-venture": {
+      "slug": "lean-saas-venture",
+      "name": "Lean SaaS Venture",
+      "description": "Cross-functional AI startup team combining CEO strategy, product discovery, go-to-market positioning, and test-first software engineering.",
+      "version": "0.4.0",
+      "license": "MIT",
+      "path": "companies/lean-saas-venture",
+      "agents": [
+        "ceo",
+        "lead-engineer",
+        "marketing-lead",
+        "product-manager"
+      ],
+      "projects": [
+        "mvp-launch"
+      ],
+      "tasks": [
+        "validate-and-spec-mvp",
+        "weekly-executive-review"
+      ],
+      "skills": [
+        "backlog-triage",
+        "competitive-analysis",
+        "doc-maintenance",
+        "executive-communication",
+        "find-skills",
+        "go-to-market-plan",
+        "issue-workflow",
+        "meeting-synthesis",
+        "para-memory-files",
+        "plan-and-archive",
+        "positioning-and-messaging",
+        "pr-workflow",
+        "prd-writing",
+        "product-discovery",
+        "record-design-decision",
+        "research-report",
+        "stakeholder-alignment",
+        "test-audit",
+        "web-reference-sources",
+        "writing-a-skill"
       ]
     }
   }

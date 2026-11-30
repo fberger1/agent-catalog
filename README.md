@@ -2,7 +2,7 @@
 
 A curated, versioned catalog of reusable **Agent Skills**, **Agents**, and (in future releases) **AI Companies**, built on the open [Agent Skills](https://agentskills.io) (`SKILL.md` / `skills.sh`) and [Agent Companies](https://agentcompanies.io/specification) (`agentcompanies/v1`) standards.
 
-## What is in this catalog (`v0.3.0`)
+## What is in this catalog (`v0.4.0`)
 
 ### Common skills (`bundles/common.yaml` — 6 skills)
 Useful to any AI agent across domains:
@@ -71,6 +71,17 @@ Core executive, analysis, and cross-functional operations skills:
 | [`product-manager`](agents/product-manager/AGENTS.md) | `knowledge-worker` + `product-manager` (12 skills) | `agentcompanies/v1` |
 | [`marketing-expert`](agents/marketing-expert/AGENTS.md) | `knowledge-worker` + `marketing-expert` (12 skills) | `agentcompanies/v1` |
 
+### Companies (`companies/`)
+
+| Company | Agents | Starter Work & Governance | Standard |
+|---|---|---|---|
+| [`lean-saas-venture`](companies/lean-saas-venture/COMPANY.md) | 4 (`ceo`, `product-manager`, `marketing-lead`, `lead-engineer`) | `mvp-launch` project, initial discovery task, weekly executive review routine, monthly budgets & `.paperclip.yaml` | `agentcompanies/v1` + `paperclip/v1` |
+
+Import a company package into Paperclip with `companies.sh`:
+```bash
+npx companies.sh add fberger1/agent-catalog/companies/lean-saas-venture
+```
+
 ## Quick start
 
 ### Option A — Install with `skills.sh`
@@ -130,7 +141,7 @@ For example, a future `paperclip-developer` agent composes `common` + `open-sour
 ## Keeping downstream customizations clean & contributing upstream
 
 1. **Keep project-specific rules in your repository's `AGENTS.md`** (test commands, doc paths, glossary checks, CI quirks). Never hardcode project names or private paths inside an installed catalog skill.
-2. **When you improve a generic skill**, run `sync_skills.py diff` (or `sync_skills.py propose-upstream <skill>`) to inspect your diff against the pinned upstream version, ensure no project-specific terms leaked, and open a pull request on this repository.
+2. **When you improve a generic skill**, run `sync_skills.py propose-upstream --skill <slug>` to leak-check your diff (and pass `--create-pr` to open a PR via `gh`).
 
 ## Development & validation
 

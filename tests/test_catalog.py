@@ -256,3 +256,89 @@ def test_paperclip_import_and_upload_cli() -> None:
     assert up_body["sharingScope"] == "company"
     assert str(up_body["idempotencyKey"]).startswith("agent-catalog:research-report:")
     assert "# Research Report" in str(up_body["markdown"])
+
+
+def test_company_validation_catches_flow_yaml_and_reports_to_cycle(tmp_path: Path) -> None:
+    shutil.copytree(REPO_ROOT / "skills", tmp_path / "skills")
+    shutil.copytree(REPO_ROOT / "bundles", tmp_path / "bundles")
+    shutil.copytree(REPO_ROOT / "agents", tmp_path / "agents")
+    shutil.copytree(REPO_ROOT / "companies", tmp_path / "companies")
+
+    co = tmp_path / "companies" / "lean-saas-venture"
+    # Break .paperclip.yaml with flow syntax
+    pc = co / ".paperclip.yaml"
+    pc.write_text(pc.read_text(encoding="utf-8") + "tags: [a, b]\n", encoding="utf-8")
+    # Break reportsTo to create a cycle between ceo and lead-engineer
+    ceo_md = co / "agents" / "ceo" / "AGENTS.md"
+    ceo_md.write_text(
+        ceo_md.read_text(encoding="utf-8").replace("reportsTo: null", "reportsTo: lead-engineer"),
+        encoding="utf-8",
+    )
+
+    errors = validate_catalog.validate_catalog(tmp_path)
+    joined = "\n".join(errors)
+    assert "YAML block style" in joined
+    assert "expected exactly 1 root agent" in joined
+    assert "circular reportsTo chain" in joined
+
+
+def test_propose_upstream_blocks_leaks_and_passes_clean_edit(
+    tmp_path: Path, capsys: pytest.CaptureFixture[str]
+) -> None:
+    target = tmp_path / ".agents" / "skills"
+    lockfile = tmp_path / "skills-lock.json"
+
+    assert (
+        sync_skills.main(
+            [
+                "install",
+                "--source",
+                str(REPO_ROOT),
+                "--skills",
+                "executive-communication",
+                "--target",
+                str(target),
+                "--lockfile",
+                str(lockfile),
+            ]
+        )
+        == 0
+    )
+
+    skill_md = target / "executive-communication" / "SKILL.md"
+    orig = skill_md.read_text(encoding="utf-8")
+
+    # 1. Leak in local edit -> fail closed (exit 1)
+    skill_md.write_text(orig + "\nPrivate path /home/alice/notes.md\n", encoding="utf-8")
+    rc_leak = sync_skills.main(
+        [
+            "propose-upstream",
+            "--skill",
+            "executive-communication",
+            "--target",
+            str(target),
+            "--lockfile",
+            str(lockfile),
+        ]
+    )
+    assert rc_leak == 1
+    assert "local leakage" in capsys.readouterr().err
+
+    # 2. Clean generic edit -> passes dry-run with unified diff
+    skill_md.write_text(orig + "\n- Keep slide decks under 10 slides.\n", encoding="utf-8")
+    capsys.readouterr()
+    rc_clean = sync_skills.main(
+        [
+            "propose-upstream",
+            "--skill",
+            "executive-communication",
+            "--target",
+            str(target),
+            "--lockfile",
+            str(lockfile),
+        ]
+    )
+    assert rc_clean == 0
+    out = capsys.readouterr().out
+    assert "+- Keep slide decks under 10 slides." in out
+    assert "Leak check passed" in out

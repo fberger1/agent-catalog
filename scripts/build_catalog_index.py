@@ -7,6 +7,7 @@ import argparse
 import hashlib
 import json
 import re
+import shutil
 import sys
 from pathlib import Path
 from typing import Any
@@ -94,13 +95,84 @@ def build_index(root: Path) -> dict[str, Any]:
                 "skills": list(fm.get("skills") or []),
             }
 
+    companies_out: dict[str, Any] = {}
+    companies_dir = root / "companies"
+    if companies_dir.is_dir():
+        for co_dir in sorted(companies_dir.iterdir()):
+            if not co_dir.is_dir() or not (co_dir / "COMPANY.md").is_file():
+                continue
+            co_fm, _ = parse_frontmatter(co_dir / "COMPANY.md")
+            co_agents: list[str] = []
+            co_skills: set[str] = set()
+            if (co_dir / "agents").is_dir():
+                for a_dir in sorted((co_dir / "agents").iterdir()):
+                    if a_dir.is_dir() and (a_dir / "AGENTS.md").is_file():
+                        co_agents.append(a_dir.name)
+                        a_fm, _ = parse_frontmatter(a_dir / "AGENTS.md")
+                        co_skills.update(a_fm.get("skills") or [])
+            co_projects = (
+                sorted(
+                    p.name
+                    for p in (co_dir / "projects").iterdir()
+                    if p.is_dir() and (p / "PROJECT.md").is_file()
+                )
+                if (co_dir / "projects").is_dir()
+                else []
+            )
+            co_tasks = (
+                sorted(
+                    t.name
+                    for t in (co_dir / "tasks").iterdir()
+                    if t.is_dir() and (t / "TASK.md").is_file()
+                )
+                if (co_dir / "tasks").is_dir()
+                else []
+            )
+            companies_out[co_dir.name] = {
+                "slug": co_fm["slug"],
+                "name": co_fm["name"],
+                "description": co_fm["description"],
+                "version": str(co_fm.get("version", "0.1.0")),
+                "license": co_fm.get("license", "MIT"),
+                "path": f"companies/{co_dir.name}",
+                "agents": co_agents,
+                "projects": co_projects,
+                "tasks": co_tasks,
+                "skills": sorted(co_skills),
+            }
+
     return {
         "schema": "agent-catalog/v1",
         "version": detect_catalog_version(root),
         "skills": skills_out,
         "bundles": bundles_out,
         "agents": agents_out,
+        "companies": companies_out,
     }
+
+
+def sync_company_skills(root: Path, index: dict[str, Any], *, check: bool = False) -> list[str]:
+    """Keep companies/<co>/skills/<slug>/SKILL.md synced with canonical skills/<slug>/SKILL.md."""
+    drift: list[str] = []
+    for co_slug, co_info in sorted(index.get("companies", {}).items()):
+        co_skills_root = root / "companies" / co_slug / "skills"
+        expected_slugs = set(co_info["skills"])
+        if co_skills_root.is_dir():
+            for existing in sorted(co_skills_root.iterdir()):
+                if existing.is_dir() and existing.name not in expected_slugs:
+                    drift.append(f"companies/{co_slug}/skills/{existing.name} (stale)")
+                    if not check:
+                        shutil.rmtree(existing)
+        for s_slug in sorted(expected_slugs):
+            src = root / "skills" / s_slug / "SKILL.md"
+            dst = co_skills_root / s_slug / "SKILL.md"
+            src_bytes = src.read_bytes()
+            if not dst.is_file() or dst.read_bytes() != src_bytes:
+                drift.append(f"companies/{co_slug}/skills/{s_slug}/SKILL.md")
+                if not check:
+                    dst.parent.mkdir(parents=True, exist_ok=True)
+                    dst.write_bytes(src_bytes)
+    return drift
 
 
 def build_paperclip_manifest(index: dict[str, Any]) -> dict[str, Any]:
@@ -133,18 +205,20 @@ def main(argv: list[str] | None = None) -> int:
             for path, rendered in targets
             if not path.is_file() or path.read_text(encoding="utf-8") != rendered
         ]
+        stale.extend(sync_company_skills(root, index, check=True))
         if stale:
             print(
                 f"ERROR: {', '.join(stale)} missing or out of date. Run: python3 scripts/build_catalog_index.py",
                 file=sys.stderr,
             )
             return 1
-        print("catalog.json and paperclip.skills.json are up to date.")
+        print("catalog.json, paperclip.skills.json, and company skills are up to date.")
         return 0
 
+    sync_company_skills(root, index, check=False)
     for path, rendered in targets:
         path.write_text(rendered, encoding="utf-8")
-    print(f"Wrote catalog.json and paperclip.skills.json (version {index['version']}).")
+    print(f"Wrote catalog.json, paperclip.skills.json, and synced company skills (version {index['version']}).")
     return 0
 
 

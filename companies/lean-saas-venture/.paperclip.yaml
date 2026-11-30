@@ -1,0 +1,39 @@
+schema: paperclip/v1
+agents:
+  ceo:
+    role: ceo
+    capabilities: Strategy, cross-functional prioritization, weekly executive reviews, and board communication.
+    budgetMonthlyCents: 10000
+    permissions:
+      canCreateAgents: true
+      canAssignTasks: true
+    adapter:
+      type: claude_local
+  product-manager:
+    role: pm
+    capabilities: Customer discovery, assumption mapping, roadmap prioritization, and testable PRD authoring.
+    budgetMonthlyCents: 10000
+    adapter:
+      type: claude_local
+  marketing-lead:
+    role: cmo
+    capabilities: Competitive analysis, product positioning, messaging hierarchy, and focused GTM launch planning.
+    budgetMonthlyCents: 10000
+    adapter:
+      type: claude_local
+  lead-engineer:
+    role: engineer
+    capabilities: Architecture decisions, test-first implementation, PR reviews, test audits, and documentation maintenance.
+    budgetMonthlyCents: 15000
+    adapter:
+      type: claude_local
+tasks:
+  validate-and-spec-mvp:
+    status: todo
+    priority: high
+routines:
+  weekly-executive-review:
+    triggers:
+      - kind: schedule
+        cronExpression: "0 9 * * 1"
+        timezone: UTC

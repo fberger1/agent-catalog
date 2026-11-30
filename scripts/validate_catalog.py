@@ -225,6 +225,161 @@ def validate_catalog(root: Path) -> list[str]:
                 errors.append(f"{rel}: body is empty")
             check_leakage(agent_md, rel, errors)
 
+    # 4. Validate companies
+    companies_dir = root / "companies"
+    if companies_dir.is_dir():
+        for co_dir in sorted(companies_dir.iterdir()):
+            if not co_dir.is_dir() or co_dir.name.startswith("."):
+                continue
+            co_md = co_dir / "COMPANY.md"
+            rel_co = co_md.relative_to(root)
+            if not co_md.is_file():
+                errors.append(f"companies/{co_dir.name}: missing COMPANY.md")
+                continue
+            try:
+                co_fm, co_body = parse_frontmatter(co_md)
+            except ValueError as exc:
+                errors.append(f"{rel_co}: {exc}")
+                continue
+            if co_fm.get("schema") != "agentcompanies/v1":
+                errors.append(f"{rel_co}: schema must be 'agentcompanies/v1'")
+            if co_fm.get("slug") != co_dir.name:
+                errors.append(f"{rel_co}: slug '{co_fm.get('slug')}' must match folder '{co_dir.name}'")
+            for req in ("name", "description"):
+                if not isinstance(co_fm.get(req), str) or not co_fm[req].strip():
+                    errors.append(f"{rel_co}: missing non-empty '{req}'")
+            if not isinstance(co_fm.get("goals"), list) or not co_fm["goals"]:
+                errors.append(f"{rel_co}: 'goals' must be a non-empty list")
+            if not co_body.strip():
+                errors.append(f"{rel_co}: body is empty")
+            check_leakage(co_md, rel_co, errors)
+
+            # Company agents
+            co_agents: dict[str, dict[str, Any]] = {}
+            co_agents_dir = co_dir / "agents"
+            if not co_agents_dir.is_dir():
+                errors.append(f"companies/{co_dir.name}: missing agents/ directory")
+            else:
+                for a_dir in sorted(co_agents_dir.iterdir()):
+                    if not a_dir.is_dir() or a_dir.name.startswith("."):
+                        continue
+                    a_md = a_dir / "AGENTS.md"
+                    rel_a = a_md.relative_to(root)
+                    if not a_md.is_file():
+                        errors.append(f"companies/{co_dir.name}/agents/{a_dir.name}: missing AGENTS.md")
+                        continue
+                    try:
+                        a_fm, a_body = parse_frontmatter(a_md)
+                    except ValueError as exc:
+                        errors.append(f"{rel_a}: {exc}")
+                        continue
+                    for req in ("name", "title"):
+                        if not isinstance(a_fm.get(req), str) or not a_fm[req].strip():
+                            errors.append(f"{rel_a}: missing non-empty '{req}'")
+                    if not a_body.strip():
+                        errors.append(f"{rel_a}: body is empty")
+                    for s in a_fm.get("skills") or []:
+                        if s not in skill_slugs:
+                            errors.append(f"{rel_a}: unknown catalog skill '{s}'")
+                        elif not (co_dir / "skills" / s / "SKILL.md").is_file():
+                            errors.append(
+                                f"{rel_a}: referenced skill '{s}' missing from companies/{co_dir.name}/skills/{s}/SKILL.md"
+                            )
+                    check_leakage(a_md, rel_a, errors)
+                    co_agents[a_dir.name] = a_fm
+
+                roots = [slug for slug, fm in co_agents.items() if fm.get("reportsTo") is None]
+                if len(roots) != 1:
+                    errors.append(
+                        f"companies/{co_dir.name}: expected exactly 1 root agent (reportsTo: null), found {len(roots)}"
+                    )
+                for slug, fm in co_agents.items():
+                    mgr = fm.get("reportsTo")
+                    if mgr is not None and mgr not in co_agents:
+                        errors.append(f"companies/{co_dir.name}/agents/{slug}: reportsTo unknown agent '{mgr}'")
+                    seen: set[str] = {slug}
+                    cur = mgr
+                    while cur in co_agents:
+                        if cur in seen:
+                            errors.append(f"companies/{co_dir.name}/agents/{slug}: circular reportsTo chain")
+                            break
+                        seen.add(cur)
+                        cur = co_agents[cur].get("reportsTo")
+
+            # Company projects
+            co_projects: set[str] = set()
+            co_proj_dir = co_dir / "projects"
+            if co_proj_dir.is_dir():
+                for p_dir in sorted(co_proj_dir.iterdir()):
+                    if not p_dir.is_dir() or p_dir.name.startswith("."):
+                        continue
+                    p_md = p_dir / "PROJECT.md"
+                    rel_p = p_md.relative_to(root)
+                    if not p_md.is_file():
+                        errors.append(f"companies/{co_dir.name}/projects/{p_dir.name}: missing PROJECT.md")
+                        continue
+                    try:
+                        p_fm, _ = parse_frontmatter(p_md)
+                    except ValueError as exc:
+                        errors.append(f"{rel_p}: {exc}")
+                        continue
+                    if p_fm.get("slug") != p_dir.name:
+                        errors.append(f"{rel_p}: slug '{p_fm.get('slug')}' must match folder '{p_dir.name}'")
+                    owner = p_fm.get("owner")
+                    if owner and owner not in co_agents:
+                        errors.append(f"{rel_p}: owner '{owner}' is not a company agent")
+                    check_leakage(p_md, rel_p, errors)
+                    co_projects.add(p_dir.name)
+
+            # Company tasks
+            co_tasks_dir = co_dir / "tasks"
+            if co_tasks_dir.is_dir():
+                for t_dir in sorted(co_tasks_dir.iterdir()):
+                    if not t_dir.is_dir() or t_dir.name.startswith("."):
+                        continue
+                    t_md = t_dir / "TASK.md"
+                    rel_t = t_md.relative_to(root)
+                    if not t_md.is_file():
+                        errors.append(f"companies/{co_dir.name}/tasks/{t_dir.name}: missing TASK.md")
+                        continue
+                    try:
+                        t_fm, _ = parse_frontmatter(t_md)
+                    except ValueError as exc:
+                        errors.append(f"{rel_t}: {exc}")
+                        continue
+                    assignee = t_fm.get("assignee")
+                    if assignee and assignee not in co_agents:
+                        errors.append(f"{rel_t}: assignee '{assignee}' is not a company agent")
+                    proj = t_fm.get("project")
+                    if proj and proj not in co_projects:
+                        errors.append(f"{rel_t}: project '{proj}' is not a company project")
+                    check_leakage(t_md, rel_t, errors)
+
+            # Optional .paperclip.yaml vendor extension
+            pc_yaml = co_dir / ".paperclip.yaml"
+            if pc_yaml.is_file():
+                rel_pc = pc_yaml.relative_to(root)
+                raw_pc = pc_yaml.read_text(encoding="utf-8")
+                try:
+                    pc_data = yaml.safe_load(raw_pc)
+                except yaml.YAMLError as exc:
+                    errors.append(f"{rel_pc}: invalid YAML: {exc}")
+                    pc_data = None
+                if isinstance(pc_data, dict):
+                    if pc_data.get("schema") != "paperclip/v1":
+                        errors.append(f"{rel_pc}: schema must be 'paperclip/v1'")
+                    for lineno, line in enumerate(raw_pc.splitlines(), 1):
+                        stripped = line.split("#", 1)[0].strip()
+                        if ":" in stripped:
+                            val = stripped.split(":", 1)[1].strip()
+                            if (val.startswith("[") and val.endswith("]")) or (
+                                val.startswith("{") and val.endswith("}")
+                            ):
+                                errors.append(
+                                    f"{rel_pc}:{lineno}: use YAML block style instead of flow list/map '{val}'"
+                                )
+                check_leakage(pc_yaml, rel_pc, errors)
+
     return errors
 
 
@@ -245,8 +400,14 @@ def main() -> int:
         if (root / "agents").is_dir()
         else 0
     )
+    companies_count = (
+        sum(1 for p in (root / "companies").iterdir() if p.is_dir() and (p / "COMPANY.md").is_file())
+        if (root / "companies").is_dir()
+        else 0
+    )
     print(
-        f"Catalog valid: {skills_count} skill(s), {bundles_count} bundle(s), {agents_count} agent(s)."
+        f"Catalog valid: {skills_count} skill(s), {bundles_count} bundle(s), "
+        f"{agents_count} agent(s), {companies_count} company(ies)."
     )
     return 0
 

@@ -400,6 +400,94 @@ def cmd_paperclip_upload(args: argparse.Namespace) -> int:
             shutil.rmtree(tmpdir, ignore_errors=True)
 
 
+def cmd_propose_upstream(args: argparse.Namespace) -> int:
+    lock_path = Path(args.lockfile)
+    if not lock_path.is_file():
+        print(f"ERROR: lockfile {lock_path} not found.", file=sys.stderr)
+        return 1
+    lock = load_lockfile(lock_path)
+    slug = args.skill
+    info = lock.get("skills", {}).get(slug)
+    if not info:
+        print(f"ERROR: skill '{slug}' is not tracked in {lock_path}.", file=sys.stderr)
+        return 1
+
+    local_dir = Path(args.target) / slug
+    if not local_dir.is_dir():
+        print(f"ERROR: local skill directory {local_dir} not found.", file=sys.stderr)
+        return 1
+
+    _, current_sha = hash_dir(local_dir)
+    if current_sha == info["sha256"]:
+        print(f"No local changes in '{slug}' compared to pinned lockfile.")
+        return 0
+
+    leaks: list[str] = []
+    for p in sorted(local_dir.rglob("*.md")):
+        text = p.read_text(encoding="utf-8")
+        for label, pat in LEAKAGE_PATTERNS:
+            if pat.search(text):
+                leaks.append(f"{p.relative_to(local_dir)}: {label}")
+    if leaks:
+        print("ERROR: refusing to propose upstream due to potential local leakage:", file=sys.stderr)
+        for leak in leaks:
+            print(f"  - {leak}", file=sys.stderr)
+        return 1
+
+    source = args.source or lock.get("source")
+    if not source:
+        print("ERROR: no upstream source in lockfile; pass --source", file=sys.stderr)
+        return 1
+
+    catalog_root, _, tmpdir = resolve_source(source, lock.get("ref"))
+    try:
+        catalog = load_catalog(catalog_root)
+        if slug not in catalog.get("skills", {}):
+            print(f"ERROR: skill '{slug}' not found in upstream catalog.", file=sys.stderr)
+            return 1
+        up_file = catalog_root / catalog["skills"][slug]["path"] / "SKILL.md"
+        lo_file = local_dir / "SKILL.md"
+        diff_lines = list(
+            difflib.unified_diff(
+                up_file.read_text(encoding="utf-8").splitlines(keepends=True),
+                lo_file.read_text(encoding="utf-8").splitlines(keepends=True),
+                fromfile=f"upstream/skills/{slug}/SKILL.md",
+                tofile=f"local/{slug}/SKILL.md",
+            )
+        )
+        sys.stdout.writelines(diff_lines)
+        branch = f"improve/{slug}-{current_sha[:8]}"
+        if not args.create_pr:
+            print(
+                f"\nLeak check passed. Dry-run complete for '{slug}'.\n"
+                f"To open a PR upstream, re-run with --create-pr (branch '{branch}')."
+            )
+            return 0
+
+        if tmpdir is None:
+            print("ERROR: --create-pr requires a remote GitHub --source, not a local path.", file=sys.stderr)
+            return 1
+        subprocess.run(["git", "-C", str(catalog_root), "checkout", "-b", branch], check=True)
+        copy_skill(local_dir, catalog_root / catalog["skills"][slug]["path"])
+        subprocess.run(["git", "-C", str(catalog_root), "add", catalog["skills"][slug]["path"]], check=True)
+        subprocess.run(
+            ["git", "-C", str(catalog_root), "commit", "-m", f"Improve {slug} skill from downstream usage"],
+            check=True,
+        )
+        subprocess.run(["git", "-C", str(catalog_root), "push", "-u", "origin", branch], check=True)
+        title = args.title or f"Improve {slug} skill"
+        body = args.body or f"Proposed generic improvement to `skills/{slug}` verified leak-free."
+        subprocess.run(
+            ["gh", "pr", "create", "--title", title, "--body", body],
+            cwd=str(catalog_root),
+            check=True,
+        )
+        return 0
+    finally:
+        if tmpdir:
+            shutil.rmtree(tmpdir, ignore_errors=True)
+
+
 def build_parser() -> argparse.ArgumentParser:
     p = argparse.ArgumentParser(description="Install, update, diff, and upload agent-catalog skills")
     sub = p.add_subparsers(dest="command", required=True)
@@ -427,6 +515,16 @@ def build_parser() -> argparse.ArgumentParser:
     p_diff.add_argument("--target", default=".agents/skills", help="Target skills directory")
     p_diff.add_argument("--lockfile", default="skills-lock.json", help="Lockfile path")
     p_diff.set_defaults(func=cmd_diff)
+
+    p_prop = sub.add_parser("propose-upstream", help="Leak-check a locally improved skill and dry-run or open an upstream PR")
+    p_prop.add_argument("--skill", required=True, help="Skill slug to propose upstream")
+    p_prop.add_argument("--source", default=None, help="Override upstream catalog source")
+    p_prop.add_argument("--target", default=".agents/skills", help="Local skills directory")
+    p_prop.add_argument("--lockfile", default="skills-lock.json", help="Lockfile path")
+    p_prop.add_argument("--create-pr", action="store_true", help="Push branch and open a GitHub PR via gh")
+    p_prop.add_argument("--title", default=None, help="Optional PR title")
+    p_prop.add_argument("--body", default=None, help="Optional PR body")
+    p_prop.set_defaults(func=cmd_propose_upstream)
 
     p_pc_imp = sub.add_parser("paperclip-import", help="Import skills into Paperclip via GitHub/skills.sh/URL API")
     p_pc_imp.add_argument("--server", default="http://127.0.0.1:3100", help="Paperclip server base URL")
