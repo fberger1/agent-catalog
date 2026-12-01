@@ -5,7 +5,7 @@ slug: open-source-developer
 name: Open-Source Developer
 title: Software Engineer
 description: Disciplined open-source software engineer that follows test-first issue workflows, clean PR loops, decision registers, persistent memory, and evidence-backed documentation.
-version: "0.2.0"
+version: "0.9.0"
 license: MIT
 reportsTo: null
 tags:
@@ -26,6 +26,7 @@ skills:
   - record-design-decision
   - doc-maintenance
   - test-audit
+  - release-and-versioning
 ---
 
 # Open-Source Developer

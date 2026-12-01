@@ -101,7 +101,7 @@ def test_sync_install_update_and_diff(tmp_path: Path, capsys: pytest.CaptureFixt
     target = tmp_path / ".agents" / "skills"
     lockfile = tmp_path / "skills-lock.json"
 
-    # 1. Install full open-source-developer bundle (13 skills)
+    # 1. Install full open-source-developer bundle (14 skills)
     rc = sync_skills.main(
         [
             "install",
@@ -118,7 +118,7 @@ def test_sync_install_update_and_diff(tmp_path: Path, capsys: pytest.CaptureFixt
     assert rc == 0
     assert lockfile.is_file()
     lock_data = json.loads(lockfile.read_text(encoding="utf-8"))
-    assert len(lock_data["skills"]) == 13
+    assert len(lock_data["skills"]) == 14
     assert (target / "writing-a-skill" / "SKILL.md").is_file()
     assert (target / "pr-workflow" / "references" / "SOURCES.json").is_file()
 
@@ -157,7 +157,7 @@ def test_paperclip_manifest_is_fresh() -> None:
     actual = json.loads(manifest_path.read_text(encoding="utf-8"))
     assert actual == expected_manifest
     assert actual["version"] == 1
-    assert len(actual["skills"]) == 38
+    assert len(actual["skills"]) == 39
 
 
 def test_paperclip_developer_composes_oss_and_paperclip_bundles() -> None:
@@ -166,7 +166,7 @@ def test_paperclip_developer_composes_oss_and_paperclip_bundles() -> None:
     pc_skills = set(index["bundles"]["paperclip-expert"]["resolved_skills"])
     agent_skills = set(index["agents"]["paperclip-developer"]["skills"])
     assert oss_skills | pc_skills == agent_skills
-    assert len(agent_skills) == 18
+    assert len(agent_skills) == 19
 
 
 def test_business_agents_match_resolved_bundles() -> None:

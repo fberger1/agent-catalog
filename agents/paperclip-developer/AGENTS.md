@@ -5,7 +5,7 @@ slug: paperclip-developer
 name: Paperclip Developer
 title: Paperclip Platform Engineer
 description: Software engineer specialized in building Paperclip integrations, adapters, plugins, and agentcompanies/v1 packages, composing open-source-developer and paperclip-expert skills.
-version: "0.2.0"
+version: "0.9.0"
 license: MIT
 reportsTo: null
 tags:
@@ -27,6 +27,7 @@ skills:
   - record-design-decision
   - doc-maintenance
   - test-audit
+  - release-and-versioning
   - paperclip-agent-contract
   - paperclip-board-contract
   - company-creator

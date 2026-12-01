@@ -16,6 +16,7 @@ skills:
   - record-design-decision
   - doc-maintenance
   - test-audit
+  - release-and-versioning
 ---
 
 # Lead Engineer

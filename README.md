@@ -2,7 +2,7 @@
 
 A curated, versioned catalog of reusable **Agent Skills**, **Agents**, and (in future releases) **AI Companies**, built on the open [Agent Skills](https://agentskills.io) (`SKILL.md` / `skills.sh`) and [Agent Companies](https://agentcompanies.io/specification) (`agentcompanies/v1`) standards.
 
-## What is in this catalog (`v0.8.0`)
+## What is in this catalog (`v0.9.0`)
 
 ### Common skills (`bundles/common.yaml` — 7 skills)
 Useful to any AI agent across domains:
@@ -17,8 +17,8 @@ Useful to any AI agent across domains:
 | [`para-memory-files`](skills/para-memory-files/SKILL.md) | Persistent file-based PARA memory (knowledge graph, daily notes, tacit knowledge) across sessions. |
 | [`security-and-privacy-baseline`](skills/security-and-privacy-baseline/SKILL.md) | Everyday Security & Privacy by Design guardrails (GDPR/FADP data classification, zero-PII/secret hygiene, prompt-injection defense, least privilege). |
 
-### Open-source developer skills (`bundles/open-source-developer.yaml` — `common` + 6 skills = 12)
-Includes `common` plus 6 software-engineering workflow skills:
+### Open-source developer skills (`bundles/open-source-developer.yaml` — `common` + 7 skills = 14)
+Includes `common` plus 7 software-engineering workflow skills:
 
 | Skill | Purpose |
 |---|---|
@@ -28,6 +28,7 @@ Includes `common` plus 6 software-engineering workflow skills:
 | [`record-design-decision`](skills/record-design-decision/SKILL.md) | Record architectural choices, reasons, and linked requirements in the project's decision register. |
 | [`doc-maintenance`](skills/doc-maintenance/SKILL.md) | Detect and fix documentation drift against code and git history with minimal edits. |
 | [`test-audit`](skills/test-audit/SKILL.md) | Review test suites for redundant or vacuous tests using a strict four-question decision gate. |
+| [`release-and-versioning`](skills/release-and-versioning/SKILL.md) | Cut disciplined releases using SemVer, Keep a Changelog (`CHANGELOG.md`), a pre-release gate, annotated git tags, and post-push CI verification. |
 
 ### Paperclip expert skills (`bundles/paperclip-expert.yaml` — 5 skills)
 Specialist skills for building on Paperclip:
@@ -87,8 +88,8 @@ Intrapreneurial 0-to-1 business building inside a large enterprise:
 
 | Agent | Composed Skills | Standard |
 |---|---|---|
-| [`open-source-developer`](agents/open-source-developer/AGENTS.md) | `common` + `open-source-developer` (13 skills) | `agentcompanies/v1` |
-| [`paperclip-developer`](agents/paperclip-developer/AGENTS.md) | `common` + `open-source-developer` + `paperclip-expert` (18 skills) | `agentcompanies/v1` |
+| [`open-source-developer`](agents/open-source-developer/AGENTS.md) | `common` + `open-source-developer` (14 skills) | `agentcompanies/v1` |
+| [`paperclip-developer`](agents/paperclip-developer/AGENTS.md) | `common` + `open-source-developer` + `paperclip-expert` (19 skills) | `agentcompanies/v1` |
 | [`knowledge-worker`](agents/knowledge-worker/AGENTS.md) | `common` + `knowledge-worker` (15 skills) | `agentcompanies/v1` |
 | [`product-manager`](agents/product-manager/AGENTS.md) | `knowledge-worker` + `product-manager` (17 skills) | `agentcompanies/v1` |
 | [`marketing-expert`](agents/marketing-expert/AGENTS.md) | `knowledge-worker` + `marketing-expert` (17 skills) | `agentcompanies/v1` |

@@ -1,6 +1,6 @@
 {
   "schema": "agent-catalog/v1",
-  "version": "0.8.0",
+  "version": "0.9.0",
   "skills": {
     "adversarial-review": {
       "name": "adversarial-review",
@@ -503,6 +503,23 @@
         "SKILL.md": "0f06b50ea61006cfc4ed6679e5985eedb1fc3fa19f8d71e7ff5e1a518ee0ba7e"
       }
     },
+    "release-and-versioning": {
+      "name": "release-and-versioning",
+      "description": "Cut disciplined, auditable software releases using Semantic Versioning (vMAJOR.MINOR.PATCH), Keep a Changelog (CHANGELOG.md), a strict pre-release gate (tests green, doc-maintenance check, clean tree, zero secrets), annotated git tags, and post-push CI verification. Use when preparing, tagging, or publishing a release, bumping a version, or updating CHANGELOG.md. Do not use for day-to-day feature commits or PR review loops (see issue-workflow and pr-workflow) or routine doc drift checks outside a release (see doc-maintenance).",
+      "version": "0.9.0",
+      "trust_level": "markdown_only",
+      "tags": [
+        "open-source-developer",
+        "release",
+        "versioning",
+        "changelog"
+      ],
+      "path": "skills/release-and-versioning",
+      "sha256": "ea5879e97ad10a58f1a7d8d00d5a966decdabf1ba31aa01ac8a4b7bdbf2761f6",
+      "files": {
+        "SKILL.md": "b313136a2f2eaa7bc6ae8966c5035b0ba2efc5cb02d50ad6172b2ffa9fe9c5cc"
+      }
+    },
     "research-report": {
       "name": "research-report",
       "description": "Write a research report in docs/research/ that starts with a short executive summary: question, finding, what applies locally, what was done or recommended, and what is still unverified. Use when asked to research, study, evaluate, or compare a system, tool, protocol, or integration and write it down. Do not use for an implementation plan (see plan-and-archive), for checking existing docs against code (see doc-maintenance), or for copying a web document unchanged (see web-reference-sources).",
@@ -798,7 +815,7 @@
     "open-source-developer": {
       "name": "open-source-developer",
       "description": "Composable skill set for an AI coding agent working on GitHub-hosted open-source software projects.",
-      "version": "0.2.0",
+      "version": "0.9.0",
       "includes": [
         "common"
       ],
@@ -808,7 +825,8 @@
         "pr-workflow",
         "record-design-decision",
         "doc-maintenance",
-        "test-audit"
+        "test-audit",
+        "release-and-versioning"
       ],
       "resolved_skills": [
         "writing-a-skill",
@@ -823,7 +841,8 @@
         "pr-workflow",
         "record-design-decision",
         "doc-maintenance",
-        "test-audit"
+        "test-audit",
+        "release-and-versioning"
       ]
     },
     "paperclip-expert": {
@@ -1003,7 +1022,7 @@
       "name": "Open-Source Developer",
       "title": "Software Engineer",
       "description": "Disciplined open-source software engineer that follows test-first issue workflows, clean PR loops, decision registers, persistent memory, and evidence-backed documentation.",
-      "version": "0.2.0",
+      "version": "0.9.0",
       "license": "MIT",
       "path": "agents/open-source-developer/AGENTS.md",
       "skills": [
@@ -1019,7 +1038,8 @@
         "pr-workflow",
         "record-design-decision",
         "doc-maintenance",
-        "test-audit"
+        "test-audit",
+        "release-and-versioning"
       ]
     },
     "paperclip-developer": {
@@ -1027,7 +1047,7 @@
       "name": "Paperclip Developer",
       "title": "Paperclip Platform Engineer",
       "description": "Software engineer specialized in building Paperclip integrations, adapters, plugins, and agentcompanies/v1 packages, composing open-source-developer and paperclip-expert skills.",
-      "version": "0.2.0",
+      "version": "0.9.0",
       "license": "MIT",
       "path": "agents/paperclip-developer/AGENTS.md",
       "skills": [
@@ -1044,6 +1064,7 @@
         "record-design-decision",
         "doc-maintenance",
         "test-audit",
+        "release-and-versioning",
         "paperclip-agent-contract",
         "paperclip-board-contract",
         "company-creator",
@@ -1179,6 +1200,7 @@
         "privacy-impact-assessment",
         "product-discovery",
         "record-design-decision",
+        "release-and-versioning",
         "research-report",
         "secure-code-and-config-review",
         "security-and-privacy-baseline",

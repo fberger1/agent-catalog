@@ -3,6 +3,14 @@
 All notable changes to this catalog are documented in this file.
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.9.0] - 2026-12-01
+
+### Added
+- **Release & Versioning skill (`skills/release-and-versioning/SKILL.md`):** clean-room `markdown_only` skill covering Semantic Versioning (`vMAJOR.MINOR.PATCH`), Keep a Changelog (`CHANGELOG.md`), a 5-point pre-release gate, annotated git tags, explicit branch+tag pushes, and post-push CI verification.
+
+### Changed
+- Added `release-and-versioning` to `bundles/open-source-developer.yaml` (now 14 resolved skills), `agents/open-source-developer/AGENTS.md`, `agents/paperclip-developer/AGENTS.md` (19 skills), and `companies/lean-saas-venture/agents/lead-engineer/AGENTS.md`.
+
 ## [0.8.0] - 2026-12-01
 
 ### Added
