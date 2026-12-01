@@ -3,6 +3,14 @@
 All notable changes to this catalog are documented in this file.
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.5.1] - 2026-12-01
+
+### Security
+- Added covert-Unicode (zero-width, BiDi, tag block), prompt-injection/pipe-to-shell, symlink, 1 MiB file-size, and derived `trust_level` enforcement (`markdown_only` / `assets`; rejects `scripts_executables` by default) to `scripts/validate_catalog.py` and `catalog.json`.
+- Hardened `scripts/sync_skills.py` with path-traversal and symlink guards, fail-closed SHA-256 verification against `catalog.json` on `install`/`update`, and a new `verify` subcommand for downstream CI.
+- Hardened `.github/workflows/ci.yml` (`permissions: contents: read`, SHA-pinned GitHub Actions) and pinned `requirements-dev.txt`.
+- Added `SECURITY.md` documenting the catalog threat model, trust levels, and consumer pinning guidance.
+
 ## [0.5.0] - 2026-12-01
 
 ### Added

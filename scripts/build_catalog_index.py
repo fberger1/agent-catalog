@@ -14,7 +14,12 @@ from typing import Any
 
 import yaml
 
-from validate_catalog import parse_frontmatter, resolve_bundle_skills, sha256_file
+from validate_catalog import (
+    classify_skill_trust_level,
+    parse_frontmatter,
+    resolve_bundle_skills,
+    sha256_file,
+)
 
 VERSION_RE = re.compile(r"^## \[(\d+\.\d+\.\d+)\]", re.MULTILINE)
 PAPERCLIP_REQUIREMENTS = "Git and GitHub CLI (gh) for issue and pull request workflow skills."
@@ -53,6 +58,7 @@ def build_index(root: Path) -> dict[str, Any]:
             "name": fm["name"],
             "description": " ".join(str(fm["description"]).split()),
             "version": str(meta.get("version", "0.1.0")),
+            "trust_level": classify_skill_trust_level(entry),
             "tags": list(meta.get("tags") or []),
             "path": f"skills/{entry.name}",
             "sha256": tree_sha,

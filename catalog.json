@@ -1,11 +1,12 @@
 {
   "schema": "agent-catalog/v1",
-  "version": "0.5.0",
+  "version": "0.5.1",
   "skills": {
     "backlog-triage": {
       "name": "backlog-triage",
       "description": "Find, add, rank, and close open work in GitHub Issues: bugs, conformance gaps, roadmap items, acceptance checks, and decisions. Status, priority, and order live in GitHub Issues, not in Markdown documents. Use when asked what to work on next, when you find work you will not do now (a gap, follow-up, or \"later\"), when you finish an item, or when you would otherwise write a TODO in a document. Do not use for the design text of a roadmap item (see record-design-decision) or for a plan of the work you are doing now (see plan-and-archive).",
       "version": "0.1.0",
+      "trust_level": "markdown_only",
       "tags": [
         "open-source-developer",
         "github",
@@ -21,6 +22,7 @@
       "name": "company-creator",
       "description": "Author, validate, and maintain portable AI company packages in Paperclip's Agent Companies format (agentcompanies/v1: COMPANY.md, AGENTS.md, TEAM.md, PROJECT.md, TASK.md, SKILL.md, .paperclip.yaml). Use when creating, editing, importing, or exporting an agentcompanies/v1 company or agent package. Do not use for agent heartbeat behavior (see paperclip-agent-contract) or general board governance APIs (see paperclip-board-contract).",
       "version": "0.2.0",
+      "trust_level": "markdown_only",
       "tags": [
         "paperclip",
         "agentcompanies",
@@ -42,6 +44,7 @@
       "name": "competitive-analysis",
       "description": "Conduct an evidence-backed competitive teardown covering target ICP, positioning, pricing/business model, product strengths and gaps, and concrete strategic takeaways. Use when evaluating competitors, market alternatives, or build-vs-buy positioning. Do not use for internal architecture research (see research-report) or writing final marketing copy (see positioning-and-messaging).",
       "version": "0.3.0",
+      "trust_level": "markdown_only",
       "tags": [
         "knowledge-worker",
         "strategy",
@@ -57,6 +60,7 @@
       "name": "create-agent-adapter",
       "description": "Create or modify Paperclip agent adapters across server, UI, and CLI registries (AdapterExecutionContext, AdapterExecutionResult, session codecs, stdout transcript parsers). Use when integrating a new CLI agent, API agent, or custom runtime adapter into Paperclip. Do not use for Paperclip plugins (see paperclip-create-plugin) or company packaging (see company-creator).",
       "version": "0.2.0",
+      "trust_level": "markdown_only",
       "tags": [
         "paperclip",
         "adapters",
@@ -74,6 +78,7 @@
       "name": "doc-maintenance",
       "description": "Check a repository's documentation against the current code and git history since the last review, and fix drift with minimal edits. Also runs any project glossary or terminology check defined in AGENTS.md. Use when checking whether docs are up to date, after behavior, API, configuration, or skill changes land, or before a release. Do not use to write brand-new documentation, to edit copied upstream files in references/, or to edit a document another session is modifying.",
       "version": "0.1.0",
+      "trust_level": "markdown_only",
       "tags": [
         "open-source-developer",
         "documentation",
@@ -89,6 +94,7 @@
       "name": "executive-communication",
       "description": "Write clear, high-signal communications for executives, leadership teams, and boards using BLUF (Bottom Line Up Front), Pyramid Principle, SCQA framing, and structured decision memos. Use when drafting an executive summary, leadership update, board brief, escalation note, or decision proposal. Do not use for deep technical research reports (see research-report) or meeting transcripts (see meeting-synthesis).",
       "version": "0.3.0",
+      "trust_level": "markdown_only",
       "tags": [
         "knowledge-worker",
         "communication",
@@ -104,6 +110,7 @@
       "name": "find-skills",
       "description": "Discover, evaluate, and safely install reusable agent skills before reinventing a workflow. Use when the user asks \"find a skill for X\", \"is there a skill that can...\", or wants to extend agent capabilities for a specialized domain. Do not use to author or edit a SKILL.md from scratch (see writing-a-skill) or to copy raw documentation into references/ (see web-reference-sources).",
       "version": "0.2.0",
+      "trust_level": "markdown_only",
       "tags": [
         "common",
         "discovery",
@@ -121,6 +128,7 @@
       "name": "go-to-market-plan",
       "description": "Design a focused go-to-market (GTM) launch plan covering ICP, acquisition channels, launch tiering, core assets, distribution sequence, funnel KPIs, and a 30/60/90-day feedback loop. Use when launching a product, feature, or new venture and planning distribution and demand generation. Do not use for defining core product positioning from scratch (see positioning-and-messaging) or product requirements (see prd-writing).",
       "version": "0.3.0",
+      "trust_level": "markdown_only",
       "tags": [
         "marketing-expert",
         "gtm",
@@ -136,6 +144,7 @@
       "name": "issue-workflow",
       "description": "Work one GitHub issue from start to close using gh: read the issue and its plan, fix test-first, verify, commit only your files, push, comment and close the issue, and archive the plan. Use when asked to work on, fix, finish, or close a GitHub issue (#n), or to execute a plan in docs/plans/ tied to an issue. Do not use to find or rank open work or create issues (see backlog-triage) or to manage an open pull request (see pr-workflow).",
       "version": "0.1.0",
+      "trust_level": "markdown_only",
       "tags": [
         "open-source-developer",
         "github",
@@ -151,6 +160,7 @@
       "name": "meeting-synthesis",
       "description": "Turn raw meeting notes, transcripts, or discussion threads into structured outcomes: decisions made, owners, action items with deadlines, open risks, and a 5-line executive recap. Use when summarizing a meeting, workshop, design review, or long async thread. Do not use for drafting an executive decision proposal before a meeting (see executive-communication) or writing a research report (see research-report).",
       "version": "0.3.0",
+      "trust_level": "markdown_only",
       "tags": [
         "knowledge-worker",
         "meetings",
@@ -166,6 +176,7 @@
       "name": "paperclip-agent-contract",
       "description": "Paperclip's agent-side contract (heartbeat, checkout, task workflow, execution policy, comments, approvals, cost reporting, skills store, external-bot runners), with verbatim upstream docs in references/. Use when building or changing how an agent, adapter, or external bot talks to Paperclip as an agent. Do not use for board-side actions (see paperclip-board-contract) or company package authoring (see company-creator).",
       "version": "0.2.0",
+      "trust_level": "markdown_only",
       "tags": [
         "paperclip",
         "contract",
@@ -198,6 +209,7 @@
       "name": "paperclip-board-contract",
       "description": "Paperclip's board-side contract (company setup, org structure, managing agents and tasks, approvals, budgets, delegation, import/export, activity log), with verbatim upstream docs in references/. Use when building or changing board tooling, company bootstrapping, governance rules, or any code that creates companies, agents, goals, or routines as the board. Do not use for agent-side heartbeat behavior (see paperclip-agent-contract).",
       "version": "0.2.0",
+      "trust_level": "markdown_only",
       "tags": [
         "paperclip",
         "contract",
@@ -226,6 +238,7 @@
       "name": "paperclip-create-plugin",
       "description": "Create, scaffold, and iterate on external Paperclip plugins using the CLI-first workflow (paperclipai plugin init, local install, rebuild loop). Use when building a new Paperclip plugin, adding connector/UI/automation extensions, or debugging local plugin installation. Do not use for agent adapters (see create-agent-adapter) or agent heartbeat contracts (see paperclip-agent-contract).",
       "version": "0.2.0",
+      "trust_level": "markdown_only",
       "tags": [
         "paperclip",
         "plugins",
@@ -243,6 +256,7 @@
       "name": "para-memory-files",
       "description": "Use a file-based PARA memory system to store, retrieve, and organize durable knowledge across agent sessions. Use when saving durable facts, daily notes, entity records, weekly synthesis, tacit user preferences, or recalling prior context across sessions. Do not use for repository documentation (see doc-maintenance) or multi-step implementation plans (see plan-and-archive).",
       "version": "0.2.0",
+      "trust_level": "markdown_only",
       "tags": [
         "common",
         "memory",
@@ -261,6 +275,7 @@
       "name": "plan-and-archive",
       "description": "Write a plan as a file in docs/plans/ before a multi-step change, track it while executing, and archive it to docs/archive/ with git mv once every step is done and verified. Also covers how to present a decision to the user (recommendation first, comparison table, plain language, cost of a wrong choice, recording the answer). Use when a task needs a plan (several files or sessions, an evaluation, a migration), when asked to plan, when presenting options for approval, or when finishing the last step of an existing plan. Do not use for a one-step fix or to delete or rewrite old archived files.",
       "version": "0.1.0",
+      "trust_level": "markdown_only",
       "tags": [
         "common",
         "planning",
@@ -276,6 +291,7 @@
       "name": "positioning-and-messaging",
       "description": "Define sharp product positioning (competitive alternatives, unique attributes, differentiated value, best-fit ICP, market category) and a structured messaging hierarchy (headline, value pillars, proof points, objection handling). Use when positioning a product or venture, writing landing-page messaging, or refining sales/marketing narratives. Do not use for launch channel plans (see go-to-market-plan) or raw competitor teardowns (see competitive-analysis).",
       "version": "0.3.0",
+      "trust_level": "markdown_only",
       "tags": [
         "marketing-expert",
         "positioning",
@@ -291,6 +307,7 @@
       "name": "pr-workflow",
       "description": "Prepare a branch for a GitHub pull request, inspect review comments and check status on the latest head commit, and repair failing checks in a bounded loop. Use when asked to open, prepare, check, or fix a GitHub PR, or when a push is followed by a failing check. Do not use to merge, approve, or close a PR (a person does that) or for non-GitHub forges.",
       "version": "0.1.0",
+      "trust_level": "markdown_only",
       "tags": [
         "open-source-developer",
         "github",
@@ -309,6 +326,7 @@
       "name": "prd-writing",
       "description": "Write clear, testable Product Requirements Documents (PRDs) with problem context, target users, measurable success metrics, explicit non-goals, user flows, edge cases, acceptance criteria, and rollout plans. Use when turning a validated opportunity into buildable requirements for engineering and design. Do not use for open-ended opportunity exploration (see product-discovery) or step-by-step engineering execution plans (see plan-and-archive).",
       "version": "0.3.0",
+      "trust_level": "markdown_only",
       "tags": [
         "product-manager",
         "prd",
@@ -324,6 +342,7 @@
       "name": "privacy-impact-assessment",
       "description": "Conduct a lightweight Privacy Impact Assessment (DPIA) and Privacy by Design review aligned with GDPR and Swiss FADP for new features, AI workflows, or third-party vendors handling personal data. Use when introducing new PII collection, analytics, AI model/vendor data flows, or cross-border transfers. Do not use for technical security threat modeling (see threat-modeling) or everyday hygiene rules (see security-and-privacy-baseline).",
       "version": "0.5.0",
+      "trust_level": "markdown_only",
       "tags": [
         "privacy",
         "gdpr",
@@ -340,6 +359,7 @@
       "name": "product-discovery",
       "description": "Frame customer problems, map risky assumptions (desirability, viability, feasibility), design lean validation experiments, and prioritize opportunities before committing engineering build time. Use when exploring a new product idea, validating customer pain, planning user interviews, or prioritizing a roadmap. Do not use for writing a detailed implementation specification (see prd-writing) or competitive teardowns (see competitive-analysis).",
       "version": "0.3.0",
+      "trust_level": "markdown_only",
       "tags": [
         "product-manager",
         "discovery",
@@ -355,6 +375,7 @@
       "name": "record-design-decision",
       "description": "Record an architectural or design choice, with its reason and the requirement it serves, in the project's decision register (defined in AGENTS.md, e.g. ARCHITECTURE.md or docs/adr/). Use when a change adds, reverses, or relies on a design choice (a new mechanism, rejected alternative, or limit), or when you would otherwise explain a \"why\" only in chat or a code comment. Do not use for open work or status (see backlog-triage) or for a step-by-step execution plan (see plan-and-archive).",
       "version": "0.1.0",
+      "trust_level": "markdown_only",
       "tags": [
         "open-source-developer",
         "architecture",
@@ -370,6 +391,7 @@
       "name": "research-report",
       "description": "Write a research report in docs/research/ that starts with a short executive summary: question, finding, what applies locally, what was done or recommended, and what is still unverified. Use when asked to research, study, evaluate, or compare a system, tool, protocol, or integration and write it down. Do not use for an implementation plan (see plan-and-archive), for checking existing docs against code (see doc-maintenance), or for copying a web document unchanged (see web-reference-sources).",
       "version": "0.1.0",
+      "trust_level": "markdown_only",
       "tags": [
         "common",
         "research",
@@ -385,6 +407,7 @@
       "name": "secure-code-and-config-review",
       "description": "Perform an evidence-based AppSec and DevSecOps review of code, infrastructure, and agent configurations: fail-closed authn/authz, secret and file-mode hygiene, injection/SSRF/path-traversal guards, supply-chain pinning, least privilege, and security regression tests. Use when reviewing PRs, configs, Docker/Terraform files, or agent/adapter code before release. Do not use for high-level architecture threat modeling (see threat-modeling) or test-suite pruning (see test-audit).",
       "version": "0.5.0",
+      "trust_level": "markdown_only",
       "tags": [
         "security",
         "code-review",
@@ -400,6 +423,7 @@
       "name": "security-and-privacy-baseline",
       "description": "Apply everyday Security by Design and Privacy by Design guardrails across all tasks: data classification, GDPR and Swiss FADP-aligned data minimization, zero-PII/zero-secret hygiene, prompt-injection defense, least privilege, and escalation triggers. Use when handling user data, external inputs, credentials, new vendors, third-party skills, or permissions in any role. Do not use as a substitute for a full Threat Model (see threat-modeling), DPIA (see privacy-impact-assessment), or deep code audit (see secure-code-and-config-review).",
       "version": "0.5.0",
+      "trust_level": "markdown_only",
       "tags": [
         "common",
         "security",
@@ -415,6 +439,7 @@
       "name": "stakeholder-alignment",
       "description": "Map stakeholders by influence and interest, surface hidden constraints or objections early, and prepare crisp alignment memos or pre-reads to build consensus before a decision or launch. Use when navigating cross-functional decisions, organizational change, buy-in, or conflicting priorities. Do not use for writing a 1-page executive status update (see executive-communication) or summarizing a completed meeting (see meeting-synthesis).",
       "version": "0.3.0",
+      "trust_level": "markdown_only",
       "tags": [
         "knowledge-worker",
         "alignment",
@@ -430,6 +455,7 @@
       "name": "test-audit",
       "description": "Review a test suite for redundant, vacuous, or implementation-coupled tests, and decide with evidence what to keep, merge, or remove. Use when asked for a test audit, test pruning, duplicate coverage analysis, or lower test cost, and before adding a test that looks similar to an existing one. Do not use to fix a failing test or to delete tests merely because they are old, large, or slow.",
       "version": "0.1.0",
+      "trust_level": "markdown_only",
       "tags": [
         "open-source-developer",
         "testing",
@@ -445,6 +471,7 @@
       "name": "threat-modeling",
       "description": "Produce a pragmatic 1-page Threat Model combining STRIDE (software and infrastructure) with OWASP Agentic/LLM threat classes (prompt injection, excessive agency, tool/skill supply chain, blast-radius isolation). Use when designing a new system, feature, agent workflow, adapter, or integration that touches auth, untrusted input, external tools, or sensitive data. Do not use for line-by-line code audits (see secure-code-and-config-review) or GDPR/FADP data-flow reviews (see privacy-impact-assessment).",
       "version": "0.5.0",
+      "trust_level": "markdown_only",
       "tags": [
         "security",
         "threat-modeling",
@@ -460,6 +487,7 @@
       "name": "web-reference-sources",
       "description": "Rules for copying web or GitHub documents into a skill's references/ folder and recording their origin in a SOURCES.json manifest. Use when adding, updating, checking, or removing a reference file that was copied from the web. Do not use for notes you write yourself or for editing SKILL.md files.",
       "version": "0.1.0",
+      "trust_level": "markdown_only",
       "tags": [
         "common",
         "provenance",
@@ -475,6 +503,7 @@
       "name": "writing-a-skill",
       "description": "How to write and maintain a SKILL.md (frontmatter, routing-style description, layout, best practices, and multi-harness discovery links). Use when creating or editing any skill in a repository or catalog. Do not use for unrelated application code changes.",
       "version": "0.1.0",
+      "trust_level": "markdown_only",
       "tags": [
         "common",
         "skills",

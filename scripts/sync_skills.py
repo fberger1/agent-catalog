@@ -27,7 +27,27 @@ LEAKAGE_PATTERNS: list[tuple[str, re.Pattern[str]]] = [
     ("absolute macOS home path", re.compile(r"/Users/[a-zA-Z0-9._-]+/")),
     ("absolute Windows home path", re.compile(r"C:\\Users\\")),
     ("UUID literal", re.compile(r"\b[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}\b")),
+    ("GitHub token literal", re.compile(r"\b(?:ghp|gho|ghu|ghs|ghr)_[A-Za-z0-9]{20,}\b")),
+    ("API secret key literal", re.compile(r"\bsk-[A-Za-z0-9_-]{20,}\b")),
+    ("PEM private key block", re.compile(r"-----BEGIN [A-Z0-9 ]*PRIVATE KEY-----")),
 ]
+
+
+def find_covert_unicode(text: str) -> list[str]:
+    hits: list[str] = []
+    for idx, ch in enumerate(text):
+        cp = ord(ch)
+        if (
+            0x200B <= cp <= 0x200F
+            or 0x202A <= cp <= 0x202E
+            or 0x2066 <= cp <= 0x2069
+            or 0xE0000 <= cp <= 0xE007F
+            or (cp == 0xFEFF and idx > 0)
+        ):
+            hits.append(f"U+{cp:04X}")
+            if len(hits) >= 3:
+                break
+    return hits
 
 
 def sha256_bytes(data: bytes) -> str:
@@ -136,10 +156,20 @@ def save_lockfile(lock_path: Path, data: dict[str, Any]) -> None:
     lock_path.write_text(json.dumps(data, indent=2, sort_keys=False) + "\n", encoding="utf-8")
 
 
-def copy_skill(src_dir: Path, dst_dir: Path) -> tuple[dict[str, str], str]:
+def copy_skill(src_dir: Path, dst_dir: Path, *, expected_root: Path | None = None) -> tuple[dict[str, str], str]:
+    resolved_src = src_dir.resolve()
+    if expected_root is not None:
+        resolved_root = expected_root.resolve()
+        if resolved_root not in resolved_src.parents:
+            raise RuntimeError(f"path traversal blocked: '{src_dir}' escapes '{expected_root}'")
+    for dirpath, dirnames, filenames in os.walk(resolved_src, followlinks=False):
+        dp = Path(dirpath)
+        for name in list(dirnames) + list(filenames):
+            if (dp / name).is_symlink():
+                raise RuntimeError(f"symlink blocked inside skill package: {dp / name}")
     if dst_dir.exists():
         shutil.rmtree(dst_dir)
-    shutil.copytree(src_dir, dst_dir)
+    shutil.copytree(resolved_src, dst_dir, symlinks=False)
     return hash_dir(dst_dir)
 
 
@@ -241,7 +271,19 @@ def cmd_install(args: argparse.Namespace) -> int:
                     )
                     return 1
             src = catalog_root / skills_index[slug]["path"]
-            files, tree_sha = copy_skill(src, dst)
+            expected_sha = skills_index[slug].get("sha256")
+            try:
+                files, tree_sha = copy_skill(src, dst, expected_root=catalog_root / "skills")
+            except RuntimeError as exc:
+                print(f"ERROR: refusing to install '{slug}': {exc}", file=sys.stderr)
+                return 1
+            if expected_sha and tree_sha != expected_sha:
+                shutil.rmtree(dst, ignore_errors=True)
+                print(
+                    f"ERROR: integrity check failed for '{slug}' (expected {expected_sha}, got {tree_sha}). Aborted.",
+                    file=sys.stderr,
+                )
+                return 1
             lock["skills"][slug] = {
                 "version": skills_index[slug]["version"],
                 "sha256": tree_sha,
@@ -464,6 +506,43 @@ def cmd_paperclip_upload(args: argparse.Namespace) -> int:
             shutil.rmtree(tmpdir, ignore_errors=True)
 
 
+def cmd_verify(args: argparse.Namespace) -> int:
+    """Verify installed skills match skills-lock.json SHA-256 and contain no symlinks or covert Unicode."""
+    lock_path = Path(args.lockfile)
+    if not lock_path.is_file():
+        print(f"ERROR: lockfile {lock_path} not found.", file=sys.stderr)
+        return 1
+    lock = load_lockfile(lock_path)
+    target_root = Path(args.target)
+    problems: list[str] = []
+    skills_map = lock.get("skills", {})
+    for slug, info in sorted(skills_map.items()):
+        local_dir = target_root / slug
+        if not local_dir.is_dir():
+            problems.append(f"{slug}: missing directory {local_dir}")
+            continue
+        for dirpath, dirnames, filenames in os.walk(local_dir, followlinks=False):
+            dp = Path(dirpath)
+            for name in list(dirnames) + list(filenames):
+                if (dp / name).is_symlink():
+                    problems.append(f"{slug}: unexpected symlink {dp / name}")
+        _, current_sha = hash_dir(local_dir)
+        if current_sha != info.get("sha256"):
+            problems.append(f"{slug}: sha256 mismatch (lock={info.get('sha256')}, actual={current_sha})")
+        for p in sorted(local_dir.rglob("*.md")):
+            text = p.read_text(encoding="utf-8")
+            uni = find_covert_unicode(text)
+            if uni:
+                problems.append(f"{slug}: covert Unicode in {p.relative_to(local_dir)} ({', '.join(uni)})")
+    if problems:
+        for prob in problems:
+            print(f"FAIL: {prob}", file=sys.stderr)
+        print(f"\nVerification failed with {len(problems)} problem(s).", file=sys.stderr)
+        return 1
+    print(f"Verified {len(skills_map)} skill(s) against {lock_path}: all hashes and safety checks passed.")
+    return 0
+
+
 def cmd_propose_upstream(args: argparse.Namespace) -> int:
     lock_path = Path(args.lockfile)
     if not lock_path.is_file():
@@ -579,6 +658,11 @@ def build_parser() -> argparse.ArgumentParser:
     p_diff.add_argument("--target", default=".agents/skills", help="Target skills directory")
     p_diff.add_argument("--lockfile", default="skills-lock.json", help="Lockfile path")
     p_diff.set_defaults(func=cmd_diff)
+
+    p_ver = sub.add_parser("verify", help="Verify installed skills against skills-lock.json SHA-256 and safety checks")
+    p_ver.add_argument("--target", default=".agents/skills", help="Installed skills directory")
+    p_ver.add_argument("--lockfile", default="skills-lock.json", help="Lockfile path")
+    p_ver.set_defaults(func=cmd_verify)
 
     p_prop = sub.add_parser("propose-upstream", help="Leak-check a locally improved skill and dry-run or open an upstream PR")
     p_prop.add_argument("--skill", required=True, help="Skill slug to propose upstream")

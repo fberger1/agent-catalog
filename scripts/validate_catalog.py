@@ -5,7 +5,9 @@ from __future__ import annotations
 
 import hashlib
 import json
+import os
 import re
+import stat
 import sys
 from pathlib import Path
 from typing import Any
@@ -14,6 +16,13 @@ import yaml
 
 KEBAB_RE = re.compile(r"^[a-z0-9]+(?:-[a-z0-9]+)*$")
 DATE_RE = re.compile(r"^\d{4}-\d{2}-\d{2}$")
+MAX_FILE_BYTES = 1024 * 1024  # 1 MiB per file
+
+SCRIPT_EXTENSIONS = {
+    ".sh", ".bash", ".zsh", ".ps1", ".bat", ".cmd",
+    ".py", ".js", ".mjs", ".cjs", ".ts", ".rb", ".pl", ".php", ".exe", ".so", ".dll", ".dylib",
+}
+MARKDOWN_EXTENSIONS = {".md", ".markdown"}
 
 # Terms that must never leak from private/project-specific repos into generic catalog files.
 FORBIDDEN_PATTERNS: list[tuple[str, re.Pattern[str]]] = [
@@ -31,6 +40,80 @@ FORBIDDEN_PATTERNS: list[tuple[str, re.Pattern[str]]] = [
     ("AWS access key ID", re.compile(r"\bAKIA[0-9A-Z]{16}\b")),
     ("PEM private key block", re.compile(r"-----BEGIN [A-Z0-9 ]*PRIVATE KEY-----")),
 ]
+
+# Prompt-injection and dangerous remote-execution patterns blocked in authored catalog docs.
+DANGEROUS_INSTRUCTION_PATTERNS: list[tuple[str, re.Pattern[str]]] = [
+    ("pipe-to-shell command", re.compile(r"\b(?:curl|wget)\b[^\n|]{0,200}\|\s*(?:sh|bash|zsh)\b", re.IGNORECASE)),
+    ("base64-to-shell command", re.compile(r"\bbase64\b[^\n|]{0,80}\|\s*(?:sh|bash|zsh)\b", re.IGNORECASE)),
+    ("prompt-injection override", re.compile(r"\b(?:ignore|disregard)\s+(?:all\s+)?(?:previous|prior|system)\s+(?:instructions|prompts?)\b", re.IGNORECASE)),
+]
+
+
+def find_covert_unicode(text: str) -> list[str]:
+    """Detect zero-width, BiDi override, and Unicode tag characters used in covert prompt injection."""
+    hits: list[str] = []
+    for idx, ch in enumerate(text):
+        cp = ord(ch)
+        if (
+            0x200B <= cp <= 0x200F
+            or 0x202A <= cp <= 0x202E
+            or 0x2066 <= cp <= 0x2069
+            or 0xE0000 <= cp <= 0xE007F
+            or (cp == 0xFEFF and idx > 0)
+        ):
+            hits.append(f"U+{cp:04X}")
+            if len(hits) >= 3:
+                break
+    return hits
+
+
+def classify_skill_trust_level(skill_dir: Path) -> str:
+    """Derive trust_level from actual files (never self-declared)."""
+    has_non_md = False
+    for p in skill_dir.rglob("*"):
+        if not p.is_file() or p.name.startswith("."):
+            continue
+        ext = p.suffix.lower()
+        mode = p.stat().st_mode
+        if ext in SCRIPT_EXTENSIONS or bool(mode & (stat.S_IXUSR | stat.S_IXGRP | stat.S_IXOTH)):
+            return "scripts_executables"
+        if ext not in MARKDOWN_EXTENSIONS and p.name != "SOURCES.json":
+            has_non_md = True
+    return "assets" if has_non_md else "markdown_only"
+
+
+def check_tree_safety(tree_root: Path, repo_root: Path, errors: list[str]) -> None:
+    """Reject symlinks, oversized files, and covert Unicode across a directory tree."""
+    if not tree_root.is_dir():
+        return
+    for dirpath, dirnames, filenames in os.walk(tree_root, followlinks=False):
+        dp = Path(dirpath)
+        for name in list(dirnames) + list(filenames):
+            p = dp / name
+            rel = p.relative_to(repo_root)
+            if p.is_symlink():
+                errors.append(f"{rel}: symlinks are not allowed in catalog packages")
+                continue
+            if p.is_file():
+                size = p.stat().st_size
+                if size > MAX_FILE_BYTES:
+                    errors.append(f"{rel}: file size {size} exceeds 1 MiB limit")
+                if p.suffix.lower() in {".md", ".yaml", ".yml", ".json", ".txt"}:
+                    try:
+                        text = p.read_text(encoding="utf-8")
+                    except UnicodeDecodeError:
+                        errors.append(f"{rel}: invalid UTF-8 in text file")
+                        continue
+                    uni = find_covert_unicode(text)
+                    if uni:
+                        errors.append(f"{rel}: covert Unicode control character(s) detected ({', '.join(uni)})")
+
+
+def check_dangerous_instructions(path: Path, rel: Path, errors: list[str]) -> None:
+    text = path.read_text(encoding="utf-8")
+    for label, pattern in DANGEROUS_INSTRUCTION_PATTERNS:
+        if pattern.search(text):
+            errors.append(f"{rel}: disallowed dangerous instruction pattern ({label})")
 
 
 def parse_frontmatter(path: Path) -> tuple[dict[str, Any], str]:
@@ -128,6 +211,9 @@ def validate_catalog(root: Path) -> list[str]:
     """Return a list of validation error messages (empty means valid)."""
     errors: list[str] = []
 
+    for sub in ("skills", "bundles", "agents", "companies"):
+        check_tree_safety(root / sub, root, errors)
+
     # 1. Validate skills
     skills_dir = root / "skills"
     skill_slugs: set[str] = set()
@@ -160,6 +246,12 @@ def validate_catalog(root: Path) -> list[str]:
             if not body.strip():
                 errors.append(f"{rel}: body is empty")
             check_leakage(skill_md, rel, errors)
+            check_dangerous_instructions(skill_md, rel, errors)
+            trust = classify_skill_trust_level(entry)
+            if trust == "scripts_executables":
+                errors.append(
+                    f"skills/{entry.name}: executable scripts/binaries are disallowed by default (trust_level={trust})"
+                )
             ref_dir = entry / "references"
             if ref_dir.is_dir():
                 validate_sources_json(ref_dir, root, errors)
@@ -229,6 +321,7 @@ def validate_catalog(root: Path) -> list[str]:
             if not body.strip():
                 errors.append(f"{rel}: body is empty")
             check_leakage(agent_md, rel, errors)
+            check_dangerous_instructions(agent_md, rel, errors)
 
     # 4. Validate companies
     companies_dir = root / "companies"
