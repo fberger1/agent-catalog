@@ -3,6 +3,15 @@
 All notable changes to this catalog are documented in this file.
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.8.0] - 2026-12-01
+
+### Added
+- **Delivery-to-Venture Coaching skill (`skills/delivery-to-venture-coaching/SKILL.md`):** two-pillar coaching skill for Delivery Managers transitioning into 0-to-1 corporate business development—combining a 7-trap Delivery-to-Venture Reflex Matrix, a Fixed-Slot Sparring Partner (weekly commercial focus audits, tough-conversation role-play, 30/60/90-day transition check-ins, post-event debriefs), and a Pre-Delegation Task/Project/Goal Challenger (`PROCEED` / `REFRAME / SHRINK` / `PAUSE — HUMAN MOVE FIRST`) to prevent automated delivery hiding.
+- **Venture Coach agent (`agents/venture-coach/AGENTS.md`, 17 skills):** dedicated sparring partner and pre-delegation commercial challenger designed to sit alongside a venture lead and their AI company without mixing execution and coaching personas.
+
+### Changed
+- Updated `bundles/business-developer.yaml` and `agents/business-developer/AGENTS.md` (now 21 skills) to include `delivery-to-venture-coaching`.
+
 ## [0.7.0] - 2026-12-01
 
 ### Added

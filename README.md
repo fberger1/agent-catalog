@@ -2,7 +2,7 @@
 
 A curated, versioned catalog of reusable **Agent Skills**, **Agents**, and (in future releases) **AI Companies**, built on the open [Agent Skills](https://agentskills.io) (`SKILL.md` / `skills.sh`) and [Agent Companies](https://agentcompanies.io/specification) (`agentcompanies/v1`) standards.
 
-## What is in this catalog (`v0.7.0`)
+## What is in this catalog (`v0.8.0`)
 
 ### Common skills (`bundles/common.yaml` — 7 skills)
 Useful to any AI agent across domains:
@@ -73,7 +73,7 @@ Core executive, decision, facilitation, analysis, and cross-functional operation
 | [`privacy-impact-assessment`](skills/privacy-impact-assessment/SKILL.md) | Lightweight GDPR / Swiss FADP Privacy Impact Assessment (DPIA) for features, AI data flows, and third-party vendors. |
 | [`secure-code-and-config-review`](skills/secure-code-and-config-review/SKILL.md) | AppSec and DevSecOps review checklist: fail-closed auth, secret/file-mode hygiene, injection/SSRF guards, supply-chain pinning, and security tests. |
 
-### Business developer skills (`bundles/business-developer.yaml` — `knowledge-worker` + `product-discovery` + 4 skills = 20)
+### Business developer skills (`bundles/business-developer.yaml` — `knowledge-worker` + `product-discovery` + 5 skills = 21)
 Intrapreneurial 0-to-1 business building inside a large enterprise:
 | Skill | Purpose |
 |---|---|
@@ -81,6 +81,7 @@ Intrapreneurial 0-to-1 business building inside a large enterprise:
 | [`design-partner-and-pilot-deals`](skills/design-partner-and-pilot-deals/SKILL.md) | B2B qualification, commitment-backed design partnerships and paid pilots, timeboxed Pilot SOWs with conversion paths, and pipeline hygiene. |
 | [`corporate-venture-navigation`](skills/corporate-venture-navigation/SKILL.md) | Metered stage-gate governance (Kill/Pivot/Persevere), ring-fencing vs. mothership leverage, corporate immune-system risk register, and SteerCo cadence. |
 | [`partnership-and-deal-memo`](skills/partnership-and-deal-memo/SKILL.md) | External alliances (co-sell, channel, OEM) and cross-BU agreements with frontline incentive checks, non-exclusivity guardrails, and 90-day validation gates. |
+| [`delivery-to-venture-coaching`](skills/delivery-to-venture-coaching/SKILL.md) | Two-pillar coaching for Delivery Managers transitioning to 0→1 venture leadership: fixed-slot sparring partner (weekly audits, role-play, 30/60/90-day check-ins) and pre-delegation goal/task challenger. |
 
 ### Agents (`agents/`)
 
@@ -92,7 +93,8 @@ Intrapreneurial 0-to-1 business building inside a large enterprise:
 | [`product-manager`](agents/product-manager/AGENTS.md) | `knowledge-worker` + `product-manager` (17 skills) | `agentcompanies/v1` |
 | [`marketing-expert`](agents/marketing-expert/AGENTS.md) | `knowledge-worker` + `marketing-expert` (17 skills) | `agentcompanies/v1` |
 | [`security-privacy-officer`](agents/security-privacy-officer/AGENTS.md) | `knowledge-worker` + `security-privacy-officer` (18 skills) | `agentcompanies/v1` |
-| [`business-developer`](agents/business-developer/AGENTS.md) | `knowledge-worker` + `business-developer` (20 skills) | `agentcompanies/v1` |
+| [`business-developer`](agents/business-developer/AGENTS.md) | `knowledge-worker` + `business-developer` (21 skills) | `agentcompanies/v1` |
+| [`venture-coach`](agents/venture-coach/AGENTS.md) | `common` + coaching, decision & venture-literacy skills (17 skills) | `agentcompanies/v1` |
 
 ### Companies (`companies/`)
 

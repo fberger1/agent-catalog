@@ -1,6 +1,6 @@
 {
   "schema": "agent-catalog/v1",
-  "version": "0.7.0",
+  "version": "0.8.0",
   "skills": {
     "adversarial-review": {
       "name": "adversarial-review",
@@ -121,6 +121,23 @@
       "sha256": "ab1a65f86b0dfce196f146f8d979d81cfc81d6b54fc934fc5f7a4f9752fa2687",
       "files": {
         "SKILL.md": "5c2a40c27b9c6419b072eca574b73c9eb0edfc573147c652f621fe5a8becd293"
+      }
+    },
+    "delivery-to-venture-coaching": {
+      "name": "delivery-to-venture-coaching",
+      "description": "Coach a Delivery Manager (or execution/operations leader) transitioning into a 0\u21921 Business Developer or Corporate Venture Lead role inside a larger company. Operates in two modes: (1) a fixed-slot sparring partner for weekly commercial focus audits, 30/60/90-day transition check-ins, tough-conversation role-play, and post-event debriefs; and (2) a pre-delegation challenger that stress-tests goals, projects, and tasks before handing them to a team or AI company to prevent automated delivery hiding. Use when asking for coaching, reflection, weekly check-ins, conversation sparring, or challenging proposed venture goals and tasks. Do not use to draft finished commercial artifacts\u2014hand off to venture-business-case, design-partner-and-pilot-deals, corporate-venture-navigation, partnership-and-deal-memo, or product-discovery.",
+      "version": "0.8.0",
+      "trust_level": "markdown_only",
+      "tags": [
+        "business-developer",
+        "coaching",
+        "intrapreneurship",
+        "leadership"
+      ],
+      "path": "skills/delivery-to-venture-coaching",
+      "sha256": "b93184fdb6e4af155022f5524433b11ea5f9b922ed852f845be823040f8726d3",
+      "files": {
+        "SKILL.md": "75464ddcd3eb0bdfa95bb841b2dd5804e71c0c1e4e000f2c8376448db6246932"
       }
     },
     "design-interview": {
@@ -651,8 +668,8 @@
   "bundles": {
     "business-developer": {
       "name": "business-developer",
-      "description": "Intrapreneurial 0-to-1 business building inside a large company\u2014opportunity sizing, unit economics, B2B design-partner and pilot deals, corporate venture governance, and strategic partnerships on top of knowledge-worker and product-discovery skills.",
-      "version": "0.7.0",
+      "description": "Intrapreneurial 0-to-1 business building inside a large company\u2014opportunity sizing, unit economics, B2B design-partner and pilot deals, corporate venture governance, strategic partnerships, and delivery-to-venture coaching on top of knowledge-worker and product-discovery skills.",
+      "version": "0.8.0",
       "includes": [
         "knowledge-worker"
       ],
@@ -661,7 +678,8 @@
         "venture-business-case",
         "design-partner-and-pilot-deals",
         "corporate-venture-navigation",
-        "partnership-and-deal-memo"
+        "partnership-and-deal-memo",
+        "delivery-to-venture-coaching"
       ],
       "resolved_skills": [
         "writing-a-skill",
@@ -683,7 +701,8 @@
         "venture-business-case",
         "design-partner-and-pilot-deals",
         "corporate-venture-navigation",
-        "partnership-and-deal-memo"
+        "partnership-and-deal-memo",
+        "delivery-to-venture-coaching"
       ]
     },
     "common": {
@@ -898,7 +917,7 @@
       "name": "Business Developer",
       "title": "Business Developer & Corporate Intrapreneur",
       "description": "Intrapreneurial business developer building 0-to-1 ventures inside a large enterprise\u2014combining startup commercial discipline with metered corporate governance, pilot deal structuring, and strategic partnerships.",
-      "version": "0.7.0",
+      "version": "0.8.0",
       "license": "MIT",
       "path": "agents/business-developer/AGENTS.md",
       "skills": [
@@ -921,7 +940,8 @@
         "venture-business-case",
         "design-partner-and-pilot-deals",
         "corporate-venture-navigation",
-        "partnership-and-deal-memo"
+        "partnership-and-deal-memo",
+        "delivery-to-venture-coaching"
       ]
     },
     "knowledge-worker": {
@@ -1086,6 +1106,34 @@
         "threat-modeling",
         "privacy-impact-assessment",
         "secure-code-and-config-review"
+      ]
+    },
+    "venture-coach": {
+      "slug": "venture-coach",
+      "name": "Venture Coach",
+      "title": "Intrapreneurship Coach & Commercial Challenger",
+      "description": "Dedicated sparring partner and pre-delegation challenger for Delivery Managers and execution leaders transitioning into 0-to-1 corporate business development\u2014guarding against delivery hiding, coaching commercial habits, and stress-testing venture goals and tasks before execution.",
+      "version": "0.8.0",
+      "license": "MIT",
+      "path": "agents/venture-coach/AGENTS.md",
+      "skills": [
+        "writing-a-skill",
+        "find-skills",
+        "web-reference-sources",
+        "plan-and-archive",
+        "research-report",
+        "para-memory-files",
+        "security-and-privacy-baseline",
+        "executive-communication",
+        "decision-framing",
+        "adversarial-review",
+        "meeting-synthesis",
+        "stakeholder-alignment",
+        "product-discovery",
+        "venture-business-case",
+        "design-partner-and-pilot-deals",
+        "corporate-venture-navigation",
+        "delivery-to-venture-coaching"
       ]
     }
   },
