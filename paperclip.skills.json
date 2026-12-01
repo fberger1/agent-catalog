@@ -1,10 +1,13 @@
 {
   "version": 1,
   "skills": [
+    "skills/adversarial-review/SKILL.md",
     "skills/backlog-triage/SKILL.md",
     "skills/company-creator/SKILL.md",
     "skills/competitive-analysis/SKILL.md",
     "skills/create-agent-adapter/SKILL.md",
+    "skills/decision-framing/SKILL.md",
+    "skills/design-interview/SKILL.md",
     "skills/doc-maintenance/SKILL.md",
     "skills/executive-communication/SKILL.md",
     "skills/find-skills/SKILL.md",
@@ -29,6 +32,7 @@
     "skills/test-audit/SKILL.md",
     "skills/threat-modeling/SKILL.md",
     "skills/web-reference-sources/SKILL.md",
+    "skills/workshop-design/SKILL.md",
     "skills/writing-a-skill/SKILL.md"
   ],
   "requirements": "Git and GitHub CLI (gh) for issue and pull request workflow skills."

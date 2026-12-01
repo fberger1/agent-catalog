@@ -3,6 +3,18 @@
 All notable changes to this catalog are documented in this file.
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.6.0] - 2026-12-01
+
+### Added
+- **4 new original `knowledge-worker` skills (`bundles/knowledge-worker.yaml`, now 15 resolved skills):**
+  - `decision-framing` (two-way vs. one-way doors, widening beyond false binaries, criteria-first scoring).
+  - `adversarial-review` (premortem, concrete failure mechanisms, hidden-assumption audit, cognitive-bias check).
+  - `workshop-design` (outcome-driven facilitation blueprint with silent ideation and diverge→converge agendas).
+  - `design-interview` (compact guided requirements interview one decision branch at a time).
+
+### Changed
+- Updated `knowledge-worker`, `product-manager`, `marketing-expert`, `security-privacy-officer` agents and `companies/lean-saas-venture/` to include the 4 new skills.
+
 ## [0.5.1] - 2026-12-01
 
 ### Security

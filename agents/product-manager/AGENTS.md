@@ -22,6 +22,10 @@ skills:
   - para-memory-files
   - security-and-privacy-baseline
   - executive-communication
+  - decision-framing
+  - adversarial-review
+  - workshop-design
+  - design-interview
   - meeting-synthesis
   - competitive-analysis
   - stakeholder-alignment

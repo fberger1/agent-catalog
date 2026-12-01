@@ -2,7 +2,7 @@
 
 A curated, versioned catalog of reusable **Agent Skills**, **Agents**, and (in future releases) **AI Companies**, built on the open [Agent Skills](https://agentskills.io) (`SKILL.md` / `skills.sh`) and [Agent Companies](https://agentcompanies.io/specification) (`agentcompanies/v1`) standards.
 
-## What is in this catalog (`v0.5.0`)
+## What is in this catalog (`v0.6.0`)
 
 ### Common skills (`bundles/common.yaml` — 7 skills)
 Useful to any AI agent across domains:
@@ -40,12 +40,16 @@ Specialist skills for building on Paperclip:
 | [`paperclip-create-plugin`](skills/paperclip-create-plugin/SKILL.md) | Scaffold and iterate on external Paperclip plugins with the CLI-first workflow. |
 | [`create-agent-adapter`](skills/create-agent-adapter/SKILL.md) | Build or modify Paperclip agent adapters across server, UI, and CLI registries. |
 
-### Knowledge-worker skills (`bundles/knowledge-worker.yaml` — `common` + 4 skills = 10)
-Core executive, analysis, and cross-functional operations skills:
+### Knowledge-worker skills (`bundles/knowledge-worker.yaml` — `common` + 8 skills = 15)
+Core executive, decision, facilitation, analysis, and cross-functional operations skills:
 
 | Skill | Purpose |
 |---|---|
 | [`executive-communication`](skills/executive-communication/SKILL.md) | BLUF, Pyramid Principle, SCQA decision memos, and concise leadership/board status updates. |
+| [`decision-framing`](skills/decision-framing/SKILL.md) | Structure tangled choices: two-way vs. one-way doors, widen beyond false binaries, fix criteria before scoring. |
+| [`adversarial-review`](skills/adversarial-review/SKILL.md) | Stress-test proposals via premortem, concrete failure mechanisms, hidden-assumption audits, and cognitive-bias checks. |
+| [`workshop-design`](skills/workshop-design/SKILL.md) | Design outcome-driven workshops with silent ideation, diverge→converge agendas, and concrete exit artifacts. |
+| [`design-interview`](skills/design-interview/SKILL.md) | Compact guided interview to resolve ambiguous requirements and trade-offs one decision branch at a time. |
 | [`meeting-synthesis`](skills/meeting-synthesis/SKILL.md) | Convert raw notes/transcripts into decisions, single-owner action items, open risks, and a 5-line recap. |
 | [`competitive-analysis`](skills/competitive-analysis/SKILL.md) | Evidence-backed competitor teardowns (including status quo), dated sources, and strategic implications. |
 | [`stakeholder-alignment`](skills/stakeholder-alignment/SKILL.md) | Map influence/incentives, pre-wire skeptics, steelman objections, and draft crisp alignment pre-reads. |
@@ -75,10 +79,10 @@ Core executive, analysis, and cross-functional operations skills:
 |---|---|---|
 | [`open-source-developer`](agents/open-source-developer/AGENTS.md) | `common` + `open-source-developer` (13 skills) | `agentcompanies/v1` |
 | [`paperclip-developer`](agents/paperclip-developer/AGENTS.md) | `common` + `open-source-developer` + `paperclip-expert` (18 skills) | `agentcompanies/v1` |
-| [`knowledge-worker`](agents/knowledge-worker/AGENTS.md) | `common` + `knowledge-worker` (11 skills) | `agentcompanies/v1` |
-| [`product-manager`](agents/product-manager/AGENTS.md) | `knowledge-worker` + `product-manager` (13 skills) | `agentcompanies/v1` |
-| [`marketing-expert`](agents/marketing-expert/AGENTS.md) | `knowledge-worker` + `marketing-expert` (13 skills) | `agentcompanies/v1` |
-| [`security-privacy-officer`](agents/security-privacy-officer/AGENTS.md) | `knowledge-worker` + `security-privacy-officer` (14 skills) | `agentcompanies/v1` |
+| [`knowledge-worker`](agents/knowledge-worker/AGENTS.md) | `common` + `knowledge-worker` (15 skills) | `agentcompanies/v1` |
+| [`product-manager`](agents/product-manager/AGENTS.md) | `knowledge-worker` + `product-manager` (17 skills) | `agentcompanies/v1` |
+| [`marketing-expert`](agents/marketing-expert/AGENTS.md) | `knowledge-worker` + `marketing-expert` (17 skills) | `agentcompanies/v1` |
+| [`security-privacy-officer`](agents/security-privacy-officer/AGENTS.md) | `knowledge-worker` + `security-privacy-officer` (18 skills) | `agentcompanies/v1` |
 
 ### Companies (`companies/`)
 

@@ -1,7 +1,23 @@
 {
   "schema": "agent-catalog/v1",
-  "version": "0.5.1",
+  "version": "0.6.0",
   "skills": {
+    "adversarial-review": {
+      "name": "adversarial-review",
+      "description": "Stress-test a proposed strategy, plan, PRD, or architecture through a structured premortem, concrete failure mechanisms, hidden-assumption audit, and cognitive-bias check. Use when asked to challenge, red-team, critique, or poke holes in an existing proposal before committing resources. Do not use to compare multiple open options from scratch (see decision-framing) or to run a technical security threat model (see threat-modeling).",
+      "version": "0.6.0",
+      "trust_level": "markdown_only",
+      "tags": [
+        "knowledge-worker",
+        "review",
+        "premortem"
+      ],
+      "path": "skills/adversarial-review",
+      "sha256": "f86f443dd248f6ec5228db2abc3e3204f78b3040c7c6d5478c98a652fa4b916c",
+      "files": {
+        "SKILL.md": "c7be035f61d37842b16bf0030b59474e25ee08b5f924f94dccffda5c8a1e972e"
+      }
+    },
     "backlog-triage": {
       "name": "backlog-triage",
       "description": "Find, add, rank, and close open work in GitHub Issues: bugs, conformance gaps, roadmap items, acceptance checks, and decisions. Status, priority, and order live in GitHub Issues, not in Markdown documents. Use when asked what to work on next, when you find work you will not do now (a gap, follow-up, or \"later\"), when you finish an item, or when you would otherwise write a TODO in a document. Do not use for the design text of a roadmap item (see record-design-decision) or for a plan of the work you are doing now (see plan-and-archive).",
@@ -72,6 +88,38 @@
         "SKILL.md": "9ff754254bf427ad51107cdcb313f6fb36a9397b0a7de693393372f65eea58ec",
         "references/SOURCES.json": "87553a8edb76413032e1122d01288f7fb2cec44b59fea2086fcf51d8b83ebaa1",
         "references/upstream-create-agent-adapter.md": "f8181f66e0cdf15ef454e52fbf52271dd05444a84524662533599510831edb9b"
+      }
+    },
+    "decision-framing": {
+      "name": "decision-framing",
+      "description": "Structure a tangled choice before committing: classify reversibility (two-way vs. one-way door), widen beyond false binaries, fix evaluation criteria before scoring options, weigh trade-offs honestly, and land on a clear recommendation. Use when asked \"help me decide\", \"should we do A or B\", \"build vs. buy\", or \"what are our options\". Do not use to stress-test a single already-chosen plan (see adversarial-review) or to format a final board update (see executive-communication).",
+      "version": "0.6.0",
+      "trust_level": "markdown_only",
+      "tags": [
+        "knowledge-worker",
+        "decisions",
+        "strategy"
+      ],
+      "path": "skills/decision-framing",
+      "sha256": "ab1a65f86b0dfce196f146f8d979d81cfc81d6b54fc934fc5f7a4f9752fa2687",
+      "files": {
+        "SKILL.md": "5c2a40c27b9c6419b072eca574b73c9eb0edfc573147c652f621fe5a8becd293"
+      }
+    },
+    "design-interview": {
+      "name": "design-interview",
+      "description": "Run a compact, structured guided interview to resolve ambiguous requirements, hidden edge cases, and design trade-offs one decision branch at a time before writing a plan or specification. Use when a user has an early idea or vague request and wants interactive questioning before execution. Do not use for straightforward bug fixes, well-specified tasks, or post-mortems.",
+      "version": "0.6.0",
+      "trust_level": "markdown_only",
+      "tags": [
+        "knowledge-worker",
+        "discovery",
+        "design"
+      ],
+      "path": "skills/design-interview",
+      "sha256": "3c461b4cdf3bb9deded3cef9991d9a14734895f9cc8f0c2943f49e60edc2100b",
+      "files": {
+        "SKILL.md": "3dcc0e670456145a2dbb7e2a70a9c7e8845ea0bd504bcfd76a0c15c2e039389f"
       }
     },
     "doc-maintenance": {
@@ -499,6 +547,22 @@
         "SKILL.md": "fd07cdbb60595ba23bfbed5f9f00eb214a8d8139262b92d2d6c9f1666624f13e"
       }
     },
+    "workshop-design": {
+      "name": "workshop-design",
+      "description": "Design an outcome-driven facilitated workshop, kickoff, planning session, retrospective, or decision meeting with a timed agenda, pre-work, anti-groupthink mechanics, and concrete exit artifacts. Use when planning a group working session so participants leave with a real decision or artifact instead of aimless discussion. Do not use to summarize a meeting that already happened (see meeting-synthesis).",
+      "version": "0.6.0",
+      "trust_level": "markdown_only",
+      "tags": [
+        "knowledge-worker",
+        "facilitation",
+        "workshops"
+      ],
+      "path": "skills/workshop-design",
+      "sha256": "e797392e71d9013d10d5d71f19a02256417414698a809f62a6a03611d461e2bb",
+      "files": {
+        "SKILL.md": "3c6869797a5cb095db33aebbff052691b3062c0774454cf763a732f968302528"
+      }
+    },
     "writing-a-skill": {
       "name": "writing-a-skill",
       "description": "How to write and maintain a SKILL.md (frontmatter, routing-style description, layout, best practices, and multi-harness discovery links). Use when creating or editing any skill in a repository or catalog. Do not use for unrelated application code changes.",
@@ -543,13 +607,17 @@
     },
     "knowledge-worker": {
       "name": "knowledge-worker",
-      "description": "Core business, executive communication, meeting synthesis, competitive analysis, and stakeholder alignment skills.",
-      "version": "0.3.0",
+      "description": "Core business, executive communication, decision framing, adversarial review, workshop design, design interviews, meeting synthesis, competitive analysis, and stakeholder alignment skills.",
+      "version": "0.6.0",
       "includes": [
         "common"
       ],
       "skills": [
         "executive-communication",
+        "decision-framing",
+        "adversarial-review",
+        "workshop-design",
+        "design-interview",
         "meeting-synthesis",
         "competitive-analysis",
         "stakeholder-alignment"
@@ -563,6 +631,10 @@
         "para-memory-files",
         "security-and-privacy-baseline",
         "executive-communication",
+        "decision-framing",
+        "adversarial-review",
+        "workshop-design",
+        "design-interview",
         "meeting-synthesis",
         "competitive-analysis",
         "stakeholder-alignment"
@@ -588,6 +660,10 @@
         "para-memory-files",
         "security-and-privacy-baseline",
         "executive-communication",
+        "decision-framing",
+        "adversarial-review",
+        "workshop-design",
+        "design-interview",
         "meeting-synthesis",
         "competitive-analysis",
         "stakeholder-alignment",
@@ -666,6 +742,10 @@
         "para-memory-files",
         "security-and-privacy-baseline",
         "executive-communication",
+        "decision-framing",
+        "adversarial-review",
+        "workshop-design",
+        "design-interview",
         "meeting-synthesis",
         "competitive-analysis",
         "stakeholder-alignment",
@@ -694,6 +774,10 @@
         "para-memory-files",
         "security-and-privacy-baseline",
         "executive-communication",
+        "decision-framing",
+        "adversarial-review",
+        "workshop-design",
+        "design-interview",
         "meeting-synthesis",
         "competitive-analysis",
         "stakeholder-alignment",
@@ -721,6 +805,10 @@
         "para-memory-files",
         "security-and-privacy-baseline",
         "executive-communication",
+        "decision-framing",
+        "adversarial-review",
+        "workshop-design",
+        "design-interview",
         "meeting-synthesis",
         "competitive-analysis",
         "stakeholder-alignment"
@@ -743,6 +831,10 @@
         "para-memory-files",
         "security-and-privacy-baseline",
         "executive-communication",
+        "decision-framing",
+        "adversarial-review",
+        "workshop-design",
+        "design-interview",
         "meeting-synthesis",
         "competitive-analysis",
         "stakeholder-alignment",
@@ -820,6 +912,10 @@
         "para-memory-files",
         "security-and-privacy-baseline",
         "executive-communication",
+        "decision-framing",
+        "adversarial-review",
+        "workshop-design",
+        "design-interview",
         "meeting-synthesis",
         "competitive-analysis",
         "stakeholder-alignment",
@@ -844,6 +940,10 @@
         "para-memory-files",
         "security-and-privacy-baseline",
         "executive-communication",
+        "decision-framing",
+        "adversarial-review",
+        "workshop-design",
+        "design-interview",
         "meeting-synthesis",
         "competitive-analysis",
         "stakeholder-alignment",
@@ -876,8 +976,11 @@
         "weekly-executive-review"
       ],
       "skills": [
+        "adversarial-review",
         "backlog-triage",
         "competitive-analysis",
+        "decision-framing",
+        "design-interview",
         "doc-maintenance",
         "executive-communication",
         "find-skills",
@@ -899,6 +1002,7 @@
         "test-audit",
         "threat-modeling",
         "web-reference-sources",
+        "workshop-design",
         "writing-a-skill"
       ]
     }
