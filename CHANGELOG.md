@@ -3,6 +3,17 @@
 All notable changes to this catalog are documented in this file.
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.5.0] - 2026-12-01
+
+### Added
+- **Universal Security & Privacy baseline (`bundles/common.yaml`, now 7 skills):** `security-and-privacy-baseline` (GDPR/Swiss FADP data classification, minimization, zero-PII/secret hygiene, prompt-injection defense, least privilege, and escalation triggers) inherited by every agent.
+- **Security & Privacy Officer bundle & agent (`bundles/security-privacy-officer.yaml`, `agents/security-privacy-officer/AGENTS.md`, 14 skills):** `threat-modeling` (STRIDE + OWASP Agentic/LLM risks), `privacy-impact-assessment` (lightweight DPIA), and `secure-code-and-config-review` (AppSec/DevSecOps checklist).
+- **CI security hardening (`scripts/validate_catalog.py`):** added credential/token/PEM-key leakage patterns and least-privilege validation rejecting `canCreateAgents: true` on non-root worker agents in `.paperclip.yaml`.
+
+### Changed
+- Embedded Security & Privacy by Design gates into `skills/prd-writing/SKILL.md` and `skills/company-creator/SKILL.md`.
+- Upgraded `companies/lean-saas-venture/` to 5 agents by adding `security-privacy-officer` (`role: security`) and a pre-build Threat Model + DPIA review step in `tasks/validate-and-spec-mvp/TASK.md`.
+
 ## [0.4.1] - 2026-12-01
 
 ### Added

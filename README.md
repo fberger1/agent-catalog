@@ -2,9 +2,9 @@
 
 A curated, versioned catalog of reusable **Agent Skills**, **Agents**, and (in future releases) **AI Companies**, built on the open [Agent Skills](https://agentskills.io) (`SKILL.md` / `skills.sh`) and [Agent Companies](https://agentcompanies.io/specification) (`agentcompanies/v1`) standards.
 
-## What is in this catalog (`v0.4.0`)
+## What is in this catalog (`v0.5.0`)
 
-### Common skills (`bundles/common.yaml` — 6 skills)
+### Common skills (`bundles/common.yaml` — 7 skills)
 Useful to any AI agent across domains:
 
 | Skill | Purpose |
@@ -15,6 +15,7 @@ Useful to any AI agent across domains:
 | [`plan-and-archive`](skills/plan-and-archive/SKILL.md) | Write tracked plans in `docs/plans/`, archive them to `docs/archive/` via `git mv`, and present decisions consistently. |
 | [`research-report`](skills/research-report/SKILL.md) | Write evidence-backed research reports in `docs/research/` opening with a one-screen executive summary. |
 | [`para-memory-files`](skills/para-memory-files/SKILL.md) | Persistent file-based PARA memory (knowledge graph, daily notes, tacit knowledge) across sessions. |
+| [`security-and-privacy-baseline`](skills/security-and-privacy-baseline/SKILL.md) | Everyday Security & Privacy by Design guardrails (GDPR/FADP data classification, zero-PII/secret hygiene, prompt-injection defense, least privilege). |
 
 ### Open-source developer skills (`bundles/open-source-developer.yaml` — `common` + 6 skills = 12)
 Includes `common` plus 6 software-engineering workflow skills:
@@ -61,21 +62,29 @@ Core executive, analysis, and cross-functional operations skills:
 | [`positioning-and-messaging`](skills/positioning-and-messaging/SKILL.md) | Define 5-element product positioning and a proof-backed messaging hierarchy with objection handling. |
 | [`go-to-market-plan`](skills/go-to-market-plan/SKILL.md) | Design a focused 1–2 channel GTM launch plan with assets, sequence, funnel KPIs, and 30/60/90-day reviews. |
 
+### Security & privacy officer skills (`bundles/security-privacy-officer.yaml` — `knowledge-worker` + 3 skills = 14)
+| Skill | Purpose |
+|---|---|
+| [`threat-modeling`](skills/threat-modeling/SKILL.md) | 1-page Threat Model combining STRIDE and OWASP Agentic/LLM risks (prompt injection, excessive agency, blast radius). |
+| [`privacy-impact-assessment`](skills/privacy-impact-assessment/SKILL.md) | Lightweight GDPR / Swiss FADP Privacy Impact Assessment (DPIA) for features, AI data flows, and third-party vendors. |
+| [`secure-code-and-config-review`](skills/secure-code-and-config-review/SKILL.md) | AppSec and DevSecOps review checklist: fail-closed auth, secret/file-mode hygiene, injection/SSRF guards, supply-chain pinning, and security tests. |
+
 ### Agents (`agents/`)
 
 | Agent | Composed Skills | Standard |
 |---|---|---|
-| [`open-source-developer`](agents/open-source-developer/AGENTS.md) | `common` + `open-source-developer` (12 skills) | `agentcompanies/v1` |
-| [`paperclip-developer`](agents/paperclip-developer/AGENTS.md) | `common` + `open-source-developer` + `paperclip-expert` (17 skills) | `agentcompanies/v1` |
-| [`knowledge-worker`](agents/knowledge-worker/AGENTS.md) | `common` + `knowledge-worker` (10 skills) | `agentcompanies/v1` |
-| [`product-manager`](agents/product-manager/AGENTS.md) | `knowledge-worker` + `product-manager` (12 skills) | `agentcompanies/v1` |
-| [`marketing-expert`](agents/marketing-expert/AGENTS.md) | `knowledge-worker` + `marketing-expert` (12 skills) | `agentcompanies/v1` |
+| [`open-source-developer`](agents/open-source-developer/AGENTS.md) | `common` + `open-source-developer` (13 skills) | `agentcompanies/v1` |
+| [`paperclip-developer`](agents/paperclip-developer/AGENTS.md) | `common` + `open-source-developer` + `paperclip-expert` (18 skills) | `agentcompanies/v1` |
+| [`knowledge-worker`](agents/knowledge-worker/AGENTS.md) | `common` + `knowledge-worker` (11 skills) | `agentcompanies/v1` |
+| [`product-manager`](agents/product-manager/AGENTS.md) | `knowledge-worker` + `product-manager` (13 skills) | `agentcompanies/v1` |
+| [`marketing-expert`](agents/marketing-expert/AGENTS.md) | `knowledge-worker` + `marketing-expert` (13 skills) | `agentcompanies/v1` |
+| [`security-privacy-officer`](agents/security-privacy-officer/AGENTS.md) | `knowledge-worker` + `security-privacy-officer` (14 skills) | `agentcompanies/v1` |
 
 ### Companies (`companies/`)
 
 | Company | Agents | Starter Work & Governance | Standard |
 |---|---|---|---|
-| [`lean-saas-venture`](companies/lean-saas-venture/COMPANY.md) | 4 (`ceo`, `product-manager`, `marketing-lead`, `lead-engineer`) | `mvp-launch` project, initial discovery task, weekly executive review routine, monthly budgets & `.paperclip.yaml` | `agentcompanies/v1` + `paperclip/v1` |
+| [`lean-saas-venture`](companies/lean-saas-venture/COMPANY.md) | 5 (`ceo`, `product-manager`, `marketing-lead`, `lead-engineer`, `security-privacy-officer`) | `mvp-launch` project, initial discovery + security/privacy sign-off task, weekly executive review routine, monthly budgets & `.paperclip.yaml` | `agentcompanies/v1` + `paperclip/v1` |
 
 Import a company package into Paperclip with `companies.sh`:
 ```bash

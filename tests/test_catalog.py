@@ -101,7 +101,7 @@ def test_sync_install_update_and_diff(tmp_path: Path, capsys: pytest.CaptureFixt
     target = tmp_path / ".agents" / "skills"
     lockfile = tmp_path / "skills-lock.json"
 
-    # 1. Install full open-source-developer bundle (12 skills)
+    # 1. Install full open-source-developer bundle (13 skills)
     rc = sync_skills.main(
         [
             "install",
@@ -118,7 +118,7 @@ def test_sync_install_update_and_diff(tmp_path: Path, capsys: pytest.CaptureFixt
     assert rc == 0
     assert lockfile.is_file()
     lock_data = json.loads(lockfile.read_text(encoding="utf-8"))
-    assert len(lock_data["skills"]) == 12
+    assert len(lock_data["skills"]) == 13
     assert (target / "writing-a-skill" / "SKILL.md").is_file()
     assert (target / "pr-workflow" / "references" / "SOURCES.json").is_file()
 
@@ -157,7 +157,7 @@ def test_paperclip_manifest_is_fresh() -> None:
     actual = json.loads(manifest_path.read_text(encoding="utf-8"))
     assert actual == expected_manifest
     assert actual["version"] == 1
-    assert len(actual["skills"]) == 25
+    assert len(actual["skills"]) == 29
 
 
 def test_paperclip_developer_composes_oss_and_paperclip_bundles() -> None:
@@ -166,15 +166,16 @@ def test_paperclip_developer_composes_oss_and_paperclip_bundles() -> None:
     pc_skills = set(index["bundles"]["paperclip-expert"]["resolved_skills"])
     agent_skills = set(index["agents"]["paperclip-developer"]["skills"])
     assert oss_skills | pc_skills == agent_skills
-    assert len(agent_skills) == 17
+    assert len(agent_skills) == 18
 
 
 def test_business_agents_match_resolved_bundles() -> None:
     index = build_catalog_index.build_index(REPO_ROOT)
     for slug, expected_count in (
-        ("knowledge-worker", 10),
-        ("product-manager", 12),
-        ("marketing-expert", 12),
+        ("knowledge-worker", 11),
+        ("product-manager", 13),
+        ("marketing-expert", 13),
+        ("security-privacy-officer", 14),
     ):
         bundle_skills = set(index["bundles"][slug]["resolved_skills"])
         agent_skills = set(index["agents"][slug]["skills"])
@@ -393,3 +394,31 @@ def test_paperclip_audit_flags_missing_capabilities() -> None:
     finally:
         server.shutdown()
         server.server_close()
+
+
+def test_validator_rejects_secret_tokens_and_worker_can_create_agents(tmp_path: Path) -> None:
+    shutil.copytree(REPO_ROOT / "skills", tmp_path / "skills")
+    shutil.copytree(REPO_ROOT / "bundles", tmp_path / "bundles")
+    shutil.copytree(REPO_ROOT / "agents", tmp_path / "agents")
+    shutil.copytree(REPO_ROOT / "companies", tmp_path / "companies")
+
+    # 1. Secret token leak in a skill
+    bad = tmp_path / "skills" / "research-report" / "SKILL.md"
+    bad.write_text(
+        bad.read_text(encoding="utf-8") + "\nToken: ghp_1234567890abcdefghij1234567890\n",
+        encoding="utf-8",
+    )
+    # 2. Worker agent given canCreateAgents: true
+    pc = tmp_path / "companies" / "lean-saas-venture" / ".paperclip.yaml"
+    pc.write_text(
+        pc.read_text(encoding="utf-8").replace(
+            "  lead-engineer:\n    role: engineer\n",
+            "  lead-engineer:\n    role: engineer\n    permissions:\n      canCreateAgents: true\n",
+        ),
+        encoding="utf-8",
+    )
+
+    errors = validate_catalog.validate_catalog(tmp_path)
+    joined = "\n".join(errors)
+    assert "GitHub personal access token" in joined
+    assert "canCreateAgents must be restricted to the root manager" in joined

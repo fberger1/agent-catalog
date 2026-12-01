@@ -25,6 +25,11 @@ FORBIDDEN_PATTERNS: list[tuple[str, re.Pattern[str]]] = [
     ("absolute Linux home path", re.compile(r"/home/[a-zA-Z0-9._-]+/")),
     ("absolute macOS home path", re.compile(r"/Users/[a-zA-Z0-9._-]+/")),
     ("absolute Windows home path", re.compile(r"C:\\Users\\")),
+    ("GitHub personal access token", re.compile(r"\b(?:ghp|gho|ghu|ghs|ghr)_[A-Za-z0-9]{20,}\b")),
+    ("GitHub fine-grained token", re.compile(r"\bgithub_pat_[A-Za-z0-9_]{20,}\b")),
+    ("API secret key literal", re.compile(r"\bsk-[A-Za-z0-9_-]{20,}\b")),
+    ("AWS access key ID", re.compile(r"\bAKIA[0-9A-Z]{16}\b")),
+    ("PEM private key block", re.compile(r"-----BEGIN [A-Z0-9 ]*PRIVATE KEY-----")),
 ]
 
 
@@ -387,6 +392,12 @@ def validate_catalog(root: Path) -> list[str]:
                                 if cap_len < 40 or cap_len > 600:
                                     errors.append(
                                         f"{rel_pc}: agents.{slug}.capabilities length {cap_len} must be between 40 and 600 chars"
+                                    )
+                            perms = entry.get("permissions")
+                            if isinstance(perms, dict) and perms.get("canCreateAgents") is True:
+                                if co_agents[slug].get("reportsTo") is not None:
+                                    errors.append(
+                                        f"{rel_pc}: agents.{slug}.permissions.canCreateAgents must be restricted to the root manager (least privilege)"
                                     )
                     for lineno, line in enumerate(raw_pc.splitlines(), 1):
                         stripped = line.split("#", 1)[0].strip()

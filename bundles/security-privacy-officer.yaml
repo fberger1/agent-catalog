@@ -1,0 +1,9 @@
+name: security-privacy-officer
+description: Security by Design and Privacy by Design specialist skills (threat modeling, DPIA, and secure code/config review) on top of knowledge-worker foundations.
+version: "0.5.0"
+includes:
+  - knowledge-worker
+skills:
+  - threat-modeling
+  - privacy-impact-assessment
+  - secure-code-and-config-review

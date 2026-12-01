@@ -1,6 +1,6 @@
 name: common
 description: Foundational skills shared across all agents regardless of domain.
-version: "0.2.0"
+version: "0.5.0"
 includes: []
 skills:
   - writing-a-skill
@@ -9,3 +9,4 @@ skills:
   - plan-and-archive
   - research-report
   - para-memory-files
+  - security-and-privacy-baseline

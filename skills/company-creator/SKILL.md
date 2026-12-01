@@ -40,7 +40,7 @@ Author portable, GitHub-native AI company and agent packages conforming to the [
    - **Delegation boundaries** (what it does *not* handle when adjacent roles overlap).
    When generating a new package from standalone `AGENTS.md` files, fall back to `AGENTS.md` `description` as a starting point rather than leaving `capabilities` empty.
 5. **Reference skills by shortname** in `AGENTS.md` (`skills: [my-skill]`), and keep provenance/pinning metadata inside the skill package (`sources[]`).
-6. **Never export secrets, database IDs, or machine-local absolute paths** into package files.
+6. **Apply Security & Privacy by Design:** grant `canCreateAgents: true` only to the root CEO/manager role (never to worker agents), keep untrusted-input agents isolated from shell-capable agents where possible, attach `security-and-privacy-baseline` to every agent, and never export secrets, database IDs, or machine-local absolute paths into package files.
 7. **Never edit files in `references/`.** They are verbatim upstream copies.
 
 ## Non-destructive server preview

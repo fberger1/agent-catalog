@@ -1,6 +1,6 @@
 {
   "schema": "agent-catalog/v1",
-  "version": "0.4.1",
+  "version": "0.5.0",
   "skills": {
     "backlog-triage": {
       "name": "backlog-triage",
@@ -27,9 +27,9 @@
         "packaging"
       ],
       "path": "skills/company-creator",
-      "sha256": "55486fed90cb6fa1f1577987e71f1cbe4c12dfc3996f7c3dd23496b800022b21",
+      "sha256": "abd627754269aa4fb057ebadef95ca27e9e01798f037469351e3570afeb7290f",
       "files": {
-        "SKILL.md": "4bef327f48de5a94dfcb99b23ea6cd39c6c6d5c65bf981c5b8a9299c23aed8d8",
+        "SKILL.md": "8a621a13a7c161d870a3c69562dc2f1a8efd919af33e77b99b39929690790b26",
         "references/SOURCES.json": "d16dd8cbfa5b9e198acf8e8896e821100ff688cc06098e2ddd31e215d5229aef",
         "references/companies-spec-quickref.md": "19938d5888ad9b1e3d07488d746056edb747c49eb7529b5b55c66709cf09ee7b",
         "references/companies-spec.md": "842593181cea94789997da9de4a56e84bc348490a95c8332404352274adf6d28",
@@ -315,9 +315,25 @@
         "requirements"
       ],
       "path": "skills/prd-writing",
-      "sha256": "f8541090dbfa2d45dafbf533b9a8010c9e5266af26ab840f7fd7c4f862fb989c",
+      "sha256": "73b9a137696c8b3c9fc4d2c11dd6d2b1af530ba87081a7239c37b2606114cbec",
       "files": {
-        "SKILL.md": "3c3e2bff1d3d58897e35f35d2c69ce18f837ca9cd0724751aeb774d5a641c830"
+        "SKILL.md": "a014d62b9fe99afd9b2de72d761ea4e3b385771b13a0be8882ee3adacc2b63f0"
+      }
+    },
+    "privacy-impact-assessment": {
+      "name": "privacy-impact-assessment",
+      "description": "Conduct a lightweight Privacy Impact Assessment (DPIA) and Privacy by Design review aligned with GDPR and Swiss FADP for new features, AI workflows, or third-party vendors handling personal data. Use when introducing new PII collection, analytics, AI model/vendor data flows, or cross-border transfers. Do not use for technical security threat modeling (see threat-modeling) or everyday hygiene rules (see security-and-privacy-baseline).",
+      "version": "0.5.0",
+      "tags": [
+        "privacy",
+        "gdpr",
+        "fadp",
+        "compliance"
+      ],
+      "path": "skills/privacy-impact-assessment",
+      "sha256": "67fae36b388b699c854102bd4ea10f3f2d071abdde4ef23cc0d327f3d5056ad4",
+      "files": {
+        "SKILL.md": "3421b6786db06e40abc81f1945ad74230eea413b50e3b75d97549d4c148de6ad"
       }
     },
     "product-discovery": {
@@ -365,6 +381,36 @@
         "SKILL.md": "1ea7e4d2a4e813ce412f6a3ef73c4c77903b32fec68e70710174068267103b08"
       }
     },
+    "secure-code-and-config-review": {
+      "name": "secure-code-and-config-review",
+      "description": "Perform an evidence-based AppSec and DevSecOps review of code, infrastructure, and agent configurations: fail-closed authn/authz, secret and file-mode hygiene, injection/SSRF/path-traversal guards, supply-chain pinning, least privilege, and security regression tests. Use when reviewing PRs, configs, Docker/Terraform files, or agent/adapter code before release. Do not use for high-level architecture threat modeling (see threat-modeling) or test-suite pruning (see test-audit).",
+      "version": "0.5.0",
+      "tags": [
+        "security",
+        "code-review",
+        "devsecops"
+      ],
+      "path": "skills/secure-code-and-config-review",
+      "sha256": "f0d13d3767fcd999508c19586c4ed572e979cc830ffd088162989d76d446f281",
+      "files": {
+        "SKILL.md": "fbb8725c63865440104f00a28d37e865bcbbc05a8aa7470b38c654f24596a813"
+      }
+    },
+    "security-and-privacy-baseline": {
+      "name": "security-and-privacy-baseline",
+      "description": "Apply everyday Security by Design and Privacy by Design guardrails across all tasks: data classification, GDPR and Swiss FADP-aligned data minimization, zero-PII/zero-secret hygiene, prompt-injection defense, least privilege, and escalation triggers. Use when handling user data, external inputs, credentials, new vendors, third-party skills, or permissions in any role. Do not use as a substitute for a full Threat Model (see threat-modeling), DPIA (see privacy-impact-assessment), or deep code audit (see secure-code-and-config-review).",
+      "version": "0.5.0",
+      "tags": [
+        "common",
+        "security",
+        "privacy"
+      ],
+      "path": "skills/security-and-privacy-baseline",
+      "sha256": "e555db2730f5ea57d75fdcdbfbe7d3c0feb3c6c02760b287b721724ee3fdb310",
+      "files": {
+        "SKILL.md": "f270552b21a3eced73090f3ed42b4296e512be1281f04a936661c84534fe9d28"
+      }
+    },
     "stakeholder-alignment": {
       "name": "stakeholder-alignment",
       "description": "Map stakeholders by influence and interest, surface hidden constraints or objections early, and prepare crisp alignment memos or pre-reads to build consensus before a decision or launch. Use when navigating cross-functional decisions, organizational change, buy-in, or conflicting priorities. Do not use for writing a 1-page executive status update (see executive-communication) or summarizing a completed meeting (see meeting-synthesis).",
@@ -393,6 +439,21 @@
       "sha256": "1c89f80e78d2c0353e61ef4b7e1bd85673121a27203a3721f5b845370202c5cb",
       "files": {
         "SKILL.md": "facaacdacb062099ea3cc5eec5c5d548ae1beab22c824e07abbc8e8c19e3d4b8"
+      }
+    },
+    "threat-modeling": {
+      "name": "threat-modeling",
+      "description": "Produce a pragmatic 1-page Threat Model combining STRIDE (software and infrastructure) with OWASP Agentic/LLM threat classes (prompt injection, excessive agency, tool/skill supply chain, blast-radius isolation). Use when designing a new system, feature, agent workflow, adapter, or integration that touches auth, untrusted input, external tools, or sensitive data. Do not use for line-by-line code audits (see secure-code-and-config-review) or GDPR/FADP data-flow reviews (see privacy-impact-assessment).",
+      "version": "0.5.0",
+      "tags": [
+        "security",
+        "threat-modeling",
+        "architecture"
+      ],
+      "path": "skills/threat-modeling",
+      "sha256": "82e7961168a3a290340c2eace94bf793e1326a756832e40e4ce3047a193b15d5",
+      "files": {
+        "SKILL.md": "1e3053c173a12f3d7a94ef2bd173783779c9cc36e6c0258d367dd96c25da864c"
       }
     },
     "web-reference-sources": {
@@ -430,7 +491,7 @@
     "common": {
       "name": "common",
       "description": "Foundational skills shared across all agents regardless of domain.",
-      "version": "0.2.0",
+      "version": "0.5.0",
       "includes": [],
       "skills": [
         "writing-a-skill",
@@ -438,7 +499,8 @@
         "web-reference-sources",
         "plan-and-archive",
         "research-report",
-        "para-memory-files"
+        "para-memory-files",
+        "security-and-privacy-baseline"
       ],
       "resolved_skills": [
         "writing-a-skill",
@@ -446,7 +508,8 @@
         "web-reference-sources",
         "plan-and-archive",
         "research-report",
-        "para-memory-files"
+        "para-memory-files",
+        "security-and-privacy-baseline"
       ]
     },
     "knowledge-worker": {
@@ -469,6 +532,7 @@
         "plan-and-archive",
         "research-report",
         "para-memory-files",
+        "security-and-privacy-baseline",
         "executive-communication",
         "meeting-synthesis",
         "competitive-analysis",
@@ -493,6 +557,7 @@
         "plan-and-archive",
         "research-report",
         "para-memory-files",
+        "security-and-privacy-baseline",
         "executive-communication",
         "meeting-synthesis",
         "competitive-analysis",
@@ -523,6 +588,7 @@
         "plan-and-archive",
         "research-report",
         "para-memory-files",
+        "security-and-privacy-baseline",
         "backlog-triage",
         "issue-workflow",
         "pr-workflow",
@@ -569,12 +635,42 @@
         "plan-and-archive",
         "research-report",
         "para-memory-files",
+        "security-and-privacy-baseline",
         "executive-communication",
         "meeting-synthesis",
         "competitive-analysis",
         "stakeholder-alignment",
         "product-discovery",
         "prd-writing"
+      ]
+    },
+    "security-privacy-officer": {
+      "name": "security-privacy-officer",
+      "description": "Security by Design and Privacy by Design specialist skills (threat modeling, DPIA, and secure code/config review) on top of knowledge-worker foundations.",
+      "version": "0.5.0",
+      "includes": [
+        "knowledge-worker"
+      ],
+      "skills": [
+        "threat-modeling",
+        "privacy-impact-assessment",
+        "secure-code-and-config-review"
+      ],
+      "resolved_skills": [
+        "writing-a-skill",
+        "find-skills",
+        "web-reference-sources",
+        "plan-and-archive",
+        "research-report",
+        "para-memory-files",
+        "security-and-privacy-baseline",
+        "executive-communication",
+        "meeting-synthesis",
+        "competitive-analysis",
+        "stakeholder-alignment",
+        "threat-modeling",
+        "privacy-impact-assessment",
+        "secure-code-and-config-review"
       ]
     }
   },
@@ -594,6 +690,7 @@
         "plan-and-archive",
         "research-report",
         "para-memory-files",
+        "security-and-privacy-baseline",
         "executive-communication",
         "meeting-synthesis",
         "competitive-analysis",
@@ -615,6 +712,7 @@
         "plan-and-archive",
         "research-report",
         "para-memory-files",
+        "security-and-privacy-baseline",
         "executive-communication",
         "meeting-synthesis",
         "competitive-analysis",
@@ -638,6 +736,7 @@
         "plan-and-archive",
         "research-report",
         "para-memory-files",
+        "security-and-privacy-baseline",
         "backlog-triage",
         "issue-workflow",
         "pr-workflow",
@@ -661,6 +760,7 @@
         "plan-and-archive",
         "research-report",
         "para-memory-files",
+        "security-and-privacy-baseline",
         "backlog-triage",
         "issue-workflow",
         "pr-workflow",
@@ -689,12 +789,38 @@
         "plan-and-archive",
         "research-report",
         "para-memory-files",
+        "security-and-privacy-baseline",
         "executive-communication",
         "meeting-synthesis",
         "competitive-analysis",
         "stakeholder-alignment",
         "product-discovery",
         "prd-writing"
+      ]
+    },
+    "security-privacy-officer": {
+      "slug": "security-privacy-officer",
+      "name": "Security & Privacy Officer",
+      "title": "Head of Security & Data Protection (CISO / DPO)",
+      "description": "Security by Design and Privacy by Design reviewer owning STRIDE + AI-agent threat models, GDPR/FADP privacy impact assessments, and secure code/configuration reviews.",
+      "version": "0.5.0",
+      "license": "MIT",
+      "path": "agents/security-privacy-officer/AGENTS.md",
+      "skills": [
+        "writing-a-skill",
+        "find-skills",
+        "web-reference-sources",
+        "plan-and-archive",
+        "research-report",
+        "para-memory-files",
+        "security-and-privacy-baseline",
+        "executive-communication",
+        "meeting-synthesis",
+        "competitive-analysis",
+        "stakeholder-alignment",
+        "threat-modeling",
+        "privacy-impact-assessment",
+        "secure-code-and-config-review"
       ]
     }
   },
@@ -703,14 +829,15 @@
       "slug": "lean-saas-venture",
       "name": "Lean SaaS Venture",
       "description": "Cross-functional AI startup team combining CEO strategy, product discovery, go-to-market positioning, and test-first software engineering.",
-      "version": "0.4.0",
+      "version": "0.5.0",
       "license": "MIT",
       "path": "companies/lean-saas-venture",
       "agents": [
         "ceo",
         "lead-engineer",
         "marketing-lead",
-        "product-manager"
+        "product-manager",
+        "security-privacy-officer"
       ],
       "projects": [
         "mvp-launch"
@@ -733,11 +860,15 @@
         "positioning-and-messaging",
         "pr-workflow",
         "prd-writing",
+        "privacy-impact-assessment",
         "product-discovery",
         "record-design-decision",
         "research-report",
+        "secure-code-and-config-review",
+        "security-and-privacy-baseline",
         "stakeholder-alignment",
         "test-audit",
+        "threat-modeling",
         "web-reference-sources",
         "writing-a-skill"
       ]

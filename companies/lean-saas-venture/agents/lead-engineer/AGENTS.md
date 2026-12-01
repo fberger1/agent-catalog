@@ -9,6 +9,7 @@ skills:
   - plan-and-archive
   - research-report
   - para-memory-files
+  - security-and-privacy-baseline
   - backlog-triage
   - issue-workflow
   - pr-workflow

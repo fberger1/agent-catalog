@@ -9,6 +9,7 @@ skills:
   - plan-and-archive
   - research-report
   - para-memory-files
+  - security-and-privacy-baseline
   - executive-communication
   - meeting-synthesis
   - competitive-analysis

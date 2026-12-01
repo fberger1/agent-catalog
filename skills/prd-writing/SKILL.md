@@ -53,10 +53,11 @@ Translate a validated customer problem into unambiguous, testable requirements t
   - Given <precondition>, when <action>, then <observable result>.
 - **Edge cases & error states:** <Empty state, invalid input, permission denied, timeout>
 
-## 5. Non-Functional Requirements & Constraints
-- Security / privacy / permissions: <Rules>
-- Performance / scale limits: <Concrete numbers>
-- Analytics / instrumentation: <Events needed to measure Section 2>
+## 5. Non-Functional Requirements, Security & Privacy by Design
+- **Data & privacy (GDPR / FADP):** <What personal data is collected, why it is the minimum required, retention period, deletion path; trigger `privacy-impact-assessment` if new PII or third-party AI/SaaS vendors are introduced>
+- **Security & permissions:** <Authn/authz rules, trust boundaries, least privilege; trigger `threat-modeling` if new auth, untrusted input, or privileged actions are added>
+- **Performance / scale limits:** <Concrete numbers>
+- **Analytics / instrumentation:** <Events needed to measure Section 2 (no PII in telemetry)>
 
 ## 6. Rollout & Rollback Plan
 - **Release stages:** <Internal dogfood → beta → GA>

@@ -27,6 +27,12 @@ agents:
     budgetMonthlyCents: 15000
     adapter:
       type: claude_local
+  security-privacy-officer:
+    role: security
+    capabilities: Security by Design and Privacy by Design reviews (STRIDE and AI-agent threat models, GDPR/FADP privacy impact assessments, and secure code/config audits). Reviews PRDs and releases; does not own feature delivery or GTM campaigns.
+    budgetMonthlyCents: 10000
+    adapter:
+      type: claude_local
 tasks:
   validate-and-spec-mvp:
     status: todo
