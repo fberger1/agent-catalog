@@ -2,7 +2,7 @@
 
 A curated, versioned catalog of reusable **Agent Skills**, **Agents**, and (in future releases) **AI Companies**, built on the open [Agent Skills](https://agentskills.io) (`SKILL.md` / `skills.sh`) and [Agent Companies](https://agentcompanies.io/specification) (`agentcompanies/v1`) standards.
 
-## What is in this catalog (`v0.9.0`)
+## What is in this catalog (`v0.10.0`)
 
 ### Common skills (`bundles/common.yaml` — 7 skills)
 Useful to any AI agent across domains:
@@ -102,10 +102,12 @@ Intrapreneurial 0-to-1 business building inside a large enterprise:
 | Company | Agents | Starter Work & Governance | Standard |
 |---|---|---|---|
 | [`lean-saas-venture`](companies/lean-saas-venture/COMPANY.md) | 5 (`ceo`, `product-manager`, `marketing-lead`, `lead-engineer`, `security-privacy-officer`) | `mvp-launch` project, initial discovery + security/privacy sign-off task, weekly executive review routine, monthly budgets & `.paperclip.yaml` | `agentcompanies/v1` + `paperclip/v1` |
+| [`corporate-venture`](companies/corporate-venture/COMPANY.md) | 5 (`venture-lead`, `venture-coach`, `product-manager`, `lead-engineer`, `security-privacy-officer`) | `stage-1-problem-and-pilot-fit` project, venture charter + pilot SOWs + pilot-tier security/privacy review, weekly coaching & task-challenge routine, bi-weekly SteerCo brief, metered budgets & `.paperclip.yaml` | `agentcompanies/v1` + `paperclip/v1` |
 
 Import a company package into Paperclip with `companies.sh`:
 ```bash
 npx companies.sh add fberger1/agent-catalog/companies/lean-saas-venture
+npx companies.sh add fberger1/agent-catalog/companies/corporate-venture
 ```
 
 ## Quick start

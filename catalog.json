@@ -1,6 +1,6 @@
 {
   "schema": "agent-catalog/v1",
-  "version": "0.9.0",
+  "version": "0.10.0",
   "skills": {
     "adversarial-review": {
       "name": "adversarial-review",
@@ -1159,6 +1159,63 @@
     }
   },
   "companies": {
+    "corporate-venture": {
+      "slug": "corporate-venture",
+      "name": "Corporate Venture",
+      "description": "Startup-style 0-to-1 intrapreneur team building a new business inside a large enterprise\u2014combining commercial venture leadership, delivery-to-venture coaching, lean product discovery, ring-fenced engineering, and pilot-tier security/privacy enablement.",
+      "version": "0.10.0",
+      "license": "MIT",
+      "path": "companies/corporate-venture",
+      "agents": [
+        "lead-engineer",
+        "product-manager",
+        "security-privacy-officer",
+        "venture-coach",
+        "venture-lead"
+      ],
+      "projects": [
+        "stage-1-problem-and-pilot-fit"
+      ],
+      "tasks": [
+        "biweekly-steerco-evidence-brief",
+        "charter-and-stage-1-validation",
+        "weekly-coaching-and-task-challenge"
+      ],
+      "skills": [
+        "adversarial-review",
+        "backlog-triage",
+        "competitive-analysis",
+        "corporate-venture-navigation",
+        "decision-framing",
+        "delivery-to-venture-coaching",
+        "design-interview",
+        "design-partner-and-pilot-deals",
+        "doc-maintenance",
+        "executive-communication",
+        "find-skills",
+        "issue-workflow",
+        "meeting-synthesis",
+        "para-memory-files",
+        "partnership-and-deal-memo",
+        "plan-and-archive",
+        "pr-workflow",
+        "prd-writing",
+        "privacy-impact-assessment",
+        "product-discovery",
+        "record-design-decision",
+        "release-and-versioning",
+        "research-report",
+        "secure-code-and-config-review",
+        "security-and-privacy-baseline",
+        "stakeholder-alignment",
+        "test-audit",
+        "threat-modeling",
+        "venture-business-case",
+        "web-reference-sources",
+        "workshop-design",
+        "writing-a-skill"
+      ]
+    },
     "lean-saas-venture": {
       "slug": "lean-saas-venture",
       "name": "Lean SaaS Venture",

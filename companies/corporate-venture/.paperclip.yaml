@@ -1,0 +1,50 @@
+schema: paperclip/v1
+agents:
+  venture-lead:
+    role: ceo
+    capabilities: Corporate venture leadership, bottom-up business cases, B2B design-partner and paid-pilot deals, metered stage-gate governance, and executive sponsor alignment.
+    budgetMonthlyCents: 12000
+    permissions:
+      canCreateAgents: true
+      canAssignTasks: true
+    adapter:
+      type: claude_local
+  venture-coach:
+    role: coach
+    capabilities: Delivery-to-venture coaching, weekly commercial focus audits, tough-conversation role-play sparring, and pre-delegation goal/task challenging. Coaches and challenges; does not own feature delivery.
+    budgetMonthlyCents: 6000
+    adapter:
+      type: claude_local
+  product-manager:
+    role: pm
+    capabilities: Customer problem discovery, assumption validation, roadmap prioritization, and lean pilot PRD authoring with explicit non-goals.
+    budgetMonthlyCents: 10000
+    adapter:
+      type: claude_local
+  lead-engineer:
+    role: engineer
+    capabilities: Rapid pilot MVP delivery inside ring-fenced guardrails, architecture decision records, test-first engineering, release hygiene, and documentation maintenance.
+    budgetMonthlyCents: 15000
+    adapter:
+      type: claude_local
+  security-privacy-officer:
+    role: security
+    capabilities: Pilot-tier Security by Design and Privacy by Design reviews (STRIDE and AI-agent threat models, lightweight GDPR/FADP DPIAs, and secure code/config audits). Enables fast compliant pilots; does not own feature delivery.
+    budgetMonthlyCents: 8000
+    adapter:
+      type: claude_local
+tasks:
+  charter-and-stage-1-validation:
+    status: todo
+    priority: high
+routines:
+  weekly-coaching-and-task-challenge:
+    triggers:
+      - kind: schedule
+        cronExpression: "0 15 * * 5"
+        timezone: UTC
+  biweekly-steerco-evidence-brief:
+    triggers:
+      - kind: schedule
+        cronExpression: "0 9 1,15 * *"
+        timezone: UTC

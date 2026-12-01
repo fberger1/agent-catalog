@@ -499,3 +499,22 @@ def test_sync_install_fails_closed_on_sha256_mismatch_and_verify(tmp_path: Path)
     tampered = target / "research-report" / "SKILL.md"
     tampered.write_text(tampered.read_text(encoding="utf-8") + "\n<!-- tampered -->\n", encoding="utf-8")
     assert sync_skills.main(["verify", "--target", str(target), "--lockfile", str(lockfile)]) == 1
+
+
+def test_corporate_venture_company_package() -> None:
+    index = build_catalog_index.build_index(REPO_ROOT)
+    assert "corporate-venture" in index["companies"]
+    co = index["companies"]["corporate-venture"]
+    assert set(co["agents"]) == {
+        "venture-lead",
+        "venture-coach",
+        "product-manager",
+        "lead-engineer",
+        "security-privacy-officer",
+    }
+    assert co["projects"] == ["stage-1-problem-and-pilot-fit"]
+    assert set(co["tasks"]) == {
+        "charter-and-stage-1-validation",
+        "weekly-coaching-and-task-challenge",
+        "biweekly-steerco-evidence-brief",
+    }
