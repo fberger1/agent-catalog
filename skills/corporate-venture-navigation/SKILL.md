@@ -11,13 +11,10 @@ description: >
   stakeholder mapping (see stakeholder-alignment), executive memo formatting
   (see executive-communication), or unit-economics modeling (see
   venture-business-case).
+license: MIT
 metadata:
   version: "0.7.0"
-  tags:
-    - business-developer
-    - intrapreneurship
-    - governance
-    - corporate-venture
+  tags: "business-developer, intrapreneurship, governance, corporate-venture"
 ---
 
 # Corporate Venture Navigation

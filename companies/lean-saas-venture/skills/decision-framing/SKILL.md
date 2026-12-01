@@ -8,12 +8,10 @@ description: >
   "what are our options". Do not use to stress-test a single already-chosen plan
   (see adversarial-review) or to format a final board update (see
   executive-communication).
+license: MIT
 metadata:
   version: "0.6.0"
-  tags:
-    - knowledge-worker
-    - decisions
-    - strategy
+  tags: "knowledge-worker, decisions, strategy"
 ---
 
 # Decision Framing

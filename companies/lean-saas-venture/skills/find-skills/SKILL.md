@@ -7,12 +7,10 @@ description: >
   domain. Do not use to author or edit a SKILL.md from scratch (see
   writing-a-skill) or to copy raw documentation into references/ (see
   web-reference-sources).
+license: MIT
 metadata:
   version: "0.2.0"
-  tags:
-    - common
-    - discovery
-    - skills
+  tags: "common, discovery, skills"
 ---
 
 # Find Skills

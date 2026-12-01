@@ -7,12 +7,10 @@ description: >
   group working session so participants leave with a real decision or artifact
   instead of aimless discussion. Do not use to summarize a meeting that already
   happened (see meeting-synthesis).
+license: MIT
 metadata:
   version: "0.6.0"
-  tags:
-    - knowledge-worker
-    - facilitation
-    - workshops
+  tags: "knowledge-worker, facilitation, workshops"
 ---
 
 # Workshop Design

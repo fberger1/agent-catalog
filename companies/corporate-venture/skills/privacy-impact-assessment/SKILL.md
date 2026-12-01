@@ -7,13 +7,10 @@ description: >
   collection, analytics, AI model/vendor data flows, or cross-border transfers.
   Do not use for technical security threat modeling (see threat-modeling) or
   everyday hygiene rules (see security-and-privacy-baseline).
+license: MIT
 metadata:
   version: "0.5.0"
-  tags:
-    - privacy
-    - gdpr
-    - fadp
-    - compliance
+  tags: "privacy, gdpr, fadp, compliance"
 ---
 
 # Privacy Impact Assessment (Privacy by Design / DPIA)

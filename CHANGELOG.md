@@ -3,6 +3,15 @@
 All notable changes to this catalog are documented in this file.
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.11.0] - 2026-12-01
+
+### Changed
+- **Full `agentskills.io` specification conformance across all 39 skills:**
+  - Converted `metadata.tags` from YAML lists to comma-separated strings so `metadata` strictly conforms to the `agentskills.io` string-to-string map requirement (while `build_catalog_index.py` continues emitting `tags` as a JSON string array in `catalog.json`).
+  - Added explicit `license: MIT` to all 39 `SKILL.md` files and concise `compatibility` declarations to CLI-dependent skills (`backlog-triage`, `issue-workflow`, `pr-workflow`, `release-and-versioning`, `paperclip-create-plugin`).
+  - Hardened `scripts/validate_catalog.py` to enforce the 6-key `agentskills.io` frontmatter allowlist, `name` ≤ 64 chars, `description` ≤ 1024 chars, `compatibility` ≤ 500 chars, string-only `metadata` values, `SKILL.md` body ≤ 500 lines, and allowed skill subdirectories (`references/`, `scripts/`, `assets/`).
+  - Updated `skills/writing-a-skill/SKILL.md` to document the full `agentskills.io` frontmatter contract.
+
 ## [0.10.0] - 2026-12-01
 
 ### Added

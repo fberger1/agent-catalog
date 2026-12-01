@@ -7,12 +7,10 @@ description: >
   importing, or exporting an agentcompanies/v1 company or agent package. Do not
   use for agent heartbeat behavior (see paperclip-agent-contract) or general
   board governance APIs (see paperclip-board-contract).
+license: MIT
 metadata:
   version: "0.2.0"
-  tags:
-    - paperclip
-    - agentcompanies
-    - packaging
+  tags: "paperclip, agentcompanies, packaging"
 ---
 
 # Company Creator (`agentcompanies/v1`)

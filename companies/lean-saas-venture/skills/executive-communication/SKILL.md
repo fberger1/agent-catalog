@@ -7,12 +7,10 @@ description: >
   update, board brief, escalation note, or decision proposal. Do not use for
   deep technical research reports (see research-report) or meeting transcripts
   (see meeting-synthesis).
+license: MIT
 metadata:
   version: "0.3.0"
-  tags:
-    - knowledge-worker
-    - communication
-    - executive
+  tags: "knowledge-worker, communication, executive"
 ---
 
 # Executive Communication

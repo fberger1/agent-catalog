@@ -7,12 +7,10 @@ description: >
   new venture and planning distribution and demand generation. Do not use for
   defining core product positioning from scratch (see positioning-and-messaging)
   or product requirements (see prd-writing).
+license: MIT
 metadata:
   version: "0.3.0"
-  tags:
-    - marketing-expert
-    - gtm
-    - growth
+  tags: "marketing-expert, gtm, growth"
 ---
 
 # Go-To-Market (GTM) Plan

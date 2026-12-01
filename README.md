@@ -2,7 +2,7 @@
 
 A curated, versioned catalog of reusable **Agent Skills**, **Agents**, and (in future releases) **AI Companies**, built on the open [Agent Skills](https://agentskills.io) (`SKILL.md` / `skills.sh`) and [Agent Companies](https://agentcompanies.io/specification) (`agentcompanies/v1`) standards.
 
-## What is in this catalog (`v0.10.0`)
+## What is in this catalog (`v0.11.0`)
 
 ### Common skills (`bundles/common.yaml` — 7 skills)
 Useful to any AI agent across domains:

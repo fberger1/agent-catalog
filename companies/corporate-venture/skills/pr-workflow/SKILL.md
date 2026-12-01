@@ -6,12 +6,11 @@ description: >
   Use when asked to open, prepare, check, or fix a GitHub PR, or when a push is
   followed by a failing check. Do not use to merge, approve, or close a PR (a
   person does that) or for non-GitHub forges.
+license: MIT
+compatibility: Requires git and GitHub CLI (gh) authenticated to the target repository.
 metadata:
   version: "0.1.0"
-  tags:
-    - open-source-developer
-    - github
-    - pull-requests
+  tags: "open-source-developer, github, pull-requests"
 ---
 
 # Pull Request Workflow

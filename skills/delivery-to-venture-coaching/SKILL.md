@@ -12,13 +12,10 @@ description: >
   and tasks. Do not use to draft finished commercial artifacts—hand off to
   venture-business-case, design-partner-and-pilot-deals,
   corporate-venture-navigation, partnership-and-deal-memo, or product-discovery.
+license: MIT
 metadata:
   version: "0.8.0"
-  tags:
-    - business-developer
-    - coaching
-    - intrapreneurship
-    - leadership
+  tags: "business-developer, coaching, intrapreneurship, leadership"
 ---
 
 # Delivery-to-Venture Coaching

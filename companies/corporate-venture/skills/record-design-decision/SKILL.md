@@ -8,12 +8,10 @@ description: >
   would otherwise explain a "why" only in chat or a code comment. Do not use for
   open work or status (see backlog-triage) or for a step-by-step execution plan
   (see plan-and-archive).
+license: MIT
 metadata:
   version: "0.1.0"
-  tags:
-    - open-source-developer
-    - architecture
-    - adr
+  tags: "open-source-developer, architecture, adr"
 ---
 
 # Record a Design Decision

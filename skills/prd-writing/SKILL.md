@@ -7,12 +7,10 @@ description: >
   validated opportunity into buildable requirements for engineering and design.
   Do not use for open-ended opportunity exploration (see product-discovery) or
   step-by-step engineering execution plans (see plan-and-archive).
+license: MIT
 metadata:
   version: "0.3.0"
-  tags:
-    - product-manager
-    - prd
-    - requirements
+  tags: "product-manager, prd, requirements"
 ---
 
 # PRD Writing

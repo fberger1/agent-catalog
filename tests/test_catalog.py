@@ -518,3 +518,34 @@ def test_corporate_venture_company_package() -> None:
         "weekly-coaching-and-task-challenge",
         "biweekly-steerco-evidence-brief",
     }
+
+
+def test_validator_enforces_agentskills_spec(tmp_path: Path) -> None:
+    bad = tmp_path / "skills" / "bad-spec"
+    bad.mkdir(parents=True)
+    (bad / "unexpected-dir").mkdir()
+    long_desc = "Use when testing. " + ("x" * 1025)
+    long_compat = "y" * 501
+    long_body = "\n".join(f"line {i}" for i in range(505))
+    (bad / "SKILL.md").write_text(
+        "---\n"
+        "name: bad-spec\n"
+        f"description: {long_desc}\n"
+        f"compatibility: {long_compat}\n"
+        "custom-field: nope\n"
+        "metadata:\n"
+        "  tags:\n"
+        "    - not-a-string\n"
+        "---\n\n"
+        f"{long_body}\n",
+        encoding="utf-8",
+    )
+
+    errors = validate_catalog.validate_catalog(tmp_path)
+    joined = "\n".join(errors)
+    assert "disallowed agentskills.io frontmatter key(s): custom-field" in joined
+    assert "exceeds 1024 chars" in joined
+    assert "exceeds 500 chars" in joined
+    assert "string key and string value" in joined
+    assert "500-line progressive-disclosure limit" in joined
+    assert "unexpected skill subdirectory" in joined

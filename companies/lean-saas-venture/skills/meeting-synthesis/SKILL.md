@@ -7,12 +7,10 @@ description: >
   design review, or long async thread. Do not use for drafting an executive
   decision proposal before a meeting (see executive-communication) or writing
   a research report (see research-report).
+license: MIT
 metadata:
   version: "0.3.0"
-  tags:
-    - knowledge-worker
-    - meetings
-    - operations
+  tags: "knowledge-worker, meetings, operations"
 ---
 
 # Meeting Synthesis

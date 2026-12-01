@@ -7,12 +7,11 @@ description: >
   close a GitHub issue (#n), or to execute a plan in docs/plans/ tied to an
   issue. Do not use to find or rank open work or create issues (see
   backlog-triage) or to manage an open pull request (see pr-workflow).
+license: MIT
+compatibility: Requires git and GitHub CLI (gh) authenticated to the target repository.
 metadata:
   version: "0.1.0"
-  tags:
-    - open-source-developer
-    - github
-    - workflow
+  tags: "open-source-developer, github, workflow"
 ---
 
 # Issue Workflow

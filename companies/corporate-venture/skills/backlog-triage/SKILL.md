@@ -8,12 +8,11 @@ description: >
   when you finish an item, or when you would otherwise write a TODO in a document.
   Do not use for the design text of a roadmap item (see record-design-decision)
   or for a plan of the work you are doing now (see plan-and-archive).
+license: MIT
+compatibility: Requires GitHub CLI (gh) authenticated to the target repository.
 metadata:
   version: "0.1.0"
-  tags:
-    - open-source-developer
-    - github
-    - backlog
+  tags: "open-source-developer, github, backlog"
 ---
 
 # Backlog Triage

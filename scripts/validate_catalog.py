@@ -17,6 +17,19 @@ import yaml
 KEBAB_RE = re.compile(r"^[a-z0-9]+(?:-[a-z0-9]+)*$")
 DATE_RE = re.compile(r"^\d{4}-\d{2}-\d{2}$")
 MAX_FILE_BYTES = 1024 * 1024  # 1 MiB per file
+MAX_SKILL_NAME_CHARS = 64
+MAX_SKILL_DESCRIPTION_CHARS = 1024
+MAX_SKILL_COMPATIBILITY_CHARS = 500
+MAX_SKILL_BODY_LINES = 500
+ALLOWED_SKILL_FRONTMATTER_KEYS = {
+    "name",
+    "description",
+    "license",
+    "compatibility",
+    "metadata",
+    "allowed-tools",
+}
+ALLOWED_SKILL_SUBDIRS = {"references", "scripts", "assets"}
 
 SCRIPT_EXTENSIONS = {
     ".sh", ".bash", ".zsh", ".ps1", ".bat", ".cmd",
@@ -235,16 +248,68 @@ def validate_catalog(root: Path) -> list[str]:
             except ValueError as exc:
                 errors.append(f"{rel}: {exc}")
                 continue
+            unknown_keys = sorted(set(fm.keys()) - ALLOWED_SKILL_FRONTMATTER_KEYS)
+            if unknown_keys:
+                errors.append(
+                    f"{rel}: disallowed agentskills.io frontmatter key(s): {', '.join(unknown_keys)}"
+                )
             name = fm.get("name")
-            if name != entry.name:
+            if not isinstance(name, str) or name != entry.name:
                 errors.append(f"{rel}: frontmatter name '{name}' must match folder '{entry.name}'")
+            elif len(name) > MAX_SKILL_NAME_CHARS:
+                errors.append(
+                    f"{rel}: frontmatter name length {len(name)} exceeds {MAX_SKILL_NAME_CHARS} chars"
+                )
             desc = fm.get("description")
             if not isinstance(desc, str) or not desc.strip():
                 errors.append(f"{rel}: missing non-empty description")
-            elif "use when" not in desc.lower() and "use for" not in desc.lower():
-                errors.append(f"{rel}: description must include routing guidance ('Use when...')")
+            else:
+                norm_desc = " ".join(desc.split())
+                if len(norm_desc) > MAX_SKILL_DESCRIPTION_CHARS:
+                    errors.append(
+                        f"{rel}: description length {len(norm_desc)} exceeds {MAX_SKILL_DESCRIPTION_CHARS} chars"
+                    )
+                if "use when" not in norm_desc.lower() and "use for" not in norm_desc.lower():
+                    errors.append(f"{rel}: description must include routing guidance ('Use when...')")
+            if "license" in fm:
+                lic = fm["license"]
+                if not isinstance(lic, str) or not lic.strip():
+                    errors.append(f"{rel}: license must be a non-empty string")
+            if "compatibility" in fm:
+                compat = fm["compatibility"]
+                if not isinstance(compat, str) or not compat.strip():
+                    errors.append(f"{rel}: compatibility must be a non-empty string")
+                elif len(compat.strip()) > MAX_SKILL_COMPATIBILITY_CHARS:
+                    errors.append(
+                        f"{rel}: compatibility length {len(compat.strip())} exceeds {MAX_SKILL_COMPATIBILITY_CHARS} chars"
+                    )
+            if "allowed-tools" in fm:
+                at = fm["allowed-tools"]
+                if not isinstance(at, str) or not at.strip():
+                    errors.append(f"{rel}: allowed-tools must be a non-empty space-delimited string")
+            if "metadata" in fm:
+                meta = fm["metadata"]
+                if not isinstance(meta, dict):
+                    errors.append(f"{rel}: metadata must be a string-to-string mapping")
+                else:
+                    for mk, mv in meta.items():
+                        if not isinstance(mk, str) or not isinstance(mv, str):
+                            errors.append(
+                                f"{rel}: metadata.{mk} must have string key and string value per agentskills.io spec"
+                            )
             if not body.strip():
                 errors.append(f"{rel}: body is empty")
+            else:
+                body_lines = len(body.splitlines())
+                if body_lines > MAX_SKILL_BODY_LINES:
+                    errors.append(
+                        f"{rel}: body has {body_lines} lines (exceeds {MAX_SKILL_BODY_LINES}-line progressive-disclosure limit)"
+                    )
+            for child in sorted(entry.iterdir()):
+                if child.is_dir() and not child.name.startswith(".") and child.name not in ALLOWED_SKILL_SUBDIRS:
+                    errors.append(
+                        f"skills/{entry.name}/{child.name}: unexpected skill subdirectory (allowed: {', '.join(sorted(ALLOWED_SKILL_SUBDIRS))})"
+                    )
             check_leakage(skill_md, rel, errors)
             check_dangerous_instructions(skill_md, rel, errors)
             trust = classify_skill_trust_level(entry)

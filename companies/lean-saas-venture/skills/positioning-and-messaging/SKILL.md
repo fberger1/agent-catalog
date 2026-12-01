@@ -8,12 +8,10 @@ description: >
   messaging, or refining sales/marketing narratives. Do not use for launch
   channel plans (see go-to-market-plan) or raw competitor teardowns (see
   competitive-analysis).
+license: MIT
 metadata:
   version: "0.3.0"
-  tags:
-    - marketing-expert
-    - positioning
-    - messaging
+  tags: "marketing-expert, positioning, messaging"
 ---
 
 # Positioning and Messaging

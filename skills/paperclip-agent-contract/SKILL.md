@@ -7,12 +7,10 @@ description: >
   changing how an agent, adapter, or external bot talks to Paperclip as an
   agent. Do not use for board-side actions (see paperclip-board-contract) or
   company package authoring (see company-creator).
+license: MIT
 metadata:
   version: "0.2.0"
-  tags:
-    - paperclip
-    - contract
-    - agents
+  tags: "paperclip, contract, agents"
 ---
 
 # Paperclip Agent Contract

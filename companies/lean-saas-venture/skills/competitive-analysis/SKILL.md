@@ -7,12 +7,10 @@ description: >
   build-vs-buy positioning. Do not use for internal architecture research (see
   research-report) or writing final marketing copy (see
   positioning-and-messaging).
+license: MIT
 metadata:
   version: "0.3.0"
-  tags:
-    - knowledge-worker
-    - strategy
-    - market-research
+  tags: "knowledge-worker, strategy, market-research"
 ---
 
 # Competitive Analysis

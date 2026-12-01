@@ -9,12 +9,10 @@ description: >
   substitute for a full Threat Model (see threat-modeling), DPIA (see
   privacy-impact-assessment), or deep code audit (see
   secure-code-and-config-review).
+license: MIT
 metadata:
   version: "0.5.0"
-  tags:
-    - common
-    - security
-    - privacy
+  tags: "common, security, privacy"
 ---
 
 # Security & Privacy by Design (Baseline)

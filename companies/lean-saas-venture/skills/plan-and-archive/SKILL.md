@@ -9,12 +9,10 @@ description: >
   a migration), when asked to plan, when presenting options for approval, or when
   finishing the last step of an existing plan. Do not use for a one-step fix or to
   delete or rewrite old archived files.
+license: MIT
 metadata:
   version: "0.1.0"
-  tags:
-    - common
-    - planning
-    - decisions
+  tags: "common, planning, decisions"
 ---
 
 # Plan and Archive

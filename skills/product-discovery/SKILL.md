@@ -7,12 +7,10 @@ description: >
   idea, validating customer pain, planning user interviews, or prioritizing a
   roadmap. Do not use for writing a detailed implementation specification (see
   prd-writing) or competitive teardowns (see competitive-analysis).
+license: MIT
 metadata:
   version: "0.3.0"
-  tags:
-    - product-manager
-    - discovery
-    - strategy
+  tags: "product-manager, discovery, strategy"
 ---
 
 # Product Discovery

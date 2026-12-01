@@ -9,13 +9,10 @@ description: >
   campaigns (see go-to-market-plan), brand positioning (see
   positioning-and-messaging), or strategic channel/OEM alliances (see
   partnership-and-deal-memo).
+license: MIT
 metadata:
   version: "0.7.0"
-  tags:
-    - business-developer
-    - b2b-sales
-    - pilots
-    - pipeline
+  tags: "business-developer, b2b-sales, pilots, pipeline"
 ---
 
 # Design Partner & Pilot Deals

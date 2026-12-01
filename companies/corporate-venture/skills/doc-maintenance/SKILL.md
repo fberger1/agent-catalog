@@ -8,12 +8,10 @@ description: >
   changes land, or before a release. Do not use to write brand-new
   documentation, to edit copied upstream files in references/, or to edit a
   document another session is modifying.
+license: MIT
 metadata:
   version: "0.1.0"
-  tags:
-    - open-source-developer
-    - documentation
-    - maintenance
+  tags: "open-source-developer, documentation, maintenance"
 ---
 
 # Doc Maintenance

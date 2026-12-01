@@ -9,13 +9,10 @@ description: >
   commercial agreement. Do not use for direct customer pilot SOWs (see
   design-partner-and-pilot-deals) or overall venture sizing (see
   venture-business-case).
+license: MIT
 metadata:
   version: "0.7.0"
-  tags:
-    - business-developer
-    - partnerships
-    - deal-memo
-    - commercial
+  tags: "business-developer, partnerships, deal-memo, commercial"
 ---
 
 # Partnership & Deal Memo

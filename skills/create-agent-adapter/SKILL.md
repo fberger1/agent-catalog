@@ -6,12 +6,10 @@ description: >
   stdout transcript parsers). Use when integrating a new CLI agent, API agent,
   or custom runtime adapter into Paperclip. Do not use for Paperclip plugins
   (see paperclip-create-plugin) or company packaging (see company-creator).
+license: MIT
 metadata:
   version: "0.2.0"
-  tags:
-    - paperclip
-    - adapters
-    - runtime
+  tags: "paperclip, adapters, runtime"
 ---
 
 # Create a Paperclip Agent Adapter

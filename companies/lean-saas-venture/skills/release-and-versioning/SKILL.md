@@ -9,13 +9,11 @@ description: >
   for day-to-day feature commits or PR review loops (see issue-workflow and
   pr-workflow) or routine doc drift checks outside a release (see
   doc-maintenance).
+license: MIT
+compatibility: Requires git; GitHub CLI (gh) optional for verifying CI runs on pushed tags.
 metadata:
   version: "0.9.0"
-  tags:
-    - open-source-developer
-    - release
-    - versioning
-    - changelog
+  tags: "open-source-developer, release, versioning, changelog"
 ---
 
 # Release and Versioning

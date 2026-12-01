@@ -1,6 +1,6 @@
 {
   "schema": "agent-catalog/v1",
-  "version": "0.10.0",
+  "version": "0.11.0",
   "skills": {
     "adversarial-review": {
       "name": "adversarial-review",
@@ -13,9 +13,9 @@
         "premortem"
       ],
       "path": "skills/adversarial-review",
-      "sha256": "f86f443dd248f6ec5228db2abc3e3204f78b3040c7c6d5478c98a652fa4b916c",
+      "sha256": "6e96700537e4d1aa902b7fdf612258df89d6d513161672dd2bcb7e3241b26eda",
       "files": {
-        "SKILL.md": "c7be035f61d37842b16bf0030b59474e25ee08b5f924f94dccffda5c8a1e972e"
+        "SKILL.md": "c0ff05fbc09be3a8db1ad9a3d2d17945754d9644f523b7b6de331475183c9134"
       }
     },
     "backlog-triage": {
@@ -29,9 +29,9 @@
         "backlog"
       ],
       "path": "skills/backlog-triage",
-      "sha256": "8736209db3f608521ea92391c298369b96ad05e37ae2fd820535aac23b54640d",
+      "sha256": "914defe53c620ef3c1a88938c66ecb3284d470284bf95ca88f56b3e4d1b3555e",
       "files": {
-        "SKILL.md": "0362d5376476fc76b5bc5cdfe479037f18ae90e6942002cd35aabd863554a8b6"
+        "SKILL.md": "30f42f99865d9b055ff59e6a7ce09f32a1efbca207dd7371edf846e066f4246f"
       }
     },
     "company-creator": {
@@ -45,9 +45,9 @@
         "packaging"
       ],
       "path": "skills/company-creator",
-      "sha256": "abd627754269aa4fb057ebadef95ca27e9e01798f037469351e3570afeb7290f",
+      "sha256": "9c266134bd3755254bfe7112d650338f4452b628a0ee9507a3889d1e48d45a51",
       "files": {
-        "SKILL.md": "8a621a13a7c161d870a3c69562dc2f1a8efd919af33e77b99b39929690790b26",
+        "SKILL.md": "10868c969b0fcd5ed3e4a79cc6d8d9745f4920865671b84c5106d8fe0df491a3",
         "references/SOURCES.json": "d16dd8cbfa5b9e198acf8e8896e821100ff688cc06098e2ddd31e215d5229aef",
         "references/companies-spec-quickref.md": "19938d5888ad9b1e3d07488d746056edb747c49eb7529b5b55c66709cf09ee7b",
         "references/companies-spec.md": "842593181cea94789997da9de4a56e84bc348490a95c8332404352274adf6d28",
@@ -67,9 +67,9 @@
         "market-research"
       ],
       "path": "skills/competitive-analysis",
-      "sha256": "6a892a3524184af1b1af40e3e487eaae6585693bf4026bc30fd94404155e612b",
+      "sha256": "21a2c8ef891b283f5e5f2fcad0c851a1810f91a1b8e247e3afdf42ee73ccf3c5",
       "files": {
-        "SKILL.md": "e1d84ff3af988a7bef386543e46b6ed1d39623c5189f5e632cf6019bc7fceb0b"
+        "SKILL.md": "fd7d4c425e254233722f3bf0efca0a0b1396a6f9769cb91fc3369c7a11148e7d"
       }
     },
     "corporate-venture-navigation": {
@@ -84,9 +84,9 @@
         "corporate-venture"
       ],
       "path": "skills/corporate-venture-navigation",
-      "sha256": "66fa58c1c6cc8e35f152d210149ba0b9e746a7a482c282286d7740840a73fd21",
+      "sha256": "fa3cc47938aad60e7facf8b5facd7d037c88e21e9c26659e3c33e575162bf118",
       "files": {
-        "SKILL.md": "fdbf804804881182a55449c73f2bd3968dc0445ea0ae7fed32671891ff92632f"
+        "SKILL.md": "3d9536b082ca0368ec5e57ada6c2d82a06ce74e21cb64433f36f9222f328e1c5"
       }
     },
     "create-agent-adapter": {
@@ -100,9 +100,9 @@
         "runtime"
       ],
       "path": "skills/create-agent-adapter",
-      "sha256": "9b64fcc6cae2475adc4f0d358c24ee4c1783ba12000832630423dfcbf49c51e1",
+      "sha256": "8a52eba6c98df8c05a0cf651bf9a527df38f13a3331b24b2160810d1e7cdb333",
       "files": {
-        "SKILL.md": "9ff754254bf427ad51107cdcb313f6fb36a9397b0a7de693393372f65eea58ec",
+        "SKILL.md": "cb7b0b3b80bf0a3b3214d095f56c0b2474dcfc22b9ec2ab868ff88ed531660ca",
         "references/SOURCES.json": "87553a8edb76413032e1122d01288f7fb2cec44b59fea2086fcf51d8b83ebaa1",
         "references/upstream-create-agent-adapter.md": "f8181f66e0cdf15ef454e52fbf52271dd05444a84524662533599510831edb9b"
       }
@@ -118,9 +118,9 @@
         "strategy"
       ],
       "path": "skills/decision-framing",
-      "sha256": "ab1a65f86b0dfce196f146f8d979d81cfc81d6b54fc934fc5f7a4f9752fa2687",
+      "sha256": "f1f0e0cb3131c9cf39812723b9bea6d9e2418d8fcea6d64f5019e6fe5d5fe260",
       "files": {
-        "SKILL.md": "5c2a40c27b9c6419b072eca574b73c9eb0edfc573147c652f621fe5a8becd293"
+        "SKILL.md": "2a43ad19a2fd2397f215d6ecf2bd19230f9a6d13015eca5e6b1f2ecffed13476"
       }
     },
     "delivery-to-venture-coaching": {
@@ -135,9 +135,9 @@
         "leadership"
       ],
       "path": "skills/delivery-to-venture-coaching",
-      "sha256": "b93184fdb6e4af155022f5524433b11ea5f9b922ed852f845be823040f8726d3",
+      "sha256": "9943cd4a076c426d2c7f09c8616b894fb73a511096f5696371062738bad84c47",
       "files": {
-        "SKILL.md": "75464ddcd3eb0bdfa95bb841b2dd5804e71c0c1e4e000f2c8376448db6246932"
+        "SKILL.md": "c3f2b6a8dfba189a17c8574b91382b85c7d3474b39aa79f820df4770d3cd3489"
       }
     },
     "design-interview": {
@@ -151,9 +151,9 @@
         "design"
       ],
       "path": "skills/design-interview",
-      "sha256": "3c461b4cdf3bb9deded3cef9991d9a14734895f9cc8f0c2943f49e60edc2100b",
+      "sha256": "5cb60afaef9b7a1d9b9dbea62923650656aafd5c45b9192582c470f9702c1497",
       "files": {
-        "SKILL.md": "3dcc0e670456145a2dbb7e2a70a9c7e8845ea0bd504bcfd76a0c15c2e039389f"
+        "SKILL.md": "50571ff56f77f14160a54649a15f123af8dcf9af3192d230221a35fd93942652"
       }
     },
     "design-partner-and-pilot-deals": {
@@ -168,9 +168,9 @@
         "pipeline"
       ],
       "path": "skills/design-partner-and-pilot-deals",
-      "sha256": "0b54bfc5a32505e2031b64b465bf9be2667debfe9a1277f8ae68bc2579c63bc1",
+      "sha256": "1ad1ec0427ea72279675f2bb50ca881e3cd478f1ba345cfff19d5deb38d0dac9",
       "files": {
-        "SKILL.md": "dec8c30e5bf1196af056556e34ca02141192580811cbe2e9180e246928d0b0a1"
+        "SKILL.md": "420ea8a7b37cb43164e5d966460d6903cc819e3c6af0250b23115e52323c28da"
       }
     },
     "doc-maintenance": {
@@ -184,9 +184,9 @@
         "maintenance"
       ],
       "path": "skills/doc-maintenance",
-      "sha256": "1c06d23485584280ae1720980857d54e01390c5cb05f070f918adfa0eed2f5d0",
+      "sha256": "1f2cff549cf7122a04666f77e3a3c530c155bfe202f52c9528f94aef77820fab",
       "files": {
-        "SKILL.md": "4d28da5d027065a10c5d42bd38439b33000747505fda5b4e16ded24563e53955"
+        "SKILL.md": "0ca38892021b0b65bb015c0a9f3ec05d989bdf3e479971aa441a32b2ae933050"
       }
     },
     "executive-communication": {
@@ -200,9 +200,9 @@
         "executive"
       ],
       "path": "skills/executive-communication",
-      "sha256": "379d7b4ddbfcb61883241c821ed549b299791cdc17fda281487768dc05548a86",
+      "sha256": "9a09f7762239cb404b1cf1455a0a53bab15c9081b7caecdcd420e37711cd4518",
       "files": {
-        "SKILL.md": "094b592248bc113662edabf8ae13539af397b585fef63b30e9eccaf2cedc83d2"
+        "SKILL.md": "3c44ca41023dda0ce82ac5314a0a22f1487c3a1224d234c0de4ea9103338bc3b"
       }
     },
     "find-skills": {
@@ -216,9 +216,9 @@
         "skills"
       ],
       "path": "skills/find-skills",
-      "sha256": "54b9e4560425f87862b3fc90b999defc0b73e6d961196633f246a378d8352288",
+      "sha256": "56c07652dcce7df3d8e89724349738cb061ea57c308ff28a1f460d6434f185ed",
       "files": {
-        "SKILL.md": "88521c764e7a2b18f1d5abac73c6c1ee14c9155131d6505fae11ba55ea958848",
+        "SKILL.md": "04e7e8e3a284b00cef2671a8bd0bcdea6653778d495462beffa1b0632ad1a603",
         "references/SOURCES.json": "1c40c6ab02000e0d1278f1dfe1ce8e5afd415e33e1e8d41ea5e057aa19ae2650",
         "references/upstream-find-skills.md": "c00eeea0e13e74fe4a9d84ba0a8542205a1b736d65f13134fe1a6647eb14976f"
       }
@@ -234,9 +234,9 @@
         "growth"
       ],
       "path": "skills/go-to-market-plan",
-      "sha256": "400632f24ab34755c4331effef2b87c6c8386645de01c59f6d2665be44ae3abe",
+      "sha256": "0efee8fa069f0df58f6840341afa7c4581a82438453ef4730520171b59fbf29f",
       "files": {
-        "SKILL.md": "406e872183406db50d5a941f94c7bb593d9e4f16934c892f84550e058716ecd5"
+        "SKILL.md": "68a3814f15c1b3b5335aa1e062d3b4a8ad2aca0b79a98c2f8b9980e1a29d2823"
       }
     },
     "issue-workflow": {
@@ -250,9 +250,9 @@
         "workflow"
       ],
       "path": "skills/issue-workflow",
-      "sha256": "7708f5ae157b0d33c0244ea1dd9c78148e1ef3b73c947f9ebc4bb1c8d431b693",
+      "sha256": "3b3b810924ea4255bb10cb4ceec78cd791b41b5509b86d67281fe4dcf121373f",
       "files": {
-        "SKILL.md": "dcce765eedb93a599649df25ab26377f0d716b88727a944409693d94881d1b0f"
+        "SKILL.md": "d2928832b621af7ef007589be6fdfc313c380cec03139b4a098ba6d04e634374"
       }
     },
     "meeting-synthesis": {
@@ -266,9 +266,9 @@
         "operations"
       ],
       "path": "skills/meeting-synthesis",
-      "sha256": "aefec2374ceb6e31cef0aaf0f7c6cf6054586937bda2a0432cdcacf19d469802",
+      "sha256": "85759695f83123be1dbeedbacb67bab5a3b58c94ca3573b2323534c674ccc02e",
       "files": {
-        "SKILL.md": "ff8e06eebdd809c97922f793b30ae6cf62efc99ceafa360e4f1f1096e5ab92c0"
+        "SKILL.md": "ff40ff11d8f9f8c9b94c2862b7c25d87a2fc2c79d13eb6c4d1f97dc2c59e83ad"
       }
     },
     "paperclip-agent-contract": {
@@ -282,9 +282,9 @@
         "agents"
       ],
       "path": "skills/paperclip-agent-contract",
-      "sha256": "ef3eb61532923aa1520962677812fcb39543ece805fc531214d60a43db210fb4",
+      "sha256": "cb2ad63e90b73752b1b1007af0a3918df983a6a2c2b42cd4cb6a4ab5c3583c28",
       "files": {
-        "SKILL.md": "4f532737714382c001e59a4d207ac5b78b4fd1f0fe27c534423a5f895104db06",
+        "SKILL.md": "761e9705265cca6edaa7dc1c8d8a968acfda13a8def03713db13967b21f83003",
         "references/SOURCES.json": "0041759ee68b6d5e301cdc7a0a028406aff447a268dfb92aa3eb068355ca8f82",
         "references/comments-and-communication.md": "e4d2e8eb2cdd556380c6b4130709ddaa4677b7db48d42cdca6041774056269f7",
         "references/cost-reporting.md": "1f6124446b5c4e623e6cbffa0e90d21160ea7330325a100b71281644b8791584",
@@ -315,9 +315,9 @@
         "governance"
       ],
       "path": "skills/paperclip-board-contract",
-      "sha256": "41df1b66cccaec44638676ada1241f48f465a4e581c805972f7f1494ebdc646e",
+      "sha256": "0830a0bd377061488ef244f50c533a8e56ef58d8847cd1fdfd0f06394c653c48",
       "files": {
-        "SKILL.md": "08c76aa97aea36a71c82694cf0b5ab34e1f9e87e45a30ae9b202738796e67265",
+        "SKILL.md": "8c7c298d2a38c15b21d30817ab27dd203a85e849efa777fc3d0627a9058dbb03",
         "references/SOURCES.json": "ed1437f2c7651bde9289af0efc8713494d9c8455c9d3ced6184280eb6a6c03ed",
         "references/activity-log.md": "8ebc4d4e0fd7fea1f2601fa20b561720188e45e679cb16502e59a16415972e29",
         "references/approvals.md": "25f0f5c1e01c6384816ef187d1e60d7c3ac7c81634972717dd02914384f0a140",
@@ -344,9 +344,9 @@
         "extensions"
       ],
       "path": "skills/paperclip-create-plugin",
-      "sha256": "e7cbbdbd506dfc04b2d911c648213af7aba0288a7b987908c88d1ae6f182aafe",
+      "sha256": "cf41779aefb824de780e10502ee1721c7d27082b38e37f89cb8e22a2dd7bbb78",
       "files": {
-        "SKILL.md": "7b23ed402ff8a796b921dae574507c81ee162d7a02b9d8334451a6fa28244121",
+        "SKILL.md": "2103d926277a209dcf076685feb0e51dbf849e0912f9b360cb12a3d839b8841f",
         "references/SOURCES.json": "02e17f4f7625dd57dcf21b47132e8e290e09f8c6d071793b25346242d7e54612",
         "references/upstream-paperclip-create-plugin.md": "6318d09f9d3aa64d583c577d1e5be2c75173a03d56d9b548db6d2318facf472a"
       }
@@ -362,9 +362,9 @@
         "para"
       ],
       "path": "skills/para-memory-files",
-      "sha256": "c92043820a969bc084e8b157539684fafc7ef6904545037a6f5e2a4e3aaebb25",
+      "sha256": "47c51100cab991b2f08019bf37ab888b699180b765c72d39346d17cbc12e9f07",
       "files": {
-        "SKILL.md": "d0322125a959f3e4165d124892b7095eaca1c167a91c914501af227d67b2fb92",
+        "SKILL.md": "ebabbf01662ae6e702a8cc58739e772b119cd5a48af246041a1ba824bb1d55be",
         "references/SOURCES.json": "fdb5756a1bdd32ad5e66edb0b09539fc4db9db2d3dcd76258d7d3f2e9c9fadfc",
         "references/schemas.md": "7223ba4d51f168ce4b88f9303c8e869cc661a02151cd476691e6736705d68e32",
         "references/upstream-para-memory-files.md": "51e8e591837fb8ab77c39be03d8b32b5e80124bb8af4cb88753f02c12ee05ed3"
@@ -382,9 +382,9 @@
         "commercial"
       ],
       "path": "skills/partnership-and-deal-memo",
-      "sha256": "6044281d77fbdd462558d3a0186690ec407414dbc599241906342b392d6d1e40",
+      "sha256": "8ff929867b6423ed89210d753b6f484826612a1d7c0a970c61ac3dc83531858f",
       "files": {
-        "SKILL.md": "c6370949c3d9c5d5db24be75e39cfb64ef5a07df48f52235ebe576a137d5afa9"
+        "SKILL.md": "0086b6091fc08666e63990743d8660311cfd7b32e2ff38da50c0dd84df9082ad"
       }
     },
     "plan-and-archive": {
@@ -398,9 +398,9 @@
         "decisions"
       ],
       "path": "skills/plan-and-archive",
-      "sha256": "ad429744d08989162e698eccb571fd1faabc48a9cb89a2469833317b9cd8b774",
+      "sha256": "fcc7c8e60b81c23dd35ec55f4300de0466dcfed9c4c6c272a046efba7b18ecda",
       "files": {
-        "SKILL.md": "2eee40d4c1deb302bc8ec4c08157856867ed319177b348a95b0b49e0f64e9152"
+        "SKILL.md": "849079480798d7974a2a27d7eb4966d9c72319122f4d2052dc7460217b499ec2"
       }
     },
     "positioning-and-messaging": {
@@ -414,9 +414,9 @@
         "messaging"
       ],
       "path": "skills/positioning-and-messaging",
-      "sha256": "3c74d4b74563f92bd2536553dec90cfdb4d3ef194d4fc1339e6e2d85ec483b67",
+      "sha256": "7a6ff2877f2864fcd0a13930adb4011075c72392a12020b580cdc12c092f03bc",
       "files": {
-        "SKILL.md": "154fee2eed9cc331860dd17fdb39356f4a07565130b1eac2321f30cb37c9bcd6"
+        "SKILL.md": "bee16af93376df9d77cbf7491a0cd5e7514d33749d96a5ab1b806ac6b2658e4c"
       }
     },
     "pr-workflow": {
@@ -430,9 +430,9 @@
         "pull-requests"
       ],
       "path": "skills/pr-workflow",
-      "sha256": "4b039436d5fe13948c88592611e6c389ba2e0e9bf3114b07f5b9a7141dd261bb",
+      "sha256": "22e3222d1740e804a90ae62aa6e5850fec9f0b8ae61cf040886b49cbaece0c25",
       "files": {
-        "SKILL.md": "b20975e6de5ce8eadb8c4040fcabeff0d5421c775b45c50789b6e97bcbe3ac5e",
+        "SKILL.md": "ba924fc254da5e3316f8148b69c3395efba9c0e12ddacf9fd3ac571d28cc6b1b",
         "references/SOURCES.json": "4cc54b6fbfab7fe071e402407c1bbdff07f9a30bc3d7db8b54c95c56a7ede4b8",
         "references/check-pr.md": "cb86c773967c69bb02cefed278d282ec8a82b24e9addeec5f44c15c8307b7cbe",
         "references/prcheckloop.md": "ea5c63f5f8a888b3fb575abbd7982eac7e9d12062f538e0d67796ac36ca98261"
@@ -449,9 +449,9 @@
         "requirements"
       ],
       "path": "skills/prd-writing",
-      "sha256": "73b9a137696c8b3c9fc4d2c11dd6d2b1af530ba87081a7239c37b2606114cbec",
+      "sha256": "84779eeeabf43c5fbb1e06e2648ca26f1f9d36079a7fab07bcb4935b7d4f5939",
       "files": {
-        "SKILL.md": "a014d62b9fe99afd9b2de72d761ea4e3b385771b13a0be8882ee3adacc2b63f0"
+        "SKILL.md": "619678ea819a8589d88686b1731af650ea799dbbead7f5bb5f17d8ba2fbf6150"
       }
     },
     "privacy-impact-assessment": {
@@ -466,9 +466,9 @@
         "compliance"
       ],
       "path": "skills/privacy-impact-assessment",
-      "sha256": "67fae36b388b699c854102bd4ea10f3f2d071abdde4ef23cc0d327f3d5056ad4",
+      "sha256": "af666761afd75e607a8d907cb7349ff18f0c7afbd0a806590c41358ba78548c5",
       "files": {
-        "SKILL.md": "3421b6786db06e40abc81f1945ad74230eea413b50e3b75d97549d4c148de6ad"
+        "SKILL.md": "4a097b1746f43a8881a5ba86fe88156af83b89e0757b35a0feba19884e9f850f"
       }
     },
     "product-discovery": {
@@ -482,9 +482,9 @@
         "strategy"
       ],
       "path": "skills/product-discovery",
-      "sha256": "b2977baf8f149d4ad4b6cfb5e2152350ba6248b54eaae9351d82a443a0301b43",
+      "sha256": "e14b609903535082576535adfd9260348b19f131a89c410d4b4fc8f878afb510",
       "files": {
-        "SKILL.md": "24bbcd5e0daa790215bba741bf0d112903b0fdfed674d350547fa28e2181dbc0"
+        "SKILL.md": "9fd9fdd6b53ba5955ae7bb88e2ceaed6e31d28c3fd7f4b600f3d6bcda24678fb"
       }
     },
     "record-design-decision": {
@@ -498,9 +498,9 @@
         "adr"
       ],
       "path": "skills/record-design-decision",
-      "sha256": "823fad35b5e7dd1898a5f5df4bc78bb66a82e4bfb55a89cf92ca427d881ddf60",
+      "sha256": "f900068d3b41f557062b9adc0a1162d030e2127d6e5032d751e01f7e04231319",
       "files": {
-        "SKILL.md": "0f06b50ea61006cfc4ed6679e5985eedb1fc3fa19f8d71e7ff5e1a518ee0ba7e"
+        "SKILL.md": "42ae72e82affe2618a1db91b5988c7e4230918e83e831c76ad36c6baf7e31b7d"
       }
     },
     "release-and-versioning": {
@@ -515,9 +515,9 @@
         "changelog"
       ],
       "path": "skills/release-and-versioning",
-      "sha256": "ea5879e97ad10a58f1a7d8d00d5a966decdabf1ba31aa01ac8a4b7bdbf2761f6",
+      "sha256": "4a287f1b86b33b98516bd6244840634fea7e06d33ca5f394f1fd65e05ab141b1",
       "files": {
-        "SKILL.md": "b313136a2f2eaa7bc6ae8966c5035b0ba2efc5cb02d50ad6172b2ffa9fe9c5cc"
+        "SKILL.md": "55559d1c9b79c4a271b542af9e50a8c90edc7fbe666e4217d952a03942f79459"
       }
     },
     "research-report": {
@@ -531,9 +531,9 @@
         "documentation"
       ],
       "path": "skills/research-report",
-      "sha256": "a8534a784dedc342f8a209b98c5c400269b06f963db2c992c0089a7eb5575f55",
+      "sha256": "bd8cee9928022c1391facd822508bddbefd614274ec18814c926a739e749ff77",
       "files": {
-        "SKILL.md": "1ea7e4d2a4e813ce412f6a3ef73c4c77903b32fec68e70710174068267103b08"
+        "SKILL.md": "150f7c78a578570e8c9215d02418187f331c553105f9b50a363c0b90338a85f5"
       }
     },
     "secure-code-and-config-review": {
@@ -547,9 +547,9 @@
         "devsecops"
       ],
       "path": "skills/secure-code-and-config-review",
-      "sha256": "f0d13d3767fcd999508c19586c4ed572e979cc830ffd088162989d76d446f281",
+      "sha256": "cead19a70c79e7743a990cfa2b7d9fdf731923a76d19e843aaf71b40a9f054e9",
       "files": {
-        "SKILL.md": "fbb8725c63865440104f00a28d37e865bcbbc05a8aa7470b38c654f24596a813"
+        "SKILL.md": "4d77c369564015976255edd1f73f14176c29dcd312f3397b7d422482e63e90b3"
       }
     },
     "security-and-privacy-baseline": {
@@ -563,9 +563,9 @@
         "privacy"
       ],
       "path": "skills/security-and-privacy-baseline",
-      "sha256": "e555db2730f5ea57d75fdcdbfbe7d3c0feb3c6c02760b287b721724ee3fdb310",
+      "sha256": "7a1dc6e4684184938190654f4ad3e892ca4ee53d2c4829d974b8788cd836473d",
       "files": {
-        "SKILL.md": "f270552b21a3eced73090f3ed42b4296e512be1281f04a936661c84534fe9d28"
+        "SKILL.md": "2ef70cbc3cafaf7cbf0ebab1c931cdb83f603bcedc6577c19cca03d62fd740a0"
       }
     },
     "stakeholder-alignment": {
@@ -579,9 +579,9 @@
         "leadership"
       ],
       "path": "skills/stakeholder-alignment",
-      "sha256": "b19cade5eecbdb333cc89cc1007b4e33b159dcd67366490076d5662415597eb5",
+      "sha256": "62f7bbb82037a6ba42ee5357b472631e33e85e76bfc8ad75366dbe08452cdf8e",
       "files": {
-        "SKILL.md": "555489b577601bdee61fc0ca366dde4d24be5e9e608e21dd21aad4108acc8ef1"
+        "SKILL.md": "dcb52a8479c2e1d056aa411ab693db692b51dc5b61adbaff58f8f0f5d3a8e1fd"
       }
     },
     "test-audit": {
@@ -595,9 +595,9 @@
         "quality"
       ],
       "path": "skills/test-audit",
-      "sha256": "1c89f80e78d2c0353e61ef4b7e1bd85673121a27203a3721f5b845370202c5cb",
+      "sha256": "4412394218bc87b8ed5c3ced961b7ea6c0fd17d56fc68caeb627728fd7166226",
       "files": {
-        "SKILL.md": "facaacdacb062099ea3cc5eec5c5d548ae1beab22c824e07abbc8e8c19e3d4b8"
+        "SKILL.md": "a896399d1211cfd284f43a769742f6a747c6e29bf147d4ed5474308e9ce7b805"
       }
     },
     "threat-modeling": {
@@ -611,9 +611,9 @@
         "architecture"
       ],
       "path": "skills/threat-modeling",
-      "sha256": "82e7961168a3a290340c2eace94bf793e1326a756832e40e4ce3047a193b15d5",
+      "sha256": "496c15222e654c9a46f442357a5046744e76a86f4bcca517bab8c8a9ca13ef27",
       "files": {
-        "SKILL.md": "1e3053c173a12f3d7a94ef2bd173783779c9cc36e6c0258d367dd96c25da864c"
+        "SKILL.md": "3d58a4f4942a81b87d03d4110b1a877488d357904fa0a9b7e0f59e4c78f04cdb"
       }
     },
     "venture-business-case": {
@@ -628,9 +628,9 @@
         "unit-economics"
       ],
       "path": "skills/venture-business-case",
-      "sha256": "e56215a08720b2bb283e8964ef70f83a02b7b5e421c5513a0c99d35b9f613f1a",
+      "sha256": "bf4a9c7d6e7c7e45249311d99c3f1d6ce480aeba823f12c48d11b7ea73ff1050",
       "files": {
-        "SKILL.md": "5d5f9f80b38fd38027a890489def27922fcc4fd712c8cc27871b7dcec0878091"
+        "SKILL.md": "5af0c835f4728b77e234cbcf3ba3d0a444c1c7caa49b7cec350c3ce95f009982"
       }
     },
     "web-reference-sources": {
@@ -644,9 +644,9 @@
         "references"
       ],
       "path": "skills/web-reference-sources",
-      "sha256": "9cb93970ec7aaa8a7dd8bfa54df0653abaa8287a754883d3f8630ca2d2e24775",
+      "sha256": "6346fe722226a5f33c7566ebd2f648a2389bbb4b00f2305b1963e98f53d3475f",
       "files": {
-        "SKILL.md": "fd07cdbb60595ba23bfbed5f9f00eb214a8d8139262b92d2d6c9f1666624f13e"
+        "SKILL.md": "ac4613f6f2344f5523c090dc0ff2871901d3ef5a8e56cd533997e4dec0410115"
       }
     },
     "workshop-design": {
@@ -660,9 +660,9 @@
         "workshops"
       ],
       "path": "skills/workshop-design",
-      "sha256": "e797392e71d9013d10d5d71f19a02256417414698a809f62a6a03611d461e2bb",
+      "sha256": "1223cae14d46f560cd69aaaa72779b57efbe1377f5486b18916c8e59235dd6ba",
       "files": {
-        "SKILL.md": "3c6869797a5cb095db33aebbff052691b3062c0774454cf763a732f968302528"
+        "SKILL.md": "3ba23f3dc372d59f1c393e707a729b336439d9a42c5b5e101968b97dbcca3ce2"
       }
     },
     "writing-a-skill": {
@@ -676,9 +676,9 @@
         "authoring"
       ],
       "path": "skills/writing-a-skill",
-      "sha256": "f9560bb7390d83b621befac0fb1bbf53acc6e8635c58ef353ccbe4f23da83341",
+      "sha256": "35edf8422f76bca626849a1b5aa4ffc8d32c1e20b751e5aa93fd2f1dda31b66d",
       "files": {
-        "SKILL.md": "df6ae7a6b1de4ab5dd362cf0982e55e49e6a80a22336fb6e5d3c022bcb89963b"
+        "SKILL.md": "1d263fcd59079c37e1bc3b8c622f4ed5f07e958a82b302e53ddd45e67dac2238"
       }
     }
   },

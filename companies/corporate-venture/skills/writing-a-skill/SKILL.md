@@ -5,12 +5,10 @@ description: >
   layout, best practices, and multi-harness discovery links). Use when creating
   or editing any skill in a repository or catalog. Do not use for unrelated
   application code changes.
+license: MIT
 metadata:
   version: "0.1.0"
-  tags:
-    - common
-    - skills
-    - authoring
+  tags: "common, skills, authoring"
 ---
 
 # Writing a Skill
@@ -43,11 +41,16 @@ description: >
 Detailed instructions for the agent...
 ```
 
-Frontmatter fields:
+Frontmatter fields (`agentskills.io` specification — only these 6 top-level keys are allowed):
 
-- `name`: unique identifier, kebab-case, matching the folder name.
-- `description`: routing description that tells the agent when to load the skill. Write it as decision logic ("Use when ... Do not use for ..."), not marketing copy.
-- `metadata` (optional): tool-specific or catalog metadata such as `version` and `tags`. Do not invent custom top-level frontmatter fields.
+- `name` (required): unique identifier, kebab-case (`a-z`, `0-9`, single `-`), max 64 characters, matching the folder name.
+- `description` (required): routing description (max 1024 characters) that tells the agent when to load the skill. Write it as decision logic ("Use when ... Do not use for ..."), not marketing copy.
+- `license` (optional): SPDX license identifier (e.g., `MIT`) or bundled license reference.
+- `compatibility` (optional): environment or CLI prerequisites (max 500 characters, e.g., `Requires git and GitHub CLI (gh).`).
+- `metadata` (optional): **string-to-string mapping** for catalog attributes such as `version: "0.1.0"` and comma-separated `tags: "common, skills"`. Do not use nested maps or lists inside `metadata`.
+- `allowed-tools` (optional, experimental): space-delimited list of pre-approved tools.
+
+Keep the main `SKILL.md` body under **500 lines** (progressive disclosure); move bulky documentation into `references/`.
 
 ## Runtime behavior
 

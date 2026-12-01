@@ -7,12 +7,11 @@ description: >
   extensions, or debugging local plugin installation. Do not use for agent
   adapters (see create-agent-adapter) or agent heartbeat contracts (see
   paperclip-agent-contract).
+license: MIT
+compatibility: Requires Node.js, pnpm, and the paperclipai CLI for scaffolding and local plugin installs.
 metadata:
   version: "0.2.0"
-  tags:
-    - paperclip
-    - plugins
-    - extensions
+  tags: "paperclip, plugins, extensions"
 ---
 
 # Create a Paperclip Plugin

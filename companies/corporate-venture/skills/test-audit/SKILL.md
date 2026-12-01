@@ -7,12 +7,10 @@ description: >
   and before adding a test that looks similar to an existing one. Do not use to
   fix a failing test or to delete tests merely because they are old, large, or
   slow.
+license: MIT
 metadata:
   version: "0.1.0"
-  tags:
-    - open-source-developer
-    - testing
-    - quality
+  tags: "open-source-developer, testing, quality"
 ---
 
 # Test Audit

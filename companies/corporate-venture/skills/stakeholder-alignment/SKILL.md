@@ -7,12 +7,10 @@ description: >
   decisions, organizational change, buy-in, or conflicting priorities. Do not
   use for writing a 1-page executive status update (see executive-communication)
   or summarizing a completed meeting (see meeting-synthesis).
+license: MIT
 metadata:
   version: "0.3.0"
-  tags:
-    - knowledge-worker
-    - alignment
-    - leadership
+  tags: "knowledge-worker, alignment, leadership"
 ---
 
 # Stakeholder Alignment

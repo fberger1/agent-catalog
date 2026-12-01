@@ -7,12 +7,10 @@ description: >
   tooling, company bootstrapping, governance rules, or any code that creates
   companies, agents, goals, or routines as the board. Do not use for agent-side
   heartbeat behavior (see paperclip-agent-contract).
+license: MIT
 metadata:
   version: "0.2.0"
-  tags:
-    - paperclip
-    - contract
-    - governance
+  tags: "paperclip, contract, governance"
 ---
 
 # Paperclip Board Contract

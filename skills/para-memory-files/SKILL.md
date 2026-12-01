@@ -6,12 +6,10 @@ description: >
   entity records, weekly synthesis, tacit user preferences, or recalling prior
   context across sessions. Do not use for repository documentation (see
   doc-maintenance) or multi-step implementation plans (see plan-and-archive).
+license: MIT
 metadata:
   version: "0.2.0"
-  tags:
-    - common
-    - memory
-    - para
+  tags: "common, memory, para"
 ---
 
 # PARA Memory Files

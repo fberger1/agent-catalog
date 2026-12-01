@@ -7,12 +7,10 @@ description: >
   poke holes in an existing proposal before committing resources. Do not use to
   compare multiple open options from scratch (see decision-framing) or to run a
   technical security threat model (see threat-modeling).
+license: MIT
 metadata:
   version: "0.6.0"
-  tags:
-    - knowledge-worker
-    - review
-    - premortem
+  tags: "knowledge-worker, review, premortem"
 ---
 
 # Adversarial Review (Premortem & Red-Team)

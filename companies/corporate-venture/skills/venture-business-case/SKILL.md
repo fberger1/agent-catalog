@@ -8,13 +8,10 @@ description: >
   case, or pitching seed/tranche budget to sponsors. Do not use for customer
   problem discovery interviews (see product-discovery), feature specifications
   (see prd-writing), or partnership terms (see partnership-and-deal-memo).
+license: MIT
 metadata:
   version: "0.7.0"
-  tags:
-    - business-developer
-    - intrapreneurship
-    - strategy
-    - unit-economics
+  tags: "business-developer, intrapreneurship, strategy, unit-economics"
 ---
 
 # Venture Business Case

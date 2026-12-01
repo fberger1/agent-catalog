@@ -5,12 +5,10 @@ description: >
   recording their origin in a SOURCES.json manifest. Use when adding, updating,
   checking, or removing a reference file that was copied from the web. Do not use
   for notes you write yourself or for editing SKILL.md files.
+license: MIT
 metadata:
   version: "0.1.0"
-  tags:
-    - common
-    - provenance
-    - references
+  tags: "common, provenance, references"
 ---
 
 # Web Reference Sources

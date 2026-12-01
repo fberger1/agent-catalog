@@ -6,12 +6,10 @@ description: >
   writing a plan or specification. Use when a user has an early idea or vague
   request and wants interactive questioning before execution. Do not use for
   straightforward bug fixes, well-specified tasks, or post-mortems.
+license: MIT
 metadata:
   version: "0.6.0"
-  tags:
-    - knowledge-worker
-    - discovery
-    - design
+  tags: "knowledge-worker, discovery, design"
 ---
 
 # Design Interview

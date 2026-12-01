@@ -8,12 +8,10 @@ description: >
   Docker/Terraform files, or agent/adapter code before release. Do not use for
   high-level architecture threat modeling (see threat-modeling) or test-suite
   pruning (see test-audit).
+license: MIT
 metadata:
   version: "0.5.0"
-  tags:
-    - security
-    - code-review
-    - devsecops
+  tags: "security, code-review, devsecops"
 ---
 
 # Secure Code & Configuration Review

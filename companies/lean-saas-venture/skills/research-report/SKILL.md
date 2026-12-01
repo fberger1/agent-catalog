@@ -8,12 +8,10 @@ description: >
   for an implementation plan (see plan-and-archive), for checking existing docs
   against code (see doc-maintenance), or for copying a web document unchanged
   (see web-reference-sources).
+license: MIT
 metadata:
   version: "0.1.0"
-  tags:
-    - common
-    - research
-    - documentation
+  tags: "common, research, documentation"
 ---
 
 # Research Report

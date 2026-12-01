@@ -8,12 +8,10 @@ description: >
   touches auth, untrusted input, external tools, or sensitive data. Do not use
   for line-by-line code audits (see secure-code-and-config-review) or GDPR/FADP
   data-flow reviews (see privacy-impact-assessment).
+license: MIT
 metadata:
   version: "0.5.0"
-  tags:
-    - security
-    - threat-modeling
-    - architecture
+  tags: "security, threat-modeling, architecture"
 ---
 
 # Threat Modeling (STRIDE + AI-Agent Risks)

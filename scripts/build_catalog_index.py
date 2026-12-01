@@ -53,13 +53,20 @@ def build_index(root: Path) -> dict[str, Any]:
             continue
         fm, _ = parse_frontmatter(entry / "SKILL.md")
         meta = fm.get("metadata") if isinstance(fm.get("metadata"), dict) else {}
+        raw_tags = meta.get("tags")
+        if isinstance(raw_tags, str):
+            tags = [t.strip() for t in raw_tags.split(",") if t.strip()]
+        elif isinstance(raw_tags, list):
+            tags = [str(t).strip() for t in raw_tags if str(t).strip()]
+        else:
+            tags = []
         files, tree_sha = hash_skill_dir(entry)
         skills_out[entry.name] = {
             "name": fm["name"],
             "description": " ".join(str(fm["description"]).split()),
             "version": str(meta.get("version", "0.1.0")),
             "trust_level": classify_skill_trust_level(entry),
-            "tags": list(meta.get("tags") or []),
+            "tags": tags,
             "path": f"skills/{entry.name}",
             "sha256": tree_sha,
             "files": files,
