@@ -143,6 +143,31 @@ def copy_skill(src_dir: Path, dst_dir: Path) -> tuple[dict[str, str], str]:
     return hash_dir(dst_dir)
 
 
+def paperclip_get_json(
+    server: str,
+    path: str,
+    api_key: str | None = None,
+    timeout: int = 30,
+) -> tuple[int, Any]:
+    url = server.rstrip("/") + path
+    headers = {"Accept": "application/json"}
+    token = api_key if api_key is not None else os.environ.get("PAPERCLIP_API_KEY", "")
+    if token:
+        headers["Authorization"] = f"Bearer {token}"
+    req = urllib.request.Request(url, headers=headers, method="GET")
+    try:
+        with urllib.request.urlopen(req, timeout=timeout) as resp:
+            raw = resp.read().decode("utf-8")
+            return resp.status, (json.loads(raw) if raw else {})
+    except urllib.error.HTTPError as exc:
+        raw = exc.read().decode("utf-8", errors="replace")
+        try:
+            err_body = json.loads(raw) if raw else {}
+        except json.JSONDecodeError:
+            err_body = {"error": raw}
+        return exc.code, err_body
+
+
 def paperclip_post_json(
     server: str,
     path: str,
@@ -308,6 +333,45 @@ def cmd_diff(args: argparse.Namespace) -> int:
         finally:
             if tmpdir:
                 shutil.rmtree(tmpdir, ignore_errors=True)
+    return 0
+
+
+def cmd_paperclip_audit(args: argparse.Namespace) -> int:
+    """Audit live Paperclip company agents for properly defined capabilities (40-600 chars)."""
+    companies: list[dict[str, Any]] = []
+    if args.company_id:
+        companies.append({"id": args.company_id, "name": args.company_id})
+    else:
+        status, data = paperclip_get_json(args.server, "/api/companies", api_key=args.api_key)
+        if status != 200 or not isinstance(data, list):
+            print(f"ERROR: failed to list companies (HTTP {status}): {data}", file=sys.stderr)
+            return 1
+        companies = [c for c in data if c.get("status") == "active"]
+
+    failures = 0
+    checked = 0
+    for co in companies:
+        cid = co["id"]
+        cname = co.get("name") or cid
+        status, agents = paperclip_get_json(args.server, f"/api/companies/{cid}/agents", api_key=args.api_key)
+        if status != 200 or not isinstance(agents, list):
+            print(f"ERROR: failed to list agents for '{cname}' (HTTP {status})", file=sys.stderr)
+            return 1
+        for agent in agents:
+            checked += 1
+            aname = agent.get("name") or agent.get("id")
+            cap = (agent.get("capabilities") or "").strip() if isinstance(agent.get("capabilities"), str) else ""
+            if len(cap) < 40 or len(cap) > 600:
+                failures += 1
+                reason = "missing/empty" if not cap else f"length {len(cap)} outside 40-600 chars"
+                print(f"FAIL [{cname}] {aname} (role={agent.get('role')}): capabilities {reason}")
+            else:
+                print(f"OK   [{cname}] {aname} (role={agent.get('role')}): capabilities ({len(cap)} chars)")
+
+    if failures:
+        print(f"\nAudit failed: {failures}/{checked} agent(s) need capabilities fixed.", file=sys.stderr)
+        return 1
+    print(f"\nAudit passed: all {checked} agent(s) have valid capabilities (40-600 chars).")
     return 0
 
 
@@ -525,6 +589,12 @@ def build_parser() -> argparse.ArgumentParser:
     p_prop.add_argument("--title", default=None, help="Optional PR title")
     p_prop.add_argument("--body", default=None, help="Optional PR body")
     p_prop.set_defaults(func=cmd_propose_upstream)
+
+    p_pc_aud = sub.add_parser("paperclip-audit", help="Audit live Paperclip agents for valid capabilities (40-600 chars)")
+    p_pc_aud.add_argument("--server", default="http://127.0.0.1:3100", help="Paperclip server base URL")
+    p_pc_aud.add_argument("--company-id", default=None, help="Audit one company UUID (default: all active companies)")
+    p_pc_aud.add_argument("--api-key", default=None, help="Optional Bearer token (or PAPERCLIP_API_KEY env)")
+    p_pc_aud.set_defaults(func=cmd_paperclip_audit)
 
     p_pc_imp = sub.add_parser("paperclip-import", help="Import skills into Paperclip via GitHub/skills.sh/URL API")
     p_pc_imp.add_argument("--server", default="http://127.0.0.1:3100", help="Paperclip server base URL")

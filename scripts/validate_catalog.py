@@ -368,6 +368,26 @@ def validate_catalog(root: Path) -> list[str]:
                 if isinstance(pc_data, dict):
                     if pc_data.get("schema") != "paperclip/v1":
                         errors.append(f"{rel_pc}: schema must be 'paperclip/v1'")
+                    pc_agents = pc_data.get("agents")
+                    if not isinstance(pc_agents, dict):
+                        errors.append(f"{rel_pc}: missing 'agents' mapping")
+                    else:
+                        for slug in sorted(co_agents):
+                            entry = pc_agents.get(slug)
+                            if not isinstance(entry, dict):
+                                errors.append(f"{rel_pc}: missing agent entry '{slug}'")
+                                continue
+                            cap = entry.get("capabilities")
+                            if not isinstance(cap, str) or not cap.strip():
+                                errors.append(
+                                    f"{rel_pc}: agents.{slug}.capabilities is required (40-600 chars) for task assignment"
+                                )
+                            else:
+                                cap_len = len(cap.strip())
+                                if cap_len < 40 or cap_len > 600:
+                                    errors.append(
+                                        f"{rel_pc}: agents.{slug}.capabilities length {cap_len} must be between 40 and 600 chars"
+                                    )
                     for lineno, line in enumerate(raw_pc.splitlines(), 1):
                         stripped = line.split("#", 1)[0].strip()
                         if ":" in stripped:

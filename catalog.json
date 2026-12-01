@@ -1,6 +1,6 @@
 {
   "schema": "agent-catalog/v1",
-  "version": "0.4.0",
+  "version": "0.4.1",
   "skills": {
     "backlog-triage": {
       "name": "backlog-triage",
@@ -27,9 +27,9 @@
         "packaging"
       ],
       "path": "skills/company-creator",
-      "sha256": "d14aa7d915ab9618c22fe7df0f766e425079cb1541f283ca3cf254833f96fe2a",
+      "sha256": "55486fed90cb6fa1f1577987e71f1cbe4c12dfc3996f7c3dd23496b800022b21",
       "files": {
-        "SKILL.md": "b529a9f05e69da2d7679bc6e177ace30ce08e93b0be88e8da50d9dda6c83f89f",
+        "SKILL.md": "4bef327f48de5a94dfcb99b23ea6cd39c6c6d5c65bf981c5b8a9299c23aed8d8",
         "references/SOURCES.json": "d16dd8cbfa5b9e198acf8e8896e821100ff688cc06098e2ddd31e215d5229aef",
         "references/companies-spec-quickref.md": "19938d5888ad9b1e3d07488d746056edb747c49eb7529b5b55c66709cf09ee7b",
         "references/companies-spec.md": "842593181cea94789997da9de4a56e84bc348490a95c8332404352274adf6d28",

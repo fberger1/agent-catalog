@@ -3,6 +3,13 @@
 All notable changes to this catalog are documented in this file.
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.4.1] - 2026-12-01
+
+### Added
+- Mandatory `capabilities` validation (40–600 chars) for every company agent in `.paperclip.yaml` inside `scripts/validate_catalog.py`.
+- 3-part `capabilities` authoring rule (owned domains, concrete deliverables, delegation boundaries) in `skills/company-creator/SKILL.md`.
+- `paperclip-audit` subcommand in `scripts/sync_skills.py` to audit live Paperclip companies for missing or out-of-bounds agent `capabilities`.
+
 ## [0.4.0] - 2026-11-30
 
 ### Added

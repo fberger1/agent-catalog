@@ -34,9 +34,14 @@ Author portable, GitHub-native AI company and agent packages conforming to the [
 1. **Follow canonical file names and layout:** `COMPANY.md`, `agents/<slug>/AGENTS.md`, `teams/<slug>/TEAM.md`, `projects/<slug>/PROJECT.md`, `tasks/<slug>/TASK.md`, `skills/<slug>/SKILL.md`.
 2. **Keep vendor-specific settings out of base Markdown:** place Paperclip adapter configs, roles, budgets, permissions, env inputs, and routine schedules in `.paperclip.yaml`.
 3. **Write `.paperclip.yaml` in YAML block style** (not inline flow lists like `[a]` or `{a: b}`), as Paperclip's importer expects block syntax.
-4. **Reference skills by shortname** in `AGENTS.md` (`skills: [my-skill]`), and keep provenance/pinning metadata inside the skill package (`sources[]`).
-5. **Never export secrets, database IDs, or machine-local absolute paths** into package files.
-6. **Never edit files in `references/`.** They are verbatim upstream copies.
+4. **Define `capabilities` for every agent in `.paperclip.yaml` (mandatory, 40–600 chars):** Paperclip does not infer `capabilities` from `AGENTS.md` on import, and leaving it null breaks task assignment. Follow the 3-part rule:
+   - **Owned domains** (what areas this agent owns),
+   - **Concrete deliverables** (what outputs/tasks to assign to it),
+   - **Delegation boundaries** (what it does *not* handle when adjacent roles overlap).
+   When generating a new package from standalone `AGENTS.md` files, fall back to `AGENTS.md` `description` as a starting point rather than leaving `capabilities` empty.
+5. **Reference skills by shortname** in `AGENTS.md` (`skills: [my-skill]`), and keep provenance/pinning metadata inside the skill package (`sources[]`).
+6. **Never export secrets, database IDs, or machine-local absolute paths** into package files.
+7. **Never edit files in `references/`.** They are verbatim upstream copies.
 
 ## Non-destructive server preview
 

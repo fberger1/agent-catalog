@@ -342,3 +342,54 @@ def test_propose_upstream_blocks_leaks_and_passes_clean_edit(
     out = capsys.readouterr().out
     assert "+- Keep slide decks under 10 slides." in out
     assert "Leak check passed" in out
+
+
+def test_validator_rejects_missing_or_short_company_capabilities(tmp_path: Path) -> None:
+    shutil.copytree(REPO_ROOT / "skills", tmp_path / "skills")
+    shutil.copytree(REPO_ROOT / "bundles", tmp_path / "bundles")
+    shutil.copytree(REPO_ROOT / "agents", tmp_path / "agents")
+    shutil.copytree(REPO_ROOT / "companies", tmp_path / "companies")
+
+    pc = tmp_path / "companies" / "lean-saas-venture" / ".paperclip.yaml"
+    text = pc.read_text(encoding="utf-8").replace(
+        "Strategy, cross-functional prioritization, weekly executive reviews, and board communication.",
+        "Too short.",
+    )
+    pc.write_text(text, encoding="utf-8")
+
+    errors = validate_catalog.validate_catalog(tmp_path)
+    assert any("agents.ceo.capabilities length" in e for e in errors)
+
+
+def test_paperclip_audit_flags_missing_capabilities() -> None:
+    class Handler(BaseHTTPRequestHandler):
+        def do_GET(self) -> None:  # noqa: N802
+            if self.path == "/api/companies":
+                payload = [{"id": "c1", "name": "Demo Co", "status": "active"}]
+            elif self.path == "/api/companies/c1/agents":
+                payload = [
+                    {"id": "a1", "name": "Engineer", "role": "engineer", "capabilities": "Python backend, pytest test suites, PR reviews, and CI automation."},
+                    {"id": "a2", "name": "Chief of Staff", "role": "general", "capabilities": None},
+                ]
+            else:
+                payload = []
+            raw = json.dumps(payload).encode("utf-8")
+            self.send_response(200)
+            self.send_header("Content-Type", "application/json")
+            self.send_header("Content-Length", str(len(raw)))
+            self.end_headers()
+            self.wfile.write(raw)
+
+        def log_message(self, format: str, *args: object) -> None:  # noqa: A002
+            return
+
+    server = HTTPServer(("127.0.0.1", 0), Handler)
+    port = server.server_address[1]
+    thread = threading.Thread(target=server.serve_forever, daemon=True)
+    thread.start()
+    try:
+        rc = sync_skills.main(["paperclip-audit", "--server", f"http://127.0.0.1:{port}"])
+        assert rc == 1
+    finally:
+        server.shutdown()
+        server.server_close()
