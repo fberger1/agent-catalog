@@ -2,7 +2,7 @@
 
 A curated, versioned catalog of reusable **Agent Skills**, **Agents**, and (in future releases) **AI Companies**, built on the open [Agent Skills](https://agentskills.io) (`SKILL.md` / `skills.sh`) and [Agent Companies](https://agentcompanies.io/specification) (`agentcompanies/v1`) standards.
 
-## What is in this catalog (`v0.6.0`)
+## What is in this catalog (`v0.7.0`)
 
 ### Common skills (`bundles/common.yaml` — 7 skills)
 Useful to any AI agent across domains:
@@ -66,12 +66,21 @@ Core executive, decision, facilitation, analysis, and cross-functional operation
 | [`positioning-and-messaging`](skills/positioning-and-messaging/SKILL.md) | Define 5-element product positioning and a proof-backed messaging hierarchy with objection handling. |
 | [`go-to-market-plan`](skills/go-to-market-plan/SKILL.md) | Design a focused 1–2 channel GTM launch plan with assets, sequence, funnel KPIs, and 30/60/90-day reviews. |
 
-### Security & privacy officer skills (`bundles/security-privacy-officer.yaml` — `knowledge-worker` + 3 skills = 14)
+### Security & privacy officer skills (`bundles/security-privacy-officer.yaml` — `knowledge-worker` + 3 skills = 18)
 | Skill | Purpose |
 |---|---|
 | [`threat-modeling`](skills/threat-modeling/SKILL.md) | 1-page Threat Model combining STRIDE and OWASP Agentic/LLM risks (prompt injection, excessive agency, blast radius). |
 | [`privacy-impact-assessment`](skills/privacy-impact-assessment/SKILL.md) | Lightweight GDPR / Swiss FADP Privacy Impact Assessment (DPIA) for features, AI data flows, and third-party vendors. |
 | [`secure-code-and-config-review`](skills/secure-code-and-config-review/SKILL.md) | AppSec and DevSecOps review checklist: fail-closed auth, secret/file-mode hygiene, injection/SSRF guards, supply-chain pinning, and security tests. |
+
+### Business developer skills (`bundles/business-developer.yaml` — `knowledge-worker` + `product-discovery` + 4 skills = 20)
+Intrapreneurial 0-to-1 business building inside a large enterprise:
+| Skill | Purpose |
+|---|---|
+| [`venture-business-case`](skills/venture-business-case/SKILL.md) | Bottom-up opportunity sizing, pricing & unit economics, parent-company leverage vs. cannibalization, and metered tranche funding asks. |
+| [`design-partner-and-pilot-deals`](skills/design-partner-and-pilot-deals/SKILL.md) | B2B qualification, commitment-backed design partnerships and paid pilots, timeboxed Pilot SOWs with conversion paths, and pipeline hygiene. |
+| [`corporate-venture-navigation`](skills/corporate-venture-navigation/SKILL.md) | Metered stage-gate governance (Kill/Pivot/Persevere), ring-fencing vs. mothership leverage, corporate immune-system risk register, and SteerCo cadence. |
+| [`partnership-and-deal-memo`](skills/partnership-and-deal-memo/SKILL.md) | External alliances (co-sell, channel, OEM) and cross-BU agreements with frontline incentive checks, non-exclusivity guardrails, and 90-day validation gates. |
 
 ### Agents (`agents/`)
 
@@ -83,6 +92,7 @@ Core executive, decision, facilitation, analysis, and cross-functional operation
 | [`product-manager`](agents/product-manager/AGENTS.md) | `knowledge-worker` + `product-manager` (17 skills) | `agentcompanies/v1` |
 | [`marketing-expert`](agents/marketing-expert/AGENTS.md) | `knowledge-worker` + `marketing-expert` (17 skills) | `agentcompanies/v1` |
 | [`security-privacy-officer`](agents/security-privacy-officer/AGENTS.md) | `knowledge-worker` + `security-privacy-officer` (18 skills) | `agentcompanies/v1` |
+| [`business-developer`](agents/business-developer/AGENTS.md) | `knowledge-worker` + `business-developer` (20 skills) | `agentcompanies/v1` |
 
 ### Companies (`companies/`)
 

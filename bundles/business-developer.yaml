@@ -1,0 +1,11 @@
+name: business-developer
+description: Intrapreneurial 0-to-1 business building inside a large company—opportunity sizing, unit economics, B2B design-partner and pilot deals, corporate venture governance, and strategic partnerships on top of knowledge-worker and product-discovery skills.
+version: "0.7.0"
+includes:
+  - knowledge-worker
+skills:
+  - product-discovery
+  - venture-business-case
+  - design-partner-and-pilot-deals
+  - corporate-venture-navigation
+  - partnership-and-deal-memo

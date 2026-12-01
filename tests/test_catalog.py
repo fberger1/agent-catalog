@@ -157,7 +157,7 @@ def test_paperclip_manifest_is_fresh() -> None:
     actual = json.loads(manifest_path.read_text(encoding="utf-8"))
     assert actual == expected_manifest
     assert actual["version"] == 1
-    assert len(actual["skills"]) == 33
+    assert len(actual["skills"]) == 37
 
 
 def test_paperclip_developer_composes_oss_and_paperclip_bundles() -> None:
@@ -176,6 +176,7 @@ def test_business_agents_match_resolved_bundles() -> None:
         ("product-manager", 17),
         ("marketing-expert", 17),
         ("security-privacy-officer", 18),
+        ("business-developer", 20),
     ):
         bundle_skills = set(index["bundles"][slug]["resolved_skills"])
         agent_skills = set(index["agents"][slug]["skills"])

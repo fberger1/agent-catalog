@@ -3,6 +3,15 @@
 All notable changes to this catalog are documented in this file.
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.7.0] - 2026-12-01
+
+### Added
+- **Business Developer & Corporate Intrapreneur bundle & agent (`bundles/business-developer.yaml`, `agents/business-developer/AGENTS.md`, 20 skills):** composes `knowledge-worker` + `product-discovery` with 4 new `markdown_only` skills for 0-to-1 business building inside a large enterprise:
+  - `venture-business-case` (bottom-up TAM/SAM/SOM sizing, unit economics, parent-company leverage vs. cannibalization, and metered tranche funding asks).
+  - `design-partner-and-pilot-deals` (B2B qualification scorecard, anti-free-POC guardrails, timeboxed Pilot SOW with commercial conversion criteria, and weekly pipeline hygiene).
+  - `corporate-venture-navigation` (metered stage-gates with Kill/Pivot/Persevere triggers, ring-fencing vs. mothership leverage charter, corporate immune-system risk register, and SteerCo cadence).
+  - `partnership-and-deal-memo` (external alliances and cross-BU agreements with frontline incentive checks, non-exclusivity guardrails, and 90-day validation gates).
+
 ## [0.6.0] - 2026-12-01
 
 ### Added

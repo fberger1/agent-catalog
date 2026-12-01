@@ -1,6 +1,6 @@
 {
   "schema": "agent-catalog/v1",
-  "version": "0.6.0",
+  "version": "0.7.0",
   "skills": {
     "adversarial-review": {
       "name": "adversarial-review",
@@ -72,6 +72,23 @@
         "SKILL.md": "e1d84ff3af988a7bef386543e46b6ed1d39623c5189f5e632cf6019bc7fceb0b"
       }
     },
+    "corporate-venture-navigation": {
+      "name": "corporate-venture-navigation",
+      "description": "Design and operate a 0\u21921 corporate venture like a startup inside a large enterprise: set metered stage-gate governance (Problem Fit \u2192 Pilot Fit \u2192 Scale Readiness), negotiate ring-fencing and exception requests, manage corporate immune-system risks (BU turf, slow shared functions, sponsor turnover), and run venture-appropriate SteerCo cadences. Use when chartering an internal venture, preparing a stage-gate review, requesting operating-model exceptions, or resolving friction with parent-company functions. Do not use for generic stakeholder mapping (see stakeholder-alignment), executive memo formatting (see executive-communication), or unit-economics modeling (see venture-business-case).",
+      "version": "0.7.0",
+      "trust_level": "markdown_only",
+      "tags": [
+        "business-developer",
+        "intrapreneurship",
+        "governance",
+        "corporate-venture"
+      ],
+      "path": "skills/corporate-venture-navigation",
+      "sha256": "66fa58c1c6cc8e35f152d210149ba0b9e746a7a482c282286d7740840a73fd21",
+      "files": {
+        "SKILL.md": "fdbf804804881182a55449c73f2bd3968dc0445ea0ae7fed32671891ff92632f"
+      }
+    },
     "create-agent-adapter": {
       "name": "create-agent-adapter",
       "description": "Create or modify Paperclip agent adapters across server, UI, and CLI registries (AdapterExecutionContext, AdapterExecutionResult, session codecs, stdout transcript parsers). Use when integrating a new CLI agent, API agent, or custom runtime adapter into Paperclip. Do not use for Paperclip plugins (see paperclip-create-plugin) or company packaging (see company-creator).",
@@ -120,6 +137,23 @@
       "sha256": "3c461b4cdf3bb9deded3cef9991d9a14734895f9cc8f0c2943f49e60edc2100b",
       "files": {
         "SKILL.md": "3dcc0e670456145a2dbb7e2a70a9c7e8845ea0bd504bcfd76a0c15c2e039389f"
+      }
+    },
+    "design-partner-and-pilot-deals": {
+      "name": "design-partner-and-pilot-deals",
+      "description": "Qualify B2B prospects, convert early interest into commitment-backed design partnerships or paid pilots, draft timeboxed Pilot SOWs with explicit commercial conversion paths, and run evidence-based pipeline hygiene. Use when qualifying a B2B opportunity, structuring a pilot or design-partner agreement, or reviewing an early-stage commercial pipeline. Do not use for broad launch campaigns (see go-to-market-plan), brand positioning (see positioning-and-messaging), or strategic channel/OEM alliances (see partnership-and-deal-memo).",
+      "version": "0.7.0",
+      "trust_level": "markdown_only",
+      "tags": [
+        "business-developer",
+        "b2b-sales",
+        "pilots",
+        "pipeline"
+      ],
+      "path": "skills/design-partner-and-pilot-deals",
+      "sha256": "0b54bfc5a32505e2031b64b465bf9be2667debfe9a1277f8ae68bc2579c63bc1",
+      "files": {
+        "SKILL.md": "dec8c30e5bf1196af056556e34ca02141192580811cbe2e9180e246928d0b0a1"
       }
     },
     "doc-maintenance": {
@@ -317,6 +351,23 @@
         "references/SOURCES.json": "fdb5756a1bdd32ad5e66edb0b09539fc4db9db2d3dcd76258d7d3f2e9c9fadfc",
         "references/schemas.md": "7223ba4d51f168ce4b88f9303c8e869cc661a02151cd476691e6736705d68e32",
         "references/upstream-para-memory-files.md": "51e8e591837fb8ab77c39be03d8b32b5e80124bb8af4cb88753f02c12ee05ed3"
+      }
+    },
+    "partnership-and-deal-memo": {
+      "name": "partnership-and-deal-memo",
+      "description": "Evaluate and structure external partnerships (co-sell, channel, OEM, technology/ecosystem alliances) and internal cross-BU distribution agreements as concise, decision-ready deal memos covering give/get value, commercial economics, exclusivity guardrails, and 90-day validation milestones. Use when proposing, negotiating, or reviewing a strategic partnership or cross-BU commercial agreement. Do not use for direct customer pilot SOWs (see design-partner-and-pilot-deals) or overall venture sizing (see venture-business-case).",
+      "version": "0.7.0",
+      "trust_level": "markdown_only",
+      "tags": [
+        "business-developer",
+        "partnerships",
+        "deal-memo",
+        "commercial"
+      ],
+      "path": "skills/partnership-and-deal-memo",
+      "sha256": "6044281d77fbdd462558d3a0186690ec407414dbc599241906342b392d6d1e40",
+      "files": {
+        "SKILL.md": "c6370949c3d9c5d5db24be75e39cfb64ef5a07df48f52235ebe576a137d5afa9"
       }
     },
     "plan-and-archive": {
@@ -531,6 +582,23 @@
         "SKILL.md": "1e3053c173a12f3d7a94ef2bd173783779c9cc36e6c0258d367dd96c25da864c"
       }
     },
+    "venture-business-case": {
+      "name": "venture-business-case",
+      "description": "Size a new business opportunity bottom-up, design business-model and pricing hypotheses, model unit economics, weigh parent-company leverage vs. cannibalization, and frame a metered (tranche-based) funding ask. Use when evaluating a new venture idea, pricing a new offering, building an investment case, or pitching seed/tranche budget to sponsors. Do not use for customer problem discovery interviews (see product-discovery), feature specifications (see prd-writing), or partnership terms (see partnership-and-deal-memo).",
+      "version": "0.7.0",
+      "trust_level": "markdown_only",
+      "tags": [
+        "business-developer",
+        "intrapreneurship",
+        "strategy",
+        "unit-economics"
+      ],
+      "path": "skills/venture-business-case",
+      "sha256": "e56215a08720b2bb283e8964ef70f83a02b7b5e421c5513a0c99d35b9f613f1a",
+      "files": {
+        "SKILL.md": "5d5f9f80b38fd38027a890489def27922fcc4fd712c8cc27871b7dcec0878091"
+      }
+    },
     "web-reference-sources": {
       "name": "web-reference-sources",
       "description": "Rules for copying web or GitHub documents into a skill's references/ folder and recording their origin in a SOURCES.json manifest. Use when adding, updating, checking, or removing a reference file that was copied from the web. Do not use for notes you write yourself or for editing SKILL.md files.",
@@ -581,6 +649,43 @@
     }
   },
   "bundles": {
+    "business-developer": {
+      "name": "business-developer",
+      "description": "Intrapreneurial 0-to-1 business building inside a large company\u2014opportunity sizing, unit economics, B2B design-partner and pilot deals, corporate venture governance, and strategic partnerships on top of knowledge-worker and product-discovery skills.",
+      "version": "0.7.0",
+      "includes": [
+        "knowledge-worker"
+      ],
+      "skills": [
+        "product-discovery",
+        "venture-business-case",
+        "design-partner-and-pilot-deals",
+        "corporate-venture-navigation",
+        "partnership-and-deal-memo"
+      ],
+      "resolved_skills": [
+        "writing-a-skill",
+        "find-skills",
+        "web-reference-sources",
+        "plan-and-archive",
+        "research-report",
+        "para-memory-files",
+        "security-and-privacy-baseline",
+        "executive-communication",
+        "decision-framing",
+        "adversarial-review",
+        "workshop-design",
+        "design-interview",
+        "meeting-synthesis",
+        "competitive-analysis",
+        "stakeholder-alignment",
+        "product-discovery",
+        "venture-business-case",
+        "design-partner-and-pilot-deals",
+        "corporate-venture-navigation",
+        "partnership-and-deal-memo"
+      ]
+    },
     "common": {
       "name": "common",
       "description": "Foundational skills shared across all agents regardless of domain.",
@@ -788,6 +893,37 @@
     }
   },
   "agents": {
+    "business-developer": {
+      "slug": "business-developer",
+      "name": "Business Developer",
+      "title": "Business Developer & Corporate Intrapreneur",
+      "description": "Intrapreneurial business developer building 0-to-1 ventures inside a large enterprise\u2014combining startup commercial discipline with metered corporate governance, pilot deal structuring, and strategic partnerships.",
+      "version": "0.7.0",
+      "license": "MIT",
+      "path": "agents/business-developer/AGENTS.md",
+      "skills": [
+        "writing-a-skill",
+        "find-skills",
+        "web-reference-sources",
+        "plan-and-archive",
+        "research-report",
+        "para-memory-files",
+        "security-and-privacy-baseline",
+        "executive-communication",
+        "decision-framing",
+        "adversarial-review",
+        "workshop-design",
+        "design-interview",
+        "meeting-synthesis",
+        "competitive-analysis",
+        "stakeholder-alignment",
+        "product-discovery",
+        "venture-business-case",
+        "design-partner-and-pilot-deals",
+        "corporate-venture-navigation",
+        "partnership-and-deal-memo"
+      ]
+    },
     "knowledge-worker": {
       "slug": "knowledge-worker",
       "name": "Knowledge Worker",
