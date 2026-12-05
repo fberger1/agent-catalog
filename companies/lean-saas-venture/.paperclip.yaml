@@ -33,6 +33,12 @@ agents:
     budgetMonthlyCents: 10000
     adapter:
       type: claude_local
+  architect:
+    role: architect
+    capabilities: Architecture options, trade-offs, ADRs, non-functional requirements, and tech-debt/migration strategy. Advisory role reviewing designs and enabling teams; does not gatekeep or implement features.
+    budgetMonthlyCents: 10000
+    adapter:
+      type: claude_local
 tasks:
   validate-and-spec-mvp:
     status: todo
