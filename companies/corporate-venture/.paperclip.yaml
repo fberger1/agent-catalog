@@ -33,6 +33,24 @@ agents:
     budgetMonthlyCents: 8000
     adapter:
       type: claude_local
+  architect:
+    role: architect
+    capabilities: Architecture options, trade-offs, ADRs, non-functional requirements, and pilot-vs-scale architecture boundaries. Advisory role reviewing designs; does not gatekeep or implement features.
+    budgetMonthlyCents: 8000
+    adapter:
+      type: claude_local
+  communications-lead:
+    role: communications
+    capabilities: Internal and external communications strategy, planning, thought leadership content, and publication review. Coordinates messaging across stakeholders.
+    budgetMonthlyCents: 8000
+    adapter:
+      type: claude_local
+  customer-access-lead:
+    role: business-development
+    capabilities: Customer access through account team enablement, customer visit preparation and execution, and pipeline management from first meeting to pilot proposal.
+    budgetMonthlyCents: 10000
+    adapter:
+      type: claude_local
 tasks:
   charter-and-stage-1-validation:
     status: todo
