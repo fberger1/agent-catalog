@@ -21,6 +21,7 @@ skills:
   - research-report
   - para-memory-files
   - security-and-privacy-baseline
+  - concept-explanation
   - executive-communication
   - decision-framing
   - adversarial-review

@@ -21,6 +21,7 @@ skills:
   - research-report
   - para-memory-files
   - security-and-privacy-baseline
+  - concept-explanation
   - backlog-triage
   - issue-workflow
   - pr-workflow

@@ -21,6 +21,7 @@ skills:
   - research-report
   - para-memory-files
   - security-and-privacy-baseline
+  - concept-explanation
   - executive-communication
   - decision-framing
   - adversarial-review
@@ -35,6 +36,8 @@ skills:
   - corporate-venture-navigation
   - partnership-and-deal-memo
   - delivery-to-venture-coaching
+  - account-manager-enablement
+  - customer-visit-playbook
 ---
 
 # Business Developer
