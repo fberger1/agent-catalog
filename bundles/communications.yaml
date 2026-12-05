@@ -1,0 +1,12 @@
+name: communications
+description: Internal and external communications strategy, planning, content creation, and review on top of knowledge-worker skills.
+version: "0.5.0"
+includes:
+  - knowledge-worker
+skills:
+  - positioning-and-messaging
+  - go-to-market-plan
+  - communication-plan
+  - internal-update-writing
+  - linkedin-thought-leadership
+  - communication-review
