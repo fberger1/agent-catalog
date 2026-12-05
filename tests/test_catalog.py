@@ -118,7 +118,7 @@ def test_sync_install_update_and_diff(tmp_path: Path, capsys: pytest.CaptureFixt
     assert rc == 0
     assert lockfile.is_file()
     lock_data = json.loads(lockfile.read_text(encoding="utf-8"))
-    assert len(lock_data["skills"]) == 14
+    assert len(lock_data["skills"]) == 15
     assert (target / "writing-a-skill" / "SKILL.md").is_file()
     assert (target / "pr-workflow" / "references" / "SOURCES.json").is_file()
 
@@ -157,7 +157,7 @@ def test_paperclip_manifest_is_fresh() -> None:
     actual = json.loads(manifest_path.read_text(encoding="utf-8"))
     assert actual == expected_manifest
     assert actual["version"] == 1
-    assert len(actual["skills"]) == 39
+    assert len(actual["skills"]) == 48
 
 
 def test_paperclip_developer_composes_oss_and_paperclip_bundles() -> None:
@@ -166,17 +166,17 @@ def test_paperclip_developer_composes_oss_and_paperclip_bundles() -> None:
     pc_skills = set(index["bundles"]["paperclip-expert"]["resolved_skills"])
     agent_skills = set(index["agents"]["paperclip-developer"]["skills"])
     assert oss_skills | pc_skills == agent_skills
-    assert len(agent_skills) == 19
+    assert len(agent_skills) == 20
 
 
 def test_business_agents_match_resolved_bundles() -> None:
     index = build_catalog_index.build_index(REPO_ROOT)
     for slug, expected_count in (
-        ("knowledge-worker", 15),
-        ("product-manager", 17),
-        ("marketing-expert", 17),
-        ("security-privacy-officer", 18),
-        ("business-developer", 21),
+        ("knowledge-worker", 16),
+        ("product-manager", 18),
+        ("marketing-expert", 18),
+        ("security-privacy-officer", 19),
+        ("business-developer", 24),
     ):
         bundle_skills = set(index["bundles"][slug]["resolved_skills"])
         agent_skills = set(index["agents"][slug]["skills"])
@@ -185,7 +185,7 @@ def test_business_agents_match_resolved_bundles() -> None:
 
     coach_skills = set(index["agents"]["venture-coach"]["skills"])
     assert "delivery-to-venture-coaching" in coach_skills
-    assert len(coach_skills) == 17
+    assert len(coach_skills) == 18
 
 
 def test_paperclip_import_and_upload_cli() -> None:
@@ -511,12 +511,16 @@ def test_corporate_venture_company_package() -> None:
         "product-manager",
         "lead-engineer",
         "security-privacy-officer",
+        "architect",
+        "communications-lead",
+        "customer-access-lead",
     }
-    assert co["projects"] == ["stage-1-problem-and-pilot-fit"]
+    assert set(co["projects"]) == {"stage-1-problem-and-pilot-fit", "customer-access-and-visits"}
     assert set(co["tasks"]) == {
         "charter-and-stage-1-validation",
         "weekly-coaching-and-task-challenge",
         "biweekly-steerco-evidence-brief",
+        "customer-access-pipeline",
     }
 
 
