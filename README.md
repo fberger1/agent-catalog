@@ -85,10 +85,14 @@ Intrapreneurial 0-to-1 business building inside a large enterprise:
 | [`partnership-and-deal-memo`](skills/partnership-and-deal-memo/SKILL.md) | External alliances (co-sell, channel, OEM) and cross-BU agreements with frontline incentive checks, non-exclusivity guardrails, and 90-day validation gates. |
 | [`delivery-to-venture-coaching`](skills/delivery-to-venture-coaching/SKILL.md) | Two-pillar coaching for Delivery Managers transitioning to 0→1 venture leadership: fixed-slot sparring partner (weekly audits, role-play, 30/60/90-day check-ins) and pre-delegation goal/task challenger. |
 
-### Cloud & infrastructure operations skills
+### Platform SRE & cloud operations skills (`bundles/platform-sre.yaml` — `common` + 5 skills = 13)
 | Skill | Purpose |
 |---|---|
 | [`cloud-ops-and-iac`](skills/cloud-ops-and-iac/SKILL.md) | Vendor-neutral IaC and cloud operations: environment parity, state & secret hygiene, ingress/TLS, firewalling, backups & restore drills, rollouts/rollbacks, and cost guardrails. |
+| [`kubernetes-health-audit`](skills/kubernetes-health-audit/SKILL.md) | Strictly read-only K3s/K8s cluster health audit covering node disk/RAM pressure, pod stability (`OOMKilled`, `CrashLoopBackOff`), Helm releases, PVCs, TLS expiry, PSS Restricted, and Gateway API posture. |
+| [`observability-and-alert-triage`](skills/observability-and-alert-triage/SKILL.md) | Correlate Prometheus/Alertmanager, K8s events, smoke checks, and scrubbed logs to isolate root causes from cascading alerts with strict zero-PII telemetry hygiene. |
+| [`environment-provisioning-and-promotion`](skills/environment-provisioning-and-promotion/SKILL.md) | Fulfill structured dev-sandbox Platform Requests via GitOps overlays, verify upgrade survival, and prepare human-approved `dev → pilot/prod` promotion PRs. |
+| [`operational-change-guardrails`](skills/operational-change-guardrails/SKILL.md) | Enforce tiered operational permissions (Tier 0 read-only, Tier 1 isolated sandbox, Tier 2 human-approved pilot/prod), DevOps secret isolation, and least-privilege RBAC. |
 
 ### Agents (`agents/`)
 
@@ -97,6 +101,8 @@ Intrapreneurial 0-to-1 business building inside a large enterprise:
 | [`open-source-developer`](agents/open-source-developer/AGENTS.md) | `common` + `open-source-developer` (14 skills) | `agentcompanies/v1` |
 | [`paperclip-developer`](agents/paperclip-developer/AGENTS.md) | `common` + `open-source-developer` + `paperclip-expert` (21 skills) | `agentcompanies/v1` |
 | [`paperclip-operator`](agents/paperclip-operator/AGENTS.md) | `common` + `cloud-ops-and-iac`, `paperclip-deployment`, `paperclip-board-contract`, config review, architecture & runbook skills (15 skills) | `agentcompanies/v1` |
+| [`platform-operator`](agents/platform-operator/AGENTS.md) | `common` + `open-source-developer` + `platform-sre` + config review & executive comms (22 skills) | `agentcompanies/v1` |
+| [`sre-monitor`](agents/sre-monitor/AGENTS.md) | `common` + read-only K8s health audit, alert triage, operational guardrails & executive comms (12 skills) | `agentcompanies/v1` |
 | [`knowledge-worker`](agents/knowledge-worker/AGENTS.md) | `common` + `knowledge-worker` (15 skills) | `agentcompanies/v1` |
 | [`product-manager`](agents/product-manager/AGENTS.md) | `knowledge-worker` + `product-manager` (17 skills) | `agentcompanies/v1` |
 | [`marketing-expert`](agents/marketing-expert/AGENTS.md) | `knowledge-worker` + `marketing-expert` (17 skills) | `agentcompanies/v1` |
@@ -110,11 +116,13 @@ Intrapreneurial 0-to-1 business building inside a large enterprise:
 |---|---|---|---|
 | [`lean-saas-venture`](companies/lean-saas-venture/COMPANY.md) | 5 (`ceo`, `product-manager`, `marketing-lead`, `lead-engineer`, `security-privacy-officer`) | `mvp-launch` project, initial discovery + security/privacy sign-off task, weekly executive review routine, monthly budgets & `.paperclip.yaml` | `agentcompanies/v1` + `paperclip/v1` |
 | [`corporate-venture`](companies/corporate-venture/COMPANY.md) | 5 (`venture-lead`, `venture-coach`, `product-manager`, `lead-engineer`, `security-privacy-officer`) | `stage-1-problem-and-pilot-fit` project, venture charter + pilot SOWs + pilot-tier security/privacy review, weekly coaching & task-challenge routine, bi-weekly SteerCo brief, metered budgets & `.paperclip.yaml` | `agentcompanies/v1` + `paperclip/v1` |
+| [`platform-operations`](companies/platform-operations/COMPANY.md) | 2 (`platform-operator`, `sre-monitor`) | `platform-readiness-and-sandbox` project, isolated dev sandbox + Platform Request contract bootstrap, read-only RBAC & observability verification, daily morning readiness check routine, tiered budgets & `.paperclip.yaml` | `agentcompanies/v1` + `paperclip/v1` |
 
 Import a company package into Paperclip with `companies.sh`:
 ```bash
 npx companies.sh add fberger1/agent-catalog/companies/lean-saas-venture
 npx companies.sh add fberger1/agent-catalog/companies/corporate-venture
+npx companies.sh add fberger1/agent-catalog/companies/platform-operations
 ```
 
 ## Quick start

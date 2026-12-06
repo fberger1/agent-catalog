@@ -1,0 +1,11 @@
+name: platform-sre
+description: Vendor-neutral cloud/Kubernetes platform operations, read-only cluster health auditing, observability and alert triage, GitOps sandbox provisioning and environment promotion, and tiered operational guardrails on top of common skills.
+version: "0.1.0"
+includes:
+  - common
+skills:
+  - cloud-ops-and-iac
+  - kubernetes-health-audit
+  - observability-and-alert-triage
+  - environment-provisioning-and-promotion
+  - operational-change-guardrails

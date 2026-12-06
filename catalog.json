@@ -306,6 +306,24 @@
         "SKILL.md": "0ca38892021b0b65bb015c0a9f3ec05d989bdf3e479971aa441a32b2ae933050"
       }
     },
+    "environment-provisioning-and-promotion": {
+      "name": "environment-provisioning-and-promotion",
+      "description": "Manage the platform-operations lifecycle between isolated dev/test sandboxes and protected pilot/staging/production environments via GitOps overlays: fulfill structured Platform Requests from product or extension teams (deploy pinned builds/Helm overlays, configure sandbox integration hooks, run post-deploy smoke and upgrade-survival checks, reset synthetic test state) and prepare human-approved promotion PRs. Use when provisioning or updating a test sandbox for a software team, validating upgrade survival, or promoting a verified release from dev to pilot/staging/production. Do not use for authoring base IaC/Terraform modules or backup drills (see cloud-ops-and-iac) or pure read-only monitoring (see kubernetes-health-audit and observability-and-alert-triage).",
+      "version": "0.1.0",
+      "trust_level": "markdown_only",
+      "tags": [
+        "platform-engineering",
+        "gitops",
+        "environments",
+        "promotion",
+        "sre"
+      ],
+      "path": "skills/environment-provisioning-and-promotion",
+      "sha256": "cf9697c9bfd8987f21b8a0a683fe3c5080887cd3a6072b7214edc2fbc9c358a1",
+      "files": {
+        "SKILL.md": "1238f1ade182289ece770483b6c83c9bedc1017bc0cdd61274a96ff16f2634b3"
+      }
+    },
     "executive-communication": {
       "name": "executive-communication",
       "description": "Write clear, high-signal communications for executives, leadership teams, and boards using BLUF (Bottom Line Up Front), Pyramid Principle, SCQA framing, and structured decision memos. Use when drafting an executive summary, leadership update, board brief, escalation note, or decision proposal. Do not use for deep technical research reports (see research-report) or meeting transcripts (see meeting-synthesis).",
@@ -388,6 +406,24 @@
         "SKILL.md": "d2928832b621af7ef007589be6fdfc313c380cec03139b4a098ba6d04e634374"
       }
     },
+    "kubernetes-health-audit": {
+      "name": "kubernetes-health-audit",
+      "description": "Run a strictly read-only health and configuration-posture audit of a Kubernetes cluster (K3s or full K8s): node capacity (disk, memory, CPU pressure), pod stability (CrashLoopBackOff, OOMKilled, Pending), Helm and Helmfile release status, PVC usage, TLS certificate expiry, Pod Security Standards (restricted), and Gateway API / Ingress health. Use when checking cluster readiness, running daily health sweeps, or verifying a deployment after rollout. Do not use for authoring IaC or backups (see cloud-ops-and-iac), alert correlation across Prometheus/logs (see observability-and-alert-triage), or deep AppSec audits (see secure-code-and-config-review).",
+      "version": "0.1.0",
+      "trust_level": "markdown_only",
+      "tags": [
+        "kubernetes",
+        "k3s",
+        "sre",
+        "monitoring",
+        "health-check"
+      ],
+      "path": "skills/kubernetes-health-audit",
+      "sha256": "783bb4ae910f586acb357e5e3a81c70338e0cbb57047c69f74f5176e46458550",
+      "files": {
+        "SKILL.md": "1ef7999a8633279d35cf18e535eb81a03ac137187facf812b966d6ecf781a009"
+      }
+    },
     "linkedin-thought-leadership": {
       "name": "linkedin-thought-leadership",
       "description": "Write LinkedIn posts for company pages and personal profiles that share insights, build credibility, and engage professional audiences\u2014including disclosure guidance for AI-assisted or ghostwritten content. Use when drafting thought leadership posts, company announcements, or personal brand content for LinkedIn. Do not use for internal communications (see internal-update-writing) or formal press releases.",
@@ -421,6 +457,24 @@
         "SKILL.md": "ff40ff11d8f9f8c9b94c2862b7c25d87a2fc2c79d13eb6c4d1f97dc2c59e83ad"
       }
     },
+    "observability-and-alert-triage": {
+      "name": "observability-and-alert-triage",
+      "description": "Triage firing alerts and degraded service signals across Prometheus, Alertmanager, Grafana, Kubernetes events, HTTP/TCP smoke probes, and scrubbed application logs to isolate root causes from cascading downstream alerts while enforcing strict zero-PII telemetry hygiene. Use when investigating firing alerts, correlating multi-service failures, verifying post-deploy smoke health, or summarizing recurring alert noise. Do not use for standalone cluster/resource audits (see kubernetes-health-audit), authoring IaC or monitoring deployments (see cloud-ops-and-iac), or mutating live systems (see operational-change-guardrails).",
+      "version": "0.1.0",
+      "trust_level": "markdown_only",
+      "tags": [
+        "observability",
+        "prometheus",
+        "alerting",
+        "sre",
+        "triage"
+      ],
+      "path": "skills/observability-and-alert-triage",
+      "sha256": "f92f8c66dbb0f45200836b87be74e893e624c87d8c9eb12233cbc1df1cd68e5d",
+      "files": {
+        "SKILL.md": "17949aa22c626ab6d96a49895dea48c3e577791897d7bb995a557108b5131634"
+      }
+    },
     "open-source-license-compliance": {
       "name": "open-source-license-compliance",
       "description": "Inventory open-source components, flag missing or conflicting licenses, track obligations (attribution, copyleft, patent), generate SBOM artifacts, and run release-readiness checklists. Use when auditing dependencies, preparing a release, responding to a license inquiry, or reviewing inbound contributions. Do not use for legal interpretation of license terms (escalate to counsel) or for security vulnerability scanning (see secure-code-and-config-review).",
@@ -436,6 +490,24 @@
       "sha256": "fab616f5988795e8840617a56024dc327b58019f262e347f773aa46bab2d39e6",
       "files": {
         "SKILL.md": "271dba43cf17c84a90d983a0b15d16c84273fc47720de9814e0d28ee058204e4"
+      }
+    },
+    "operational-change-guardrails": {
+      "name": "operational-change-guardrails",
+      "description": "Enforce tiered operational permissions, DevOps secret isolation, least-privilege RBAC, and human-in-the-loop approval gates for AI agents interacting with live or sandbox infrastructure. Use when executing any infrastructure command, creating agent credentials, delegating an operational task, or proposing a remediation action. Do not use as a substitute for full threat modeling (see threat-modeling) or general PII/privacy hygiene across non-ops tasks (see security-and-privacy-baseline).",
+      "version": "0.1.0",
+      "trust_level": "markdown_only",
+      "tags": [
+        "sre",
+        "security",
+        "guardrails",
+        "rbac",
+        "operations"
+      ],
+      "path": "skills/operational-change-guardrails",
+      "sha256": "9a1eedecadc399aa630829e7b2b4bf55da1aedb41bb2754efdf36d410bb2a785",
+      "files": {
+        "SKILL.md": "5b092c4e7e10a2f16b7cfd91886b4ce65879df8b371f17083331dc8d815dd093"
       }
     },
     "paperclip-agent-contract": {
@@ -1116,6 +1188,36 @@
         "create-agent-adapter"
       ]
     },
+    "platform-sre": {
+      "name": "platform-sre",
+      "description": "Vendor-neutral cloud/Kubernetes platform operations, read-only cluster health auditing, observability and alert triage, GitOps sandbox provisioning and environment promotion, and tiered operational guardrails on top of common skills.",
+      "version": "0.1.0",
+      "includes": [
+        "common"
+      ],
+      "skills": [
+        "cloud-ops-and-iac",
+        "kubernetes-health-audit",
+        "observability-and-alert-triage",
+        "environment-provisioning-and-promotion",
+        "operational-change-guardrails"
+      ],
+      "resolved_skills": [
+        "writing-a-skill",
+        "find-skills",
+        "web-reference-sources",
+        "plan-and-archive",
+        "research-report",
+        "para-memory-files",
+        "security-and-privacy-baseline",
+        "concept-explanation",
+        "cloud-ops-and-iac",
+        "kubernetes-health-audit",
+        "observability-and-alert-triage",
+        "environment-provisioning-and-promotion",
+        "operational-change-guardrails"
+      ]
+    },
     "product-manager": {
       "name": "product-manager",
       "description": "Product discovery, validation, prioritization, and testable PRD authoring on top of knowledge-worker skills.",
@@ -1481,6 +1583,39 @@
         "doc-maintenance"
       ]
     },
+    "platform-operator": {
+      "slug": "platform-operator",
+      "name": "Platform Operator",
+      "title": "Platform & GitOps Operations Engineer",
+      "description": "Vendor-neutral DevOps and GitOps operator managing Kubernetes (K3s/K8s) infrastructure as code, fulfilling isolated dev/test sandbox requests from product teams, verifying upgrade survival, and preparing human-approved promotions to pilot and production.",
+      "version": "0.1.0",
+      "license": "MIT",
+      "path": "agents/platform-operator/AGENTS.md",
+      "skills": [
+        "writing-a-skill",
+        "find-skills",
+        "web-reference-sources",
+        "plan-and-archive",
+        "research-report",
+        "para-memory-files",
+        "security-and-privacy-baseline",
+        "concept-explanation",
+        "executive-communication",
+        "backlog-triage",
+        "issue-workflow",
+        "pr-workflow",
+        "record-design-decision",
+        "doc-maintenance",
+        "test-audit",
+        "release-and-versioning",
+        "cloud-ops-and-iac",
+        "kubernetes-health-audit",
+        "observability-and-alert-triage",
+        "environment-provisioning-and-promotion",
+        "operational-change-guardrails",
+        "secure-code-and-config-review"
+      ]
+    },
     "product-manager": {
       "slug": "product-manager",
       "name": "Product Manager",
@@ -1538,6 +1673,29 @@
         "threat-modeling",
         "privacy-impact-assessment",
         "secure-code-and-config-review"
+      ]
+    },
+    "sre-monitor": {
+      "slug": "sre-monitor",
+      "name": "SRE Monitor",
+      "title": "Read-Only Platform & SRE Monitor",
+      "description": "Strictly read-only reliability monitor that runs Kubernetes (K3s/K8s) health audits, correlates Prometheus/Alertmanager and smoke-check signals into root-cause digests, verifies post-deploy sandbox and production readiness, and enforces zero-PII telemetry hygiene.",
+      "version": "0.1.0",
+      "license": "MIT",
+      "path": "agents/sre-monitor/AGENTS.md",
+      "skills": [
+        "writing-a-skill",
+        "find-skills",
+        "web-reference-sources",
+        "plan-and-archive",
+        "research-report",
+        "para-memory-files",
+        "security-and-privacy-baseline",
+        "concept-explanation",
+        "executive-communication",
+        "kubernetes-health-audit",
+        "observability-and-alert-triage",
+        "operational-change-guardrails"
       ]
     },
     "venture-coach": {
@@ -1696,6 +1854,50 @@
         "threat-modeling",
         "web-reference-sources",
         "workshop-design",
+        "writing-a-skill"
+      ]
+    },
+    "platform-operations": {
+      "slug": "platform-operations",
+      "name": "Platform Operations",
+      "description": "Lean two-agent GitOps and SRE operations team that provisions and verifies isolated dev/test sandboxes for software engineering teams while running strictly read-only monitoring and human-approved promotions for pilot and production Kubernetes platforms.",
+      "version": "0.1.0",
+      "license": "MIT",
+      "path": "companies/platform-operations",
+      "agents": [
+        "platform-operator",
+        "sre-monitor"
+      ],
+      "projects": [
+        "platform-readiness-and-sandbox"
+      ],
+      "tasks": [
+        "bootstrap-dev-sandbox-and-guardrails",
+        "daily-platform-readiness-check",
+        "verify-observability-and-read-only-rbac"
+      ],
+      "skills": [
+        "backlog-triage",
+        "cloud-ops-and-iac",
+        "concept-explanation",
+        "doc-maintenance",
+        "environment-provisioning-and-promotion",
+        "executive-communication",
+        "find-skills",
+        "issue-workflow",
+        "kubernetes-health-audit",
+        "observability-and-alert-triage",
+        "operational-change-guardrails",
+        "para-memory-files",
+        "plan-and-archive",
+        "pr-workflow",
+        "record-design-decision",
+        "release-and-versioning",
+        "research-report",
+        "secure-code-and-config-review",
+        "security-and-privacy-baseline",
+        "test-audit",
+        "web-reference-sources",
         "writing-a-skill"
       ]
     }

@@ -1,0 +1,30 @@
+schema: paperclip/v1
+agents:
+  platform-operator:
+    role: devops
+    capabilities: GitOps and IaC platform operations across K3s and Kubernetes, fulfilling isolated dev sandbox Platform Requests, verifying upgrade survival, and preparing human-approved pilot/production promotion PRs. Holds infrastructure credentials exclusively.
+    budgetMonthlyCents: 10000
+    permissions:
+      canCreateAgents: true
+      canAssignTasks: true
+    adapter:
+      type: claude_local
+  sre-monitor:
+    role: sre
+    capabilities: Strictly read-only Kubernetes health auditing, Prometheus and Alertmanager triage, post-deploy smoke verification, and daily Green/Yellow/Red readiness digests with zero-PII telemetry hygiene. Never holds write or Secret-read credentials.
+    budgetMonthlyCents: 8000
+    adapter:
+      type: claude_local
+tasks:
+  bootstrap-dev-sandbox-and-guardrails:
+    status: todo
+    priority: high
+  verify-observability-and-read-only-rbac:
+    status: todo
+    priority: high
+routines:
+  daily-platform-readiness-check:
+    triggers:
+      - kind: schedule
+        cronExpression: "0 6 * * 1-5"
+        timezone: UTC
