@@ -120,7 +120,7 @@
     "company-creator": {
       "name": "company-creator",
       "description": "Author, validate, and maintain portable AI company packages in Paperclip's Agent Companies format (agentcompanies/v1: COMPANY.md, AGENTS.md, TEAM.md, PROJECT.md, TASK.md, SKILL.md, .paperclip.yaml). Use when creating, editing, importing, or exporting an agentcompanies/v1 company or agent package. Do not use for agent heartbeat behavior (see paperclip-agent-contract) or general board governance APIs (see paperclip-board-contract).",
-      "version": "0.2.0",
+      "version": "0.3.0",
       "trust_level": "markdown_only",
       "tags": [
         "paperclip",
@@ -128,9 +128,9 @@
         "packaging"
       ],
       "path": "skills/company-creator",
-      "sha256": "9c266134bd3755254bfe7112d650338f4452b628a0ee9507a3889d1e48d45a51",
+      "sha256": "2fdea3c841acf71061f4dc90f1397a23dae087020b9e9fda30a6ba1aed8c7122",
       "files": {
-        "SKILL.md": "10868c969b0fcd5ed3e4a79cc6d8d9745f4920865671b84c5106d8fe0df491a3",
+        "SKILL.md": "7301136b087aeb1172f8e215403700477c552a8fb8fbdcf42cd959a2ab194beb",
         "references/SOURCES.json": "d16dd8cbfa5b9e198acf8e8896e821100ff688cc06098e2ddd31e215d5229aef",
         "references/companies-spec-quickref.md": "19938d5888ad9b1e3d07488d746056edb747c49eb7529b5b55c66709cf09ee7b",
         "references/companies-spec.md": "842593181cea94789997da9de4a56e84bc348490a95c8332404352274adf6d28",
