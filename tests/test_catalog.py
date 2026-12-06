@@ -157,7 +157,7 @@ def test_paperclip_manifest_is_fresh() -> None:
     actual = json.loads(manifest_path.read_text(encoding="utf-8"))
     assert actual == expected_manifest
     assert actual["version"] == 1
-    assert len(actual["skills"]) == 50
+    assert len(actual["skills"]) == 54
 
 
 def test_paperclip_developer_composes_oss_and_paperclip_bundles() -> None:
@@ -184,6 +184,52 @@ def test_paperclip_operator_composes_common_and_ops_skills() -> None:
         "doc-maintenance",
     }.issubset(agent_skills)
     assert len(agent_skills) == 15
+
+
+def test_platform_sre_bundle_agents_and_company() -> None:
+    index = build_catalog_index.build_index(REPO_ROOT)
+    common_skills = set(index["bundles"]["common"]["resolved_skills"])
+    sre_bundle = set(index["bundles"]["platform-sre"]["resolved_skills"])
+    assert common_skills.issubset(sre_bundle)
+    assert {
+        "cloud-ops-and-iac",
+        "kubernetes-health-audit",
+        "observability-and-alert-triage",
+        "environment-provisioning-and-promotion",
+        "operational-change-guardrails",
+    }.issubset(sre_bundle)
+    assert len(sre_bundle) == 13
+
+    # sre-monitor must remain strictly read-only (no cloud-ops-and-iac or provisioning skills)
+    monitor_skills = set(index["agents"]["sre-monitor"]["skills"])
+    assert common_skills.issubset(monitor_skills)
+    assert {
+        "kubernetes-health-audit",
+        "observability-and-alert-triage",
+        "operational-change-guardrails",
+        "executive-communication",
+    }.issubset(monitor_skills)
+    assert "cloud-ops-and-iac" not in monitor_skills
+    assert "environment-provisioning-and-promotion" not in monitor_skills
+    assert len(monitor_skills) == 12
+
+    # platform-operator composes open-source-developer + platform-sre + config review & exec comms
+    oss_skills = set(index["bundles"]["open-source-developer"]["resolved_skills"])
+    operator_skills = set(index["agents"]["platform-operator"]["skills"])
+    assert (oss_skills | sre_bundle).issubset(operator_skills)
+    assert {"secure-code-and-config-review", "executive-communication"}.issubset(operator_skills)
+    assert len(operator_skills) == 22
+
+    # platform-operations lean 2-agent company
+    assert "platform-operations" in index["companies"]
+    co = index["companies"]["platform-operations"]
+    assert set(co["agents"]) == {"platform-operator", "sre-monitor"}
+    assert set(co["projects"]) == {"platform-readiness-and-sandbox"}
+    assert set(co["tasks"]) == {
+        "bootstrap-dev-sandbox-and-guardrails",
+        "verify-observability-and-read-only-rbac",
+        "daily-platform-readiness-check",
+    }
 
 
 def test_business_agents_match_resolved_bundles() -> None:
