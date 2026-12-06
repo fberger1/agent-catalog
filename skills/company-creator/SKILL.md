@@ -9,7 +9,7 @@ description: >
   board governance APIs (see paperclip-board-contract).
 license: MIT
 metadata:
-  version: "0.2.0"
+  version: "0.3.0"
   tags: "paperclip, agentcompanies, packaging"
 ---
 
@@ -41,6 +41,21 @@ Author portable, GitHub-native AI company and agent packages conforming to the [
 6. **Apply Security & Privacy by Design:** grant `canCreateAgents: true` only to the root CEO/manager role (never to worker agents), keep untrusted-input agents isolated from shell-capable agents where possible, attach `security-and-privacy-baseline` to every agent, and never export secrets, database IDs, or machine-local absolute paths into package files.
 7. **Never edit files in `references/`.** They are verbatim upstream copies.
 
+## Paperclip Runtime Skills (Native Agents)
+
+Keep portable catalog packages strictly vendor-neutral (domain skills only). When targeting Paperclip directly—or bootstrapping a portable catalog package into Paperclip—ensure native agents receive Paperclip's bundled runtime skills (`paperclipai/paperclip/*`) according to role and permissions:
+
+| Bundled Skill | Assign To | Notes |
+|---|---|---|
+| `paperclipai/paperclip/paperclip` | **Every native agent** | Required for heartbeat, checkout, status updates, issue documents (`PUT /documents`), mentions, and governance. |
+| `paperclipai/paperclip/para-memory-files` | **All agents** *(unless already provided by a catalog `para-memory-files` skill)* | Avoid attaching both a catalog copy and the bundled copy to the same agent. |
+| `paperclipai/paperclip/paperclip-converting-plans-to-tasks` | **Root lead/manager & roles that hand off across owner/permission/review boundaries** | Prevents task spam and enforces real `blockedByIssueIds` dependencies. |
+| `paperclipai/paperclip/paperclip-create-agent` | **Only agents with `canCreateAgents: true`** | Governs Paperclip's approval-based hiring flow. |
+| `paperclipai/paperclip/first-task` | **Blank single-agent unseeded companies only** | **Omit on pre-staffed, ready-to-go companies**—it runs Paperclip's UI onboarding interview and can collide with seeded initial tasks. |
+| `paperclipai/paperclip/suggestion-box` | Optional (lead / engineering / ops roles) | Lightweight friction reporting; omit `complain`, `paperclip-board`, `agentmail`, and `slack` unless explicitly needed. |
+
+When importing domain skills from an external GitHub catalog, declare `skillSources` in `.paperclip.yaml` so Paperclip imports the catalog before syncing per-agent `desiredSkills`.
+
 ## Non-destructive server preview
 
 Test any company package against a running Paperclip server without creating records:
@@ -59,4 +74,5 @@ body = {
 ## Checklist before finishing
 
 - Confirm every `AGENTS.md`, `PROJECT.md`, and `TASK.md` slug matches its folder name.
+- For Paperclip-targeted native packages, verify required `paperclipai/paperclip/*` runtime skills are assigned (or injected by your bootstrapper) and `first-task` is omitted on pre-staffed companies.
 - Validate the package with the project's validator and `POST /api/companies/import/preview` when a Paperclip server is available.
