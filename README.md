@@ -179,7 +179,9 @@ Pass `--api-key <token>` or set `PAPERCLIP_API_KEY` when targeting an authentica
 
 Instead of merging multiple `AGENTS.md` prompt bodies (which produces conflicting instructions and breaks `agentcompanies/v1`), capabilities are composed from **thin agent identities** plus **flat `skills:` lists**, grouped into reusable `bundles/*.yaml` manifests.
 
-For example, a future `paperclip-developer` agent composes `common` + `open-source-developer` + `paperclip-expert` without duplicating or patching prompt prose.
+For example, a `paperclip-developer` agent composes `common` + `open-source-developer` + `paperclip-expert` without duplicating or patching prompt prose.
+
+See [`docs/SKILL_ARCHITECTURE.md`](docs/SKILL_ARCHITECTURE.md) for the full four-layer instruction and skill architecture (project `AGENTS.md`, agent identity, portable domain skills, and platform runtime skills), consumption channels, and upstream contribution loop.
 
 ## Keeping downstream customizations clean & contributing upstream
 
