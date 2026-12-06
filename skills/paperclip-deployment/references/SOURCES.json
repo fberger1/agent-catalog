@@ -1,0 +1,86 @@
+{
+  "aws-ecs.md": {
+    "url": "https://raw.githubusercontent.com/paperclipai/paperclip/master/docs/deploy/aws-ecs.md",
+    "commit": "f0f9460d1d0132b0928732256dbbf158886c4ed5",
+    "sha256": "5093256dcb4ed58571d8999043272409064118a278c035c3573458f92419d861",
+    "fetched": "2026-12-06"
+  },
+  "database-backups.md": {
+    "url": "https://raw.githubusercontent.com/paperclipai/paperclip/master/doc/database-backups.md",
+    "commit": "62bc0519d957fd8250a430fd133e8ecf421fe23b",
+    "sha256": "c2d2a8b9cc1dc22597ecf71369fc9d362c9cce18e93582ba2c49435726a24c5d",
+    "fetched": "2026-12-06"
+  },
+  "database.md": {
+    "url": "https://raw.githubusercontent.com/paperclipai/paperclip/master/docs/deploy/database.md",
+    "commit": "627e1be76d0b746a9eec227b184c19d78d4266c6",
+    "sha256": "41990198f6d81f76510cdd6b7395e7bc6ccd2c37df9ac93586feff38ce522f93",
+    "fetched": "2026-12-06"
+  },
+  "deployment-modes-spec.md": {
+    "url": "https://raw.githubusercontent.com/paperclipai/paperclip/master/doc/DEPLOYMENT-MODES.md",
+    "commit": "0904a65d826b91cdbab6271ea05197ffc80b3b4d",
+    "sha256": "69767c18b3b200d80fb88742fad6c7ad1355180cfce48abfe761cc2f2fb31286",
+    "fetched": "2026-12-06"
+  },
+  "deployment-modes.md": {
+    "url": "https://raw.githubusercontent.com/paperclipai/paperclip/master/docs/deploy/deployment-modes.md",
+    "commit": "fdb9a4880db3641079402a3c08bddc3fb71a6aa7",
+    "sha256": "9265f5b9ec2a65518fc46de5c13b6738cb90be99856b6652b07b053136e3eb94",
+    "fetched": "2026-12-06"
+  },
+  "dev-plane-restart-hygiene.md": {
+    "url": "https://raw.githubusercontent.com/paperclipai/paperclip/master/docs/deploy/dev-plane-restart-hygiene.md",
+    "commit": "555391fed77d3a10949b859dc3e84f108dc052d6",
+    "sha256": "b2ee4d24f2eb8dd0d17cb2f23df48e6126172c916d30b746d07afe270aed02ed",
+    "fetched": "2026-12-06"
+  },
+  "docker-advanced.md": {
+    "url": "https://raw.githubusercontent.com/paperclipai/paperclip/master/doc/DOCKER.md",
+    "commit": "ac114d9479ffddd4c6dc42ea57cdea5230b31967",
+    "sha256": "fb3c8f330b9014359c39da92b994bb3d45268c552360675d445ae42fecd56346",
+    "fetched": "2026-12-06"
+  },
+  "docker.md": {
+    "url": "https://raw.githubusercontent.com/paperclipai/paperclip/master/docs/deploy/docker.md",
+    "commit": "9802636be3d2c6ed3887aad8647442075a329251",
+    "sha256": "1a79e89de836a512368a0bedafad07fbfca8b1d52db20f255e2584a1f12da8d8",
+    "fetched": "2026-12-06"
+  },
+  "environment-variables.md": {
+    "url": "https://raw.githubusercontent.com/paperclipai/paperclip/master/docs/deploy/environment-variables.md",
+    "commit": "ff0f39557955048f0e3ee2a5e7fc013d0d964e75",
+    "sha256": "fa82cbd92fcfe4695e60ec13532ed3d53e49c187369cf8e21f170a0390b56f17",
+    "fetched": "2026-12-06"
+  },
+  "overview.md": {
+    "url": "https://raw.githubusercontent.com/paperclipai/paperclip/master/docs/deploy/overview.md",
+    "commit": "f0f9460d1d0132b0928732256dbbf158886c4ed5",
+    "sha256": "6299ca6528b5e2b79f084fa9d4f5d902bb99e20fd4211f5db8c6c651d54312f6",
+    "fetched": "2026-12-06"
+  },
+  "secrets-aws-provider.md": {
+    "url": "https://raw.githubusercontent.com/paperclipai/paperclip/master/doc/SECRETS-AWS-PROVIDER.md",
+    "commit": "826d41e64678624a3dd1b3ed8672e1e44fdad2a1",
+    "sha256": "b900c852a75c73bf628aeda0feb7c3d04f1ff551fa8952018ae847219dc40757",
+    "fetched": "2026-12-06"
+  },
+  "secrets.md": {
+    "url": "https://raw.githubusercontent.com/paperclipai/paperclip/master/docs/deploy/secrets.md",
+    "commit": "6d8ebc4a85c5735f95a6e3385176beb63afc0be6",
+    "sha256": "659d810a0a7c07cdd2c8162ee550bedf32982e32ad051b420b211c9e9faf77d4",
+    "fetched": "2026-12-06"
+  },
+  "storage.md": {
+    "url": "https://raw.githubusercontent.com/paperclipai/paperclip/master/docs/deploy/storage.md",
+    "commit": "dbff3747b8fa4f3d04d5f0c3a7829563f7c82127",
+    "sha256": "e51fad9004e3f7e2797b49fe1b9ddbc426ae6482703723efe5e45767fbee3e58",
+    "fetched": "2026-12-06"
+  },
+  "tailscale-private-access.md": {
+    "url": "https://raw.githubusercontent.com/paperclipai/paperclip/master/docs/deploy/tailscale-private-access.md",
+    "commit": "fdb9a4880db3641079402a3c08bddc3fb71a6aa7",
+    "sha256": "32693d60bb3e5ac8369b13d5ccedb772b0068fa980e68a6646e8470cfede309c",
+    "fetched": "2026-12-06"
+  }
+}

@@ -30,13 +30,14 @@ Includes `common` plus 7 software-engineering workflow skills:
 | [`test-audit`](skills/test-audit/SKILL.md) | Review test suites for redundant or vacuous tests using a strict four-question decision gate. |
 | [`release-and-versioning`](skills/release-and-versioning/SKILL.md) | Cut disciplined releases using SemVer, Keep a Changelog (`CHANGELOG.md`), a pre-release gate, annotated git tags, and post-push CI verification. |
 
-### Paperclip expert skills (`bundles/paperclip-expert.yaml` — 5 skills)
-Specialist skills for building on Paperclip:
+### Paperclip expert skills (`bundles/paperclip-expert.yaml` — 6 skills)
+Specialist skills for building and deploying on Paperclip:
 
 | Skill | Purpose |
 |---|---|
 | [`paperclip-agent-contract`](skills/paperclip-agent-contract/SKILL.md) | Agent-side heartbeat, checkout, task workflow, execution policy, approvals, skills store, and external-bot runner contract. |
 | [`paperclip-board-contract`](skills/paperclip-board-contract/SKILL.md) | Board-side company setup, org structure, agent/task governance, budgets, import/export, and activity log contract. |
+| [`paperclip-deployment`](skills/paperclip-deployment/SKILL.md) | Deploy, migrate, and operate Paperclip across `local_trusted`, `authenticated/private` (Tailscale/VPN/LAN), and `authenticated/public` cloud topologies (Docker, ECS, Postgres, S3, secrets vaults, backups, restart hygiene). |
 | [`company-creator`](skills/company-creator/SKILL.md) | Author and validate portable `agentcompanies/v1` packages (`COMPANY.md`, `AGENTS.md`, `PROJECT.md`, `TASK.md`, `.paperclip.yaml`). |
 | [`paperclip-create-plugin`](skills/paperclip-create-plugin/SKILL.md) | Scaffold and iterate on external Paperclip plugins with the CLI-first workflow. |
 | [`create-agent-adapter`](skills/create-agent-adapter/SKILL.md) | Build or modify Paperclip agent adapters across server, UI, and CLI registries. |
@@ -89,7 +90,8 @@ Intrapreneurial 0-to-1 business building inside a large enterprise:
 | Agent | Composed Skills | Standard |
 |---|---|---|
 | [`open-source-developer`](agents/open-source-developer/AGENTS.md) | `common` + `open-source-developer` (14 skills) | `agentcompanies/v1` |
-| [`paperclip-developer`](agents/paperclip-developer/AGENTS.md) | `common` + `open-source-developer` + `paperclip-expert` (19 skills) | `agentcompanies/v1` |
+| [`paperclip-developer`](agents/paperclip-developer/AGENTS.md) | `common` + `open-source-developer` + `paperclip-expert` (21 skills) | `agentcompanies/v1` |
+| [`paperclip-operator`](agents/paperclip-operator/AGENTS.md) | `common` + `paperclip-deployment`, `paperclip-board-contract`, config review, architecture & runbook skills (14 skills) | `agentcompanies/v1` |
 | [`knowledge-worker`](agents/knowledge-worker/AGENTS.md) | `common` + `knowledge-worker` (15 skills) | `agentcompanies/v1` |
 | [`product-manager`](agents/product-manager/AGENTS.md) | `knowledge-worker` + `product-manager` (17 skills) | `agentcompanies/v1` |
 | [`marketing-expert`](agents/marketing-expert/AGENTS.md) | `knowledge-worker` + `marketing-expert` (17 skills) | `agentcompanies/v1` |

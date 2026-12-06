@@ -157,7 +157,7 @@ def test_paperclip_manifest_is_fresh() -> None:
     actual = json.loads(manifest_path.read_text(encoding="utf-8"))
     assert actual == expected_manifest
     assert actual["version"] == 1
-    assert len(actual["skills"]) == 48
+    assert len(actual["skills"]) == 49
 
 
 def test_paperclip_developer_composes_oss_and_paperclip_bundles() -> None:
@@ -166,7 +166,23 @@ def test_paperclip_developer_composes_oss_and_paperclip_bundles() -> None:
     pc_skills = set(index["bundles"]["paperclip-expert"]["resolved_skills"])
     agent_skills = set(index["agents"]["paperclip-developer"]["skills"])
     assert oss_skills | pc_skills == agent_skills
-    assert len(agent_skills) == 20
+    assert len(agent_skills) == 21
+
+
+def test_paperclip_operator_composes_common_and_ops_skills() -> None:
+    index = build_catalog_index.build_index(REPO_ROOT)
+    common_skills = set(index["bundles"]["common"]["resolved_skills"])
+    agent_skills = set(index["agents"]["paperclip-operator"]["skills"])
+    assert common_skills.issubset(agent_skills)
+    assert {
+        "paperclip-deployment",
+        "paperclip-board-contract",
+        "secure-code-and-config-review",
+        "architecture-review",
+        "record-design-decision",
+        "doc-maintenance",
+    }.issubset(agent_skills)
+    assert len(agent_skills) == 14
 
 
 def test_business_agents_match_resolved_bundles() -> None:

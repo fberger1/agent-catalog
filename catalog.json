@@ -501,6 +501,38 @@
         "references/upstream-paperclip-create-plugin.md": "6318d09f9d3aa64d583c577d1e5be2c75173a03d56d9b548db6d2318facf472a"
       }
     },
+    "paperclip-deployment": {
+      "name": "paperclip-deployment",
+      "description": "Deploy, migrate, and operate Paperclip instances across local_trusted, authenticated/private (Tailscale, VPN, LAN), and authenticated/public cloud environments (Docker, AWS ECS Fargate, Postgres, S3 storage, secrets vaults, backups, and restart hygiene), with verbatim upstream docs in references/. Use when deploying Paperclip to a server or cloud, migrating a local instance to private or public hosting, configuring auth/bind/secrets/storage/Postgres, or planning restarts and backups. Do not use for agent heartbeat behavior (see paperclip-agent-contract), board governance workflows (see paperclip-board-contract), or authoring company packages (see company-creator).",
+      "version": "0.1.0",
+      "trust_level": "markdown_only",
+      "tags": [
+        "paperclip",
+        "deployment",
+        "operations",
+        "cloud"
+      ],
+      "path": "skills/paperclip-deployment",
+      "sha256": "60f06fbb290b1511f0360f10d951b2a3d6ad644aa160c81017795872ca97ba03",
+      "files": {
+        "SKILL.md": "0c1d1a934bf1b96d20bcc62bbfa05888cdedbec3059035002df944eccf694dc3",
+        "references/SOURCES.json": "5cd6c8b75b6389e58f5248783b660b33df969d3a16f880c7d2e616f84bccc885",
+        "references/aws-ecs.md": "5093256dcb4ed58571d8999043272409064118a278c035c3573458f92419d861",
+        "references/database-backups.md": "c2d2a8b9cc1dc22597ecf71369fc9d362c9cce18e93582ba2c49435726a24c5d",
+        "references/database.md": "41990198f6d81f76510cdd6b7395e7bc6ccd2c37df9ac93586feff38ce522f93",
+        "references/deployment-modes-spec.md": "69767c18b3b200d80fb88742fad6c7ad1355180cfce48abfe761cc2f2fb31286",
+        "references/deployment-modes.md": "9265f5b9ec2a65518fc46de5c13b6738cb90be99856b6652b07b053136e3eb94",
+        "references/dev-plane-restart-hygiene.md": "b2ee4d24f2eb8dd0d17cb2f23df48e6126172c916d30b746d07afe270aed02ed",
+        "references/docker-advanced.md": "fb3c8f330b9014359c39da92b994bb3d45268c552360675d445ae42fecd56346",
+        "references/docker.md": "1a79e89de836a512368a0bedafad07fbfca8b1d52db20f255e2584a1f12da8d8",
+        "references/environment-variables.md": "fa82cbd92fcfe4695e60ec13532ed3d53e49c187369cf8e21f170a0390b56f17",
+        "references/overview.md": "6299ca6528b5e2b79f084fa9d4f5d902bb99e20fd4211f5db8c6c651d54312f6",
+        "references/secrets-aws-provider.md": "b900c852a75c73bf628aeda0feb7c3d04f1ff551fa8952018ae847219dc40757",
+        "references/secrets.md": "659d810a0a7c07cdd2c8162ee550bedf32982e32ad051b420b211c9e9faf77d4",
+        "references/storage.md": "e51fad9004e3f7e2797b49fe1b9ddbc426ae6482703723efe5e45767fbee3e58",
+        "references/tailscale-private-access.md": "32693d60bb3e5ac8369b13d5ccedb772b0068fa980e68a6646e8470cfede309c"
+      }
+    },
     "para-memory-files": {
       "name": "para-memory-files",
       "description": "Use a file-based PARA memory system to store, retrieve, and organize durable knowledge across agent sessions. Use when saving durable facts, daily notes, entity records, weekly synthesis, tacit user preferences, or recalling prior context across sessions. Do not use for repository documentation (see doc-maintenance) or multi-step implementation plans (see plan-and-archive).",
@@ -1047,12 +1079,13 @@
     },
     "paperclip-expert": {
       "name": "paperclip-expert",
-      "description": "Specialist skills for building on Paperclip (agent & board contracts, agentcompanies/v1 packages, plugins, and agent adapters).",
-      "version": "0.2.0",
+      "description": "Specialist skills for building and deploying on Paperclip (agent & board contracts, deployment & operations, agentcompanies/v1 packages, plugins, and agent adapters).",
+      "version": "0.3.0",
       "includes": [],
       "skills": [
         "paperclip-agent-contract",
         "paperclip-board-contract",
+        "paperclip-deployment",
         "company-creator",
         "paperclip-create-plugin",
         "create-agent-adapter"
@@ -1060,6 +1093,7 @@
       "resolved_skills": [
         "paperclip-agent-contract",
         "paperclip-board-contract",
+        "paperclip-deployment",
         "company-creator",
         "paperclip-create-plugin",
         "create-agent-adapter"
@@ -1377,7 +1411,7 @@
       "name": "Paperclip Developer",
       "title": "Paperclip Platform Engineer",
       "description": "Software engineer specialized in building Paperclip integrations, adapters, plugins, and agentcompanies/v1 packages, composing open-source-developer and paperclip-expert skills.",
-      "version": "0.9.0",
+      "version": "0.10.0",
       "license": "MIT",
       "path": "agents/paperclip-developer/AGENTS.md",
       "skills": [
@@ -1398,9 +1432,35 @@
         "release-and-versioning",
         "paperclip-agent-contract",
         "paperclip-board-contract",
+        "paperclip-deployment",
         "company-creator",
         "paperclip-create-plugin",
         "create-agent-adapter"
+      ]
+    },
+    "paperclip-operator": {
+      "slug": "paperclip-operator",
+      "name": "Paperclip Operator",
+      "title": "Paperclip Platform & Deployment Operator",
+      "description": "Infrastructure and operations specialist responsible for deploying, migrating, hardening, backing up, and operating Paperclip instances across local, private-network (Tailscale/VPN/LAN), and public cloud environments.",
+      "version": "0.1.0",
+      "license": "MIT",
+      "path": "agents/paperclip-operator/AGENTS.md",
+      "skills": [
+        "writing-a-skill",
+        "find-skills",
+        "web-reference-sources",
+        "plan-and-archive",
+        "research-report",
+        "para-memory-files",
+        "security-and-privacy-baseline",
+        "concept-explanation",
+        "paperclip-deployment",
+        "paperclip-board-contract",
+        "secure-code-and-config-review",
+        "architecture-review",
+        "record-design-decision",
+        "doc-maintenance"
       ]
     },
     "product-manager": {
