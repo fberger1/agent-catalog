@@ -85,13 +85,18 @@ Intrapreneurial 0-to-1 business building inside a large enterprise:
 | [`partnership-and-deal-memo`](skills/partnership-and-deal-memo/SKILL.md) | External alliances (co-sell, channel, OEM) and cross-BU agreements with frontline incentive checks, non-exclusivity guardrails, and 90-day validation gates. |
 | [`delivery-to-venture-coaching`](skills/delivery-to-venture-coaching/SKILL.md) | Two-pillar coaching for Delivery Managers transitioning to 0→1 venture leadership: fixed-slot sparring partner (weekly audits, role-play, 30/60/90-day check-ins) and pre-delegation goal/task challenger. |
 
+### Cloud & infrastructure operations skills
+| Skill | Purpose |
+|---|---|
+| [`cloud-ops-and-iac`](skills/cloud-ops-and-iac/SKILL.md) | Vendor-neutral IaC and cloud operations: environment parity, state & secret hygiene, ingress/TLS, firewalling, backups & restore drills, rollouts/rollbacks, and cost guardrails. |
+
 ### Agents (`agents/`)
 
 | Agent | Composed Skills | Standard |
 |---|---|---|
 | [`open-source-developer`](agents/open-source-developer/AGENTS.md) | `common` + `open-source-developer` (14 skills) | `agentcompanies/v1` |
 | [`paperclip-developer`](agents/paperclip-developer/AGENTS.md) | `common` + `open-source-developer` + `paperclip-expert` (21 skills) | `agentcompanies/v1` |
-| [`paperclip-operator`](agents/paperclip-operator/AGENTS.md) | `common` + `paperclip-deployment`, `paperclip-board-contract`, config review, architecture & runbook skills (14 skills) | `agentcompanies/v1` |
+| [`paperclip-operator`](agents/paperclip-operator/AGENTS.md) | `common` + `cloud-ops-and-iac`, `paperclip-deployment`, `paperclip-board-contract`, config review, architecture & runbook skills (15 skills) | `agentcompanies/v1` |
 | [`knowledge-worker`](agents/knowledge-worker/AGENTS.md) | `common` + `knowledge-worker` (15 skills) | `agentcompanies/v1` |
 | [`product-manager`](agents/product-manager/AGENTS.md) | `knowledge-worker` + `product-manager` (17 skills) | `agentcompanies/v1` |
 | [`marketing-expert`](agents/marketing-expert/AGENTS.md) | `knowledge-worker` + `marketing-expert` (17 skills) | `agentcompanies/v1` |

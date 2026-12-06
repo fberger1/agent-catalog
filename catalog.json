@@ -67,6 +67,23 @@
         "SKILL.md": "30f42f99865d9b055ff59e6a7ce09f32a1efbca207dd7371edf846e066f4246f"
       }
     },
+    "cloud-ops-and-iac": {
+      "name": "cloud-ops-and-iac",
+      "description": "Design, author, and operate repeatable cloud infrastructure using Infrastructure as Code (Terraform/OpenTofu, Docker/Compose, Kubernetes/Helm) across local, private-network, and public cloud environments: environment parity, state and secret hygiene, ingress/TLS and firewalling, backups and verified restore drills, safe rollouts/rollbacks, and cost guardrails. Use when authoring or changing IaC, container stacks, reverse proxies, DNS/TLS, backup/DR procedures, or cloud deployment runbooks. Do not use for Paperclip's application deployment contract (see paperclip-deployment), AppSec/DevSecOps audits (see secure-code-and-config-review), or high-level NFR design reviews (see architecture-review).",
+      "version": "0.1.0",
+      "trust_level": "markdown_only",
+      "tags": [
+        "cloud",
+        "iac",
+        "operations",
+        "devops"
+      ],
+      "path": "skills/cloud-ops-and-iac",
+      "sha256": "0133ed4556283656bba6a9008ea28c9ffac29342b95dd2cbaf4d68154460afda",
+      "files": {
+        "SKILL.md": "b51b77ca3aa2007d0a80889e7587de23d5d30be95d640d10b1d4faf9d44e998f"
+      }
+    },
     "communication-plan": {
       "name": "communication-plan",
       "description": "Design a structured communication plan covering audiences, objectives, key messages, channels, cadence, calendar, and success measures. Use when launching a product, announcing a change, running an internal campaign, or coordinating multi-channel communications. Do not use for writing individual posts or updates (see internal-update-writing, linkedin-thought-leadership) or for GTM launch distribution (see go-to-market-plan).",
@@ -1443,7 +1460,7 @@
       "name": "Paperclip Operator",
       "title": "Paperclip Platform & Deployment Operator",
       "description": "Infrastructure and operations specialist responsible for deploying, migrating, hardening, backing up, and operating Paperclip instances across local, private-network (Tailscale/VPN/LAN), and public cloud environments.",
-      "version": "0.1.0",
+      "version": "0.2.0",
       "license": "MIT",
       "path": "agents/paperclip-operator/AGENTS.md",
       "skills": [
@@ -1455,6 +1472,7 @@
         "para-memory-files",
         "security-and-privacy-baseline",
         "concept-explanation",
+        "cloud-ops-and-iac",
         "paperclip-deployment",
         "paperclip-board-contract",
         "secure-code-and-config-review",
