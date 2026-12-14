@@ -575,7 +575,7 @@
     "paperclip-board-operator": {
       "name": "paperclip-board-operator",
       "description": "Governance boundaries for board operators managing autonomous Paperclip companies. Covers triage, unblocking, task creation, and delegation without doing the company's work. Use when monitoring, diagnosing, or operating Paperclip companies in lab, staging, or production. Do not use when you ARE the AI company doing the work.",
-      "version": "1.1.0",
+      "version": "1.2.0",
       "trust_level": "markdown_only",
       "tags": [
         "paperclip",
@@ -585,9 +585,9 @@
         "triage"
       ],
       "path": "skills/paperclip-board-operator",
-      "sha256": "5b3dca406583c45084304eb8bd1011162a0f36191ebc60f2165c1805f492b576",
+      "sha256": "a8f26f061611a08cf87fcd0f3212b3b700c6e9c194bd7be3749aef476e6b4835",
       "files": {
-        "SKILL.md": "676d6871a44da83ca573ac77c343736429fec29103594b4827ebbdea060e44ef"
+        "SKILL.md": "1664f6067eb2aced03e03edd5a1424335021e809b5da0b1786b4fd278ad61a66"
       }
     },
     "paperclip-create-plugin": {

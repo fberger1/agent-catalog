@@ -8,7 +8,7 @@ description: >
 license: MIT
 compatibility: Requires access to Paperclip API (localhost or remote instance).
 metadata:
-  version: "1.1.0"
+  version: "1.2.0"
   tags: "paperclip, governance, operator, board, triage"
 ---
 
@@ -139,11 +139,20 @@ Check back later or wait for the agent to complete the task.
 
 ## Every open item needs an open task
 
-A pull request, proposal or decision request with no open task is invisible: agents only act on assigned tasks. It typically happens when a task is closed after its main deliverable merges while a side PR it opened stays open.
+One rule covers all forms: **every open item links to an open, assigned task.** Agents only act on tasks assigned to them, so anything else is invisible and waits forever. The forms seen in practice:
 
-- **Each monitoring pass:** list the open PRs in the company repos and match each to an open task (by PR link in the task or its comments). Report any without one.
-- **To fix an orphan:** create a task for the CEO naming the PR, what it waits for and who asked. Don't merge it yourself to "clean up".
-- **To prevent it:** propose to the CEO (a company rule, the CEO decides) that a task isn't done while a PR it opened is open, and that a piece needing a board decision gets its own task.
+| Form | How it happens |
+|---|---|
+| Open pull request | The task that opened it closes when its main deliverable merges |
+| Request on a closed task | "Needs a board merge" posted as a comment on a task that is then closed |
+| Deferral to a GitHub issue | A reviewer's non-blocking follow-ups filed as an issue that only closed tasks mention |
+
+Adding one rule per form doesn't last; the next form appears somewhere else. Keep the one rule, and check all the places agents can write to.
+
+- **Each monitoring pass:** list the open PRs **and issues** in the company's own repos, and match each to an open task by a reference in its title, full description or comments (a list endpoint may truncate descriptions: read the full issue). Read recently closed tasks too, to say where an orphan was last mentioned. A script is better than an ad-hoc query: it is repeatable and testable.
+- **Scope:** only the company's repos. Issues in the board's own infrastructure repos are board work, not orphans.
+- **To fix an orphan:** create a task for the CEO naming the item, what it waits for and who asked. Don't merge or close it yourself to "clean up".
+- **To prevent it:** propose the one rule to the CEO (a company rule; the CEO decides): a task isn't done while an item it opened is open, deferred work is a task or an issue an open task links to, and a board decision gets its own task with a card.
 
 ## Report Structure
 
