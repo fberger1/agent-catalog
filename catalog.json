@@ -572,6 +572,24 @@
         "references/org-structure.md": "319581e0697fe40084eafdbb4f396ec55e9deb79aff610f7ac0adeed58309be2"
       }
     },
+    "paperclip-board-operator": {
+      "name": "paperclip-board-operator",
+      "description": "Governance boundaries for board operators managing autonomous Paperclip companies. Covers triage, unblocking, task creation, and delegation without doing the company's work. Use when monitoring, diagnosing, or operating Paperclip companies in lab, staging, or production. Do not use when you ARE the AI company doing the work.",
+      "version": "1.1.0",
+      "trust_level": "markdown_only",
+      "tags": [
+        "paperclip",
+        "governance",
+        "operator",
+        "board",
+        "triage"
+      ],
+      "path": "skills/paperclip-board-operator",
+      "sha256": "5b3dca406583c45084304eb8bd1011162a0f36191ebc60f2165c1805f492b576",
+      "files": {
+        "SKILL.md": "676d6871a44da83ca573ac77c343736429fec29103594b4827ebbdea060e44ef"
+      }
+    },
     "paperclip-create-plugin": {
       "name": "paperclip-create-plugin",
       "description": "Create, scaffold, and iterate on external Paperclip plugins using the CLI-first workflow (paperclipai plugin init, local install, rebuild loop). Use when building a new Paperclip plugin, adding connector/UI/automation extensions, or debugging local plugin installation. Do not use for agent adapters (see create-agent-adapter) or agent heartbeat contracts (see paperclip-agent-contract).",

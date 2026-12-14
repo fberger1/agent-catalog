@@ -157,7 +157,7 @@ def test_paperclip_manifest_is_fresh() -> None:
     actual = json.loads(manifest_path.read_text(encoding="utf-8"))
     assert actual == expected_manifest
     assert actual["version"] == 1
-    assert len(actual["skills"]) == 54
+    assert len(actual["skills"]) == 55
 
 
 def test_paperclip_developer_composes_oss_and_paperclip_bundles() -> None:
