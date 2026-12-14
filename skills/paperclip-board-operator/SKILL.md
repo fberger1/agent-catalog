@@ -8,7 +8,7 @@ description: >
 license: MIT
 compatibility: Requires access to Paperclip API (localhost or remote instance).
 metadata:
-  version: "1.0.0"
+  version: "1.1.0"
   tags: "paperclip, governance, operator, board, triage"
 ---
 
@@ -37,6 +37,7 @@ This skill enforces that boundary.
 - Check agent status, heartbeats, errors
 - Review task queues and execution history
 - Diagnose why work is stuck
+- Find orphaned work: an open pull request or decision request whose task is done, cancelled or missing. No agent wakes for it, so it waits forever (see "Every open item needs an open task")
 
 ### Unblocking
 - Fix infrastructure blockers (permissions, connectivity, runtimes)
@@ -112,7 +113,12 @@ Include in the description:
 - Acceptance criteria (how to know it's done)
 - Any context the agent needs (file paths, commands, links)
 
-### 2. Assign to trigger a wake
+### 2. Assign to trigger a wake: the CEO by default
+
+Assign new work to the **CEO**, described as an outcome. The CEO decides who does it and how. It is the only agent that sees across tasks, so work it doesn't know about is work nobody checks for loose ends.
+
+Assign straight to another agent only to **unblock work it already owns** (a missing secret, a lab wake, a factual answer). When you do, tell the CEO in the same step, on a task the CEO owns.
+
 
 ```bash
 curl -X PATCH "http://localhost:3100/api/issues/{issueId}" \
@@ -122,10 +128,22 @@ curl -X PATCH "http://localhost:3100/api/issues/{issueId}" \
 
 If `wakeOnDemand: true` in the agent's runtimeConfig, assignment triggers a heartbeat.
 
-### 3. Stop and let the company work
+### 3. Answer in the tracker, not elsewhere
+
+Agents wake on Paperclip events: an assignment, a comment on their task, an answered card. A comment on a GitHub pull request or issue wakes nobody. Give board decisions on the Paperclip task or card that asked. On GitHub, leave at most a pointer to that task.
+
+### 4. Stop and let the company work
 
 Do not poll. Do not watch. The company will execute.
 Check back later or wait for the agent to complete the task.
+
+## Every open item needs an open task
+
+A pull request, proposal or decision request with no open task is invisible: agents only act on assigned tasks. It typically happens when a task is closed after its main deliverable merges while a side PR it opened stays open.
+
+- **Each monitoring pass:** list the open PRs in the company repos and match each to an open task (by PR link in the task or its comments). Report any without one.
+- **To fix an orphan:** create a task for the CEO naming the PR, what it waits for and who asked. Don't merge it yourself to "clean up".
+- **To prevent it:** propose to the CEO (a company rule, the CEO decides) that a task isn't done while a PR it opened is open, and that a piece needing a board decision gets its own task.
 
 ## Report Structure
 
@@ -170,6 +188,12 @@ The company closes its own issues. That's how Paperclip tracks completion.
 
 ### ❌ "I'll make this small decision for them"
 Small decisions compound. The company makes its own decisions.
+
+### ❌ "I'll assign it straight to the engineer, it's faster"
+It is, once. The CEO loses sight of that work, and nothing above the worker notices loose ends. Route through the CEO unless you are unblocking work an agent already owns.
+
+### ❌ "I've answered on the PR"
+Then no agent has heard it. Answer on the Paperclip task or card.
 
 ## Integration with Other Skills
 
