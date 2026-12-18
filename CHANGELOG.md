@@ -3,6 +3,11 @@
 All notable changes to this catalog are documented in this file.
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [Unreleased]
+
+### Added
+- `paperclip-scratch` 1.0.0: where a Paperclip agent keeps temporary files (run scratch folder, git-ignored `var/scratch/` for the next run of a task, no fixed `/tmp` paths, small cross-run files, short-path recipe, tidy up).
+
 ## [0.11.0] - 2026-12-01
 
 ### Changed

@@ -42,6 +42,13 @@ Specialist skills for building and deploying on Paperclip:
 | [`paperclip-create-plugin`](skills/paperclip-create-plugin/SKILL.md) | Scaffold and iterate on external Paperclip plugins with the CLI-first workflow. |
 | [`create-agent-adapter`](skills/create-agent-adapter/SKILL.md) | Build or modify Paperclip agent adapters across server, UI, and CLI registries. |
 
+### Paperclip agent runtime skills (no bundle)
+Attached to the agents of a Paperclip company, not to the people building it:
+
+| Skill | Purpose |
+|---|---|
+| [`paperclip-scratch`](skills/paperclip-scratch/SKILL.md) | Where an agent keeps temporary files during a run: the run's own scratch folder, a git-ignored folder for the next run of the same task, never fixed paths under the shared `/tmp`. |
+
 ### Knowledge-worker skills (`bundles/knowledge-worker.yaml` — `common` + 8 skills = 15)
 Core executive, decision, facilitation, analysis, and cross-functional operations skills:
 

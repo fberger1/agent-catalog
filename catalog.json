@@ -640,6 +640,23 @@
         "references/tailscale-private-access.md": "32693d60bb3e5ac8369b13d5ccedb772b0068fa980e68a6646e8470cfede309c"
       }
     },
+    "paperclip-scratch": {
+      "name": "paperclip-scratch",
+      "description": "Where to put temporary files during a Paperclip run: virtual environments, downloads, clones, build output, test fixtures, logs, anything you would otherwise write to /tmp. Use before creating any file or folder outside your task's repository changes, and before choosing a path for mkdir, venv, pip, uv, npm, git clone, curl -o or tar. Do not use for files that are the task's deliverable (commit those in the repository).",
+      "version": "1.0.0",
+      "trust_level": "markdown_only",
+      "tags": [
+        "paperclip",
+        "runtime",
+        "scratch",
+        "tmp"
+      ],
+      "path": "skills/paperclip-scratch",
+      "sha256": "ea94b1b5df86006e34bf546bf26651079f78366fbe5bc1aec47c130b2596d4ad",
+      "files": {
+        "SKILL.md": "75af1d2b77c25856148162a983f9f40d2d43b3f970aa336ecb6de7cc7fcc8f7f"
+      }
+    },
     "para-memory-files": {
       "name": "para-memory-files",
       "description": "Use a file-based PARA memory system to store, retrieve, and organize durable knowledge across agent sessions. Use when saving durable facts, daily notes, entity records, weekly synthesis, tacit user preferences, or recalling prior context across sessions. Do not use for repository documentation (see doc-maintenance) or multi-step implementation plans (see plan-and-archive).",
