@@ -6,6 +6,7 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 ## [Unreleased]
 
 ### Added
+- **Consulting skills and bundle (`bundles/consulting.yaml`):** `consulting-engagement`, `evidence-register`, `solution-assessment`, `coexistence-and-reversibility`, `office-deliverables`, all 0.1.0, for neutral studies with agreed deliverables.
 - `paperclip-scratch` 1.0.0: where a Paperclip agent keeps temporary files (run scratch folder, git-ignored `var/scratch/` for the next run of a task, no fixed `/tmp` paths, small cross-run files, short-path recipe, tidy up).
 
 ## [0.11.0] - 2026-12-01

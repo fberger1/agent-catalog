@@ -1,0 +1,11 @@
+name: consulting
+description: Neutral client studies with agreed deliverables, evidence tracking, common assessment grids, coexistence and exit analysis, and office documents.
+version: "0.1.0"
+includes:
+  - knowledge-worker
+skills:
+  - consulting-engagement
+  - evidence-register
+  - solution-assessment
+  - coexistence-and-reversibility
+  - office-deliverables

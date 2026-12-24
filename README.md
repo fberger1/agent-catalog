@@ -60,6 +60,11 @@ Core executive, decision, facilitation, analysis, and cross-functional operation
 | [`workshop-design`](skills/workshop-design/SKILL.md) | Design outcome-driven workshops with silent ideation, diverge→converge agendas, and concrete exit artifacts. |
 | [`design-interview`](skills/design-interview/SKILL.md) | Compact guided interview to resolve ambiguous requirements and trade-offs one decision branch at a time. |
 | [`meeting-synthesis`](skills/meeting-synthesis/SKILL.md) | Convert raw notes/transcripts into decisions, single-owner action items, open risks, and a 5-line recap. |
+| [`consulting-engagement`](skills/consulting-engagement/SKILL.md) | Run a client engagement: scope check, deliverable register, effort table, kick-off package, weekly report. |
+| [`evidence-register`](skills/evidence-register/SKILL.md) | Keep facts, assumptions and unknowns apart across a study, each with source and date. |
+| [`solution-assessment`](skills/solution-assessment/SKILL.md) | Compare solutions with one grid, maturity levels and a neutrality check. |
+| [`coexistence-and-reversibility`](skills/coexistence-and-reversibility/SKILL.md) | Analyse coexistence, portability and exit between collaboration platforms. |
+| [`office-deliverables`](skills/office-deliverables/SKILL.md) | Produce Word, Excel and PowerPoint files from reviewed text and check every page. |
 | [`competitive-analysis`](skills/competitive-analysis/SKILL.md) | Evidence-backed competitor teardowns (including status quo), dated sources, and strategic implications. |
 | [`stakeholder-alignment`](skills/stakeholder-alignment/SKILL.md) | Map influence/incentives, pre-wire skeptics, steelman objections, and draft crisp alignment pre-reads. |
 
