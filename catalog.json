@@ -84,6 +84,22 @@
         "SKILL.md": "b51b77ca3aa2007d0a80889e7587de23d5d30be95d640d10b1d4faf9d44e998f"
       }
     },
+    "coexistence-and-reversibility": {
+      "name": "coexistence-and-reversibility",
+      "description": "Analyse how a new collaboration platform can live next to an existing one, and how to leave it again: identity, mail and calendar, files, permissions, information protection, export, backup and exit. Use for coexistence, partial replacement, portability or exit questions. Do not use for a detailed migration plan or a target architecture.",
+      "version": "0.1.0",
+      "trust_level": "markdown_only",
+      "tags": [
+        "consulting",
+        "interoperability",
+        "exit"
+      ],
+      "path": "skills/coexistence-and-reversibility",
+      "sha256": "4ec22bda4c242bf21151a5502923d64bfce8d18c012bd9cf5089d9f0ebe6f9a1",
+      "files": {
+        "SKILL.md": "c3609dc68ac5015fe6590646ca2125472885c7e0c74812279a3f862a2d4dc931"
+      }
+    },
     "communication-plan": {
       "name": "communication-plan",
       "description": "Design a structured communication plan covering audiences, objectives, key messages, channels, cadence, calendar, and success measures. Use when launching a product, announcing a change, running an internal campaign, or coordinating multi-channel communications. Do not use for writing individual posts or updates (see internal-update-writing, linkedin-thought-leadership) or for GTM launch distribution (see go-to-market-plan).",
@@ -170,6 +186,22 @@
       "sha256": "22f95e04d5433e09bd8d0e1844b6872d49a4f9ab574bb6253ce26a45a0345e28",
       "files": {
         "SKILL.md": "63b2a9bec3ef1dca8476ce77190d099e62a774a2b2c6636815f8487712b921b8"
+      }
+    },
+    "consulting-engagement": {
+      "name": "consulting-engagement",
+      "description": "Run a consulting engagement from kick-off to final presentation: scope check, deliverable register, acceptance, effort tracking, weekly report. Use when planning or steering client work with agreed deliverables and days, or when a request may be out of scope. Do not use for software delivery plans in a repository or for the content of a deliverable.",
+      "version": "0.1.0",
+      "trust_level": "markdown_only",
+      "tags": [
+        "consulting",
+        "delivery",
+        "project-management"
+      ],
+      "path": "skills/consulting-engagement",
+      "sha256": "d7cc4fca3341dacc26c875ade0a8ffb1868cc43e0a54e0bfb2d346969f7a30b6",
+      "files": {
+        "SKILL.md": "60da8d684cfd070cede22ea3b56ed8f230f352991063bf45d1cfe473b0257f76"
       }
     },
     "corporate-venture-navigation": {
@@ -324,6 +356,22 @@
         "SKILL.md": "1238f1ade182289ece770483b6c83c9bedc1017bc0cdd61274a96ff16f2634b3"
       }
     },
+    "evidence-register": {
+      "name": "evidence-register",
+      "description": "Keep facts, assumptions and unknowns apart, each with its source and date, across a whole study. Use when a deliverable makes factual claims, when several authors share sources, or when reviewing claims. Do not use for software test evidence or for copying web pages into a skill.",
+      "version": "0.1.0",
+      "trust_level": "markdown_only",
+      "tags": [
+        "research",
+        "evidence",
+        "quality"
+      ],
+      "path": "skills/evidence-register",
+      "sha256": "c0326369d1767d3b0deed0aa47c466ed3c02198a05846e76e5e9898137770171",
+      "files": {
+        "SKILL.md": "365e577eb88755be4756f92a2988d2f3e9939ebe60c284f348aad8c964a450ea"
+      }
+    },
     "executive-communication": {
       "name": "executive-communication",
       "description": "Write clear, high-signal communications for executives, leadership teams, and boards using BLUF (Bottom Line Up Front), Pyramid Principle, SCQA framing, and structured decision memos. Use when drafting an executive summary, leadership update, board brief, escalation note, or decision proposal. Do not use for deep technical research reports (see research-report) or meeting transcripts (see meeting-synthesis).",
@@ -473,6 +521,22 @@
       "sha256": "f92f8c66dbb0f45200836b87be74e893e624c87d8c9eb12233cbc1df1cd68e5d",
       "files": {
         "SKILL.md": "17949aa22c626ab6d96a49895dea48c3e577791897d7bb995a557108b5131634"
+      }
+    },
+    "office-deliverables": {
+      "name": "office-deliverables",
+      "description": "Produce Word, Excel and PowerPoint files from reviewed text and check every page as an image before delivery. Use when a client expects office formats. Do not use for the content itself, or for Markdown documents that stay in a repository.",
+      "version": "0.1.0",
+      "trust_level": "markdown_only",
+      "tags": [
+        "office",
+        "documents",
+        "delivery"
+      ],
+      "path": "skills/office-deliverables",
+      "sha256": "80502d60fd1786c2fc79872fcf87a98f169efcb1d9883af3cc96ffec19169d15",
+      "files": {
+        "SKILL.md": "987e8bddb48aea5e40ab2fa8a5cbae730ad5fcf2013102464beac0b536f74723"
       }
     },
     "open-source-license-compliance": {
@@ -874,6 +938,22 @@
         "SKILL.md": "2ef70cbc3cafaf7cbf0ebab1c931cdb83f603bcedc6577c19cca03d62fd740a0"
       }
     },
+    "solution-assessment": {
+      "name": "solution-assessment",
+      "description": "Compare several solutions with one common grid, maturity levels and a neutrality check. Use when a client needs a fair overview or comparison without a preselected winner. Do not use to position your own product against competitors, or to choose between options for a single internal decision.",
+      "version": "0.1.0",
+      "trust_level": "markdown_only",
+      "tags": [
+        "consulting",
+        "assessment",
+        "comparison"
+      ],
+      "path": "skills/solution-assessment",
+      "sha256": "80b74f1e6271d8b18879bb70ba45c5745dfc9cd1819bca05564e9c982c5d7ea2",
+      "files": {
+        "SKILL.md": "8fca1c93c506f3d9d77184bab1ffb231895e3940853bea144716128cc7563997"
+      }
+    },
     "stakeholder-alignment": {
       "name": "stakeholder-alignment",
       "description": "Map stakeholders by influence and interest, surface hidden constraints or objections early, and prepare crisp alignment memos or pre-reads to build consensus before a decision or launch. Use when navigating cross-functional decisions, organizational change, buy-in, or conflicting priorities. Do not use for writing a 1-page executive status update (see executive-communication) or summarizing a completed meeting (see meeting-synthesis).",
@@ -1097,6 +1177,44 @@
         "internal-update-writing",
         "linkedin-thought-leadership",
         "communication-review"
+      ]
+    },
+    "consulting": {
+      "name": "consulting",
+      "description": "Neutral client studies with agreed deliverables, evidence tracking, common assessment grids, coexistence and exit analysis, and office documents.",
+      "version": "0.1.0",
+      "includes": [
+        "knowledge-worker"
+      ],
+      "skills": [
+        "consulting-engagement",
+        "evidence-register",
+        "solution-assessment",
+        "coexistence-and-reversibility",
+        "office-deliverables"
+      ],
+      "resolved_skills": [
+        "writing-a-skill",
+        "find-skills",
+        "web-reference-sources",
+        "plan-and-archive",
+        "research-report",
+        "para-memory-files",
+        "security-and-privacy-baseline",
+        "concept-explanation",
+        "executive-communication",
+        "decision-framing",
+        "adversarial-review",
+        "workshop-design",
+        "design-interview",
+        "meeting-synthesis",
+        "competitive-analysis",
+        "stakeholder-alignment",
+        "consulting-engagement",
+        "evidence-register",
+        "solution-assessment",
+        "coexistence-and-reversibility",
+        "office-deliverables"
       ]
     },
     "knowledge-worker": {
